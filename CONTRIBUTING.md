@@ -42,7 +42,7 @@ Use clear, respectful language. Maintainers should make review requests actionab
 
 ## Communication and conduct
 
-Be considerate, patient, and specific. Critique ideas and implementation, not people. Do not discriminate, harass, or share private information. The project has not yet adopted a formal Code of Conduct; maintainers should choose and publish one before opening broad community participation.
+Follow the [Accelin Code of Conduct](CODE_OF_CONDUCT.md) in all project spaces. It explains how to make participation accessible, [report a concern privately](CODE_OF_CONDUCT.md#report-a-concern) and request reconsideration of a moderation decision.
 
 ## International collaboration
 

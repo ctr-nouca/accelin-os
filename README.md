@@ -60,6 +60,7 @@ See the [licence terms](LICENSE), [component guide](docs/licensing.md) and [name
 ## Project documents
 
 - [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Roadmap](ROADMAP.md)
 - [Funding](FUNDING.md)
 - [Security policy](SECURITY.md)
