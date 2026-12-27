@@ -1,0 +1,21 @@
+Accelin licensing terms
+
+Original Accelin documentation in this repository, including Markdown guides
+and contributor instructions, is licensed under Creative Commons
+Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0).
+See LICENSES/CC-BY-SA-4.0.txt.
+
+Unless a component carries different terms, original Accelin software
+released in this repository is licensed under the GNU General Public
+License, version 3 or (at your option) any later version.
+See LICENSES/GPL-3.0-or-later.txt.
+
+Original Accelin Core shared libraries and accessibility integration
+libraries designated for reuse are licensed under the GNU Lesser General
+Public License, version 3 or (at your option) any later version.
+See LICENSES/LGPL-3.0-or-later.txt together with LICENSES/GPL-3.0-or-later.txt.
+
+Third-party works retain their applicable licences and notices. These
+terms cover only material the contributors have authority to license.
+The project name and logo are addressed separately in TRADEMARKS.md.
+See docs/licensing.md for component scope and attribution guidance.

@@ -1,0 +1,15 @@
+# Local campaign preparation
+/docs/lfx-crowdfunding.md
+/private/
+/.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local builds and disk images
+/build/
+*.iso
+*.img
+*.qcow2

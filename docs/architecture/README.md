@@ -1,0 +1,53 @@
+﻿# Architecture status and questions
+
+The December 2026 proposal describes the following design. This repository has no source or build records to establish which parts work on specific hardware.
+
+## Startup and recovery
+
+The Spoken Boot Menu announces system choices before desktop speech starts. Recovery and Task Manager uses independent speech to guide users through restarting Accelin Reader or closing an application. Restarting the main system may lose unsaved work.
+
+The proposed design loads a separate Recovery OS into memory before the main system. Its ability to retain input and audio during a full freeze needs separate evaluation. Review input privacy, device compatibility and failure modes before recommending this configuration.
+
+## Application feedback
+
+In the described direct path, modified LibreOffice Calc sends the current cell value and headings to Accelin Core. Core prioritises navigation and typing so Accelin Reader can begin speaking before a long cell finishes arriving. A compatibility bridge serves applications using the Linux accessibility interface AT-SPI. Measure the two paths separately.
+
+## Planned Windows and Android bridges
+
+The goal is to help people keep using applications they depend on for work, education and communication when moving to Linux. The following integrations are planned. No supported application list or delivery date has been established.
+
+### Windows applications
+
+The plan covers Wine and CrossOver. Evaluate each environment separately to determine which accessibility data reaches the bridge.
+
+- **Microsoft Active Accessibility (MSAA)** — Use the IAccessible interface to read control names, roles and states and expose supported actions to Accelin Core.
+- **Microsoft UI Automation (UIA)** — Map elements, properties, events and supported operations to Accelin Core.
+
+IAccessible is part of MSAA. Keep its handling explicit within that bridge. Where both APIs report the same control, check for duplicate speech and stale focus. See [Microsoft’s comparison of UI Automation and Active Accessibility](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-msaa).
+
+Review distribution terms separately for Wine, CrossOver and each application before packaging. The integration plan assumes no right to redistribute third-party software.
+
+### Android applications
+
+Run Android applications in containers and connect their accessibility information to Accelin Core through a dedicated bridge. The container runtime and transport are undecided. Proposed checks include following focus across the desktop and container, announcing control changes and routing supported actions back to the intended application.
+
+Limit access to the authorised session. Keep password values out of speech and logs. If a bridge disconnects, announce the loss of access and provide a keyboard route back to the desktop.
+
+## Reading and study
+
+The proposal describes local text recognition, reading order review, bookmarks and notes in Accelin Study. Verify offline operation with sample documents and document any optional network services.
+
+## Decisions to make with users and maintainers
+
+1. Accelin is an independent Linux distribution. How are packages sourced, built and updated, and how are beta releases versioned?
+2. **Session and desktop:** Which desktop environment, display server/session model, and login path are in scope?
+3. **Accessibility stack:** Which existing Linux accessibility services and protocols should be integrated or extended? What is the project’s unique layer?
+4. **First use case:** Which end-to-end task should the first prototype improve, and how will users evaluate it?
+5. **Hardware scope:** Which architectures, devices, audio paths, input devices, and accessibility peripherals must work first?
+6. **Packaging and updates:** Will Accelin be an installable distribution, image, set of packages, configuration, or another form? How will installation, rollback, and updates work?
+7. **Security and privacy:** What data is collected, what is spoken aloud, and how are updates and privileged components protected?
+8. **Build and test:** What reproducible build, CI, accessibility test, and release process can the community run?
+
+## Architecture records
+
+Once a decision is made, record its context, alternatives considered, accessibility evidence, tradeoffs, owner, and date in a short decision record under this directory. Keep supported configurations and known limitations current. Do not add implementation diagrams or component claims until they reflect reviewed code.

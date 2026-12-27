@@ -1,0 +1,35 @@
+﻿name: Accessibility or usability issue
+description: Report a barrier or propose an accessibility improvement
+title: "[Accessibility]: "
+labels: ["accessibility"]
+body:
+  - type: markdown
+    attributes:
+      value: Share only details needed to understand the issue. Do not include personal or medical information.
+  - type: textarea
+    id: task
+    attributes:
+      label: Task and barrier
+      description: What were you trying to do, and what made it difficult or impossible?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include relevant OS, hardware, assistive technology, and versions if known.
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Steps or evidence
+      description: Add reproducible steps. Avoid private data.
+    validations:
+      required: false
