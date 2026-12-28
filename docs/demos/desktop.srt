@@ -1,0 +1,35 @@
+1
+00:00:01,000 --> 00:00:06,000
+The desktop opens on workspace one with Computer selected.
+
+2
+00:00:10,000 --> 00:00:16,000
+Keyboard commands switch to the second workspace.
+
+3
+00:00:17,000 --> 00:00:25,000
+The screen reader announces workspaces three and four.
+
+4
+00:00:29,000 --> 00:00:36,000
+The selection moves back through the workspaces.
+
+5
+00:00:38,000 --> 00:00:44,000
+Focus moves among workspace buttons on the taskbar.
+
+6
+00:00:45,000 --> 00:00:51,000
+The first workspace returns. Computer is selected.
+
+7
+00:00:53,000 --> 00:01:00,000
+The applications menu opens. The reader announces menu categories.
+
+8
+00:01:00,000 --> 00:01:04,000
+The Internet submenu is visible.
+
+9
+00:01:11,000 --> 00:01:14,000
+The browser starts.

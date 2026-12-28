@@ -1,0 +1,27 @@
+1
+00:00:00,500 --> 00:00:05,500
+The desktop applications menu opens.
+
+2
+00:00:07,500 --> 00:00:13,500
+LibreOffice Calc opens a spreadsheet.
+
+3
+00:00:14,500 --> 00:00:21,500
+Cell A1 is selected. The first value is 100.
+
+4
+00:00:24,500 --> 00:00:30,500
+The second value, 200, is entered in B1.
+
+5
+00:00:33,500 --> 00:00:40,500
+A formula is entered in C1.
+
+6
+00:00:41,500 --> 00:00:44,500
+The first row now shows 100, 200 and 300.
+
+7
+00:00:47,500 --> 00:00:55,500
+The demonstration continues in Calc.

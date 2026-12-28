@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:04,000
+The spoken boot menu opens with Windows Boot Manager selected.
+
+2
+00:00:04,000 --> 00:00:06,000
+The selection moves to Ubuntu.
+
+3
+00:00:06,000 --> 00:00:10,000
+Accelin is selected and begins starting.
+
+4
+00:00:11,000 --> 00:00:18,000
+A glowing globe and the Accelin logo appear over mountains.
+
+5
+00:00:19,000 --> 00:00:23,000
+The screen reader describes the startup logo.
+
+6
+00:00:24,000 --> 00:00:31,000
+The sign-in panel opens. The password field is protected.
+
+7
+00:00:35,000 --> 00:00:39,000
+Sign-in succeeds. Accelin prepares the desktop.

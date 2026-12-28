@@ -1,0 +1,19 @@
+1
+00:00:02,500 --> 00:00:07,500
+LibreOffice starts from the desktop.
+
+2
+00:00:08,500 --> 00:00:14,500
+The applications menu appears alongside a document.
+
+3
+00:00:16,500 --> 00:00:23,500
+Impress displays a gallery of presentation templates.
+
+4
+00:00:26,500 --> 00:00:33,500
+A title slide opens with title and text placeholders.
+
+5
+00:00:35,500 --> 00:00:39,500
+The slide layout panel appears on the right.

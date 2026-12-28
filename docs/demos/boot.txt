@@ -1,0 +1,10 @@
+Spoken boot menu and sign-in
+Timed action descriptions
+
+00:00  The spoken boot menu opens with Windows Boot Manager selected.
+00:04  The selection moves to Ubuntu.
+00:06  Accelin is selected and begins starting.
+00:11  A glowing globe and the Accelin logo appear over mountains.
+00:19  The screen reader describes the startup logo.
+00:24  The sign-in panel opens. The password field is protected.
+00:35  Sign-in succeeds. Accelin prepares the desktop.

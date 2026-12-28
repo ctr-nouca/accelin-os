@@ -1,0 +1,7 @@
+Type two sentences in LibreOffice Writer
+Timed action descriptions
+
+00:00  A blank document opens in Writer.
+00:07  The first line reads: This is an example of typing.
+00:18  Typing continues on a second line.
+00:27  The second line reads: This is an another example of typing.

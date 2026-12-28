@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,000
+A blank document opens in Writer.
+
+2
+00:00:07,000 --> 00:00:15,000
+The first line reads: This is an example of typing.
+
+3
+00:00:18,000 --> 00:00:25,000
+Typing continues on a second line.
+
+4
+00:00:27,000 --> 00:00:32,500
+The second line reads: This is an another example of typing.

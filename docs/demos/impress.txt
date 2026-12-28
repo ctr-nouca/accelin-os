@@ -1,0 +1,8 @@
+Choose a template in LibreOffice Impress
+Timed action descriptions
+
+00:02  LibreOffice starts from the desktop.
+00:08  The applications menu appears alongside a document.
+00:16  Impress displays a gallery of presentation templates.
+00:26  A title slide opens with title and text placeholders.
+00:35  The slide layout panel appears on the right.

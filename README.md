@@ -2,7 +2,9 @@
 
 **Accelin is an independent Linux distribution designed to help people with disabilities, particularly blind and low-vision users, use computers independently.**
 
-**Project status** — The founder reports completing a demonstration on 1 December 2026. This repository contains documentation only. Source, installation media and independent test results are unavailable here.
+**Project status** — The founder reports completing a demonstration on 1 December 2026. This repository contains documentation and demonstration videos. Source, installation media and independent test results are unavailable here.
+
+[Watch the 90-second overview (MP4)](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/overview.mp4) | [Browse all six videos and text guides](docs/demos/README.md)
 
 ## Why Accelin
 

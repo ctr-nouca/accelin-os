@@ -1,0 +1,12 @@
+Switch workspaces and open the application launcher
+Timed action descriptions
+
+00:01  The desktop opens on workspace one with Computer selected.
+00:10  Keyboard commands switch to the second workspace.
+00:17  The screen reader announces workspaces three and four.
+00:29  The selection moves back through the workspaces.
+00:38  Focus moves among workspace buttons on the taskbar.
+00:45  The first workspace returns. Computer is selected.
+00:53  The applications menu opens. The reader announces menu categories.
+01:00  The Internet submenu is visible.
+01:11  The browser starts.

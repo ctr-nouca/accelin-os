@@ -1,0 +1,10 @@
+Add 100 and 200 in LibreOffice Calc
+Timed action descriptions
+
+00:00  The desktop applications menu opens.
+00:07  LibreOffice Calc opens a spreadsheet.
+00:14  Cell A1 is selected. The first value is 100.
+00:24  The second value, 200, is entered in B1.
+00:33  A formula is entered in C1.
+00:41  The first row now shows 100, 200 and 300.
+00:47  The demonstration continues in Calc.
