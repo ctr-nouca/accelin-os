@@ -4,7 +4,7 @@
 
 **Project status** — The founder reports completing a demonstration on 1 December 2026. This repository contains documentation and demonstration videos. Source, installation media and independent test results are unavailable here.
 
-[Watch the 90-second overview (MP4)](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/overview.mp4) | [Browse all six videos and text guides](docs/demos/README.md)
+[Watch the 90-second overview (MP4)](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/overview.mp4) | [Watch the combined demo (3:10, MP4)](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/demonstration.mp4) | [All videos and text guides](docs/demos/README.md)
 
 ## Why Accelin
 

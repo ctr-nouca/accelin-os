@@ -1,0 +1,44 @@
+Accelin demonstration | 28 December 2026
+Edited for privacy and pacing. Timed action descriptions summarise the visuals and some speech.
+
+00:00 Spoken boot menu and sign-in
+00:00  The spoken boot menu opens with Windows Boot Manager selected.
+00:04  The selection moves to Ubuntu.
+00:06  Accelin is selected and begins starting.
+00:09  A glowing globe and the Accelin logo appear over mountains.
+00:12  The screen reader describes the startup logo.
+00:16  The sign-in panel opens. The password field is protected.
+00:25  Sign-in succeeds. Accelin prepares the desktop.
+
+00:30 Workspaces and application launcher
+00:31  The desktop opens on workspace one with Computer selected.
+00:34  Keyboard commands switch to the second workspace.
+00:39  The screen reader announces workspaces three and four.
+00:46  The selection moves back through the workspaces.
+00:53  Focus moves among workspace buttons on the taskbar.
+01:00  The first workspace returns. Computer is selected.
+01:07  The applications menu opens. The reader announces menu categories.
+01:13  The Internet submenu is visible.
+01:16  The browser starts.
+
+01:19 Typing in Writer
+01:19  A blank document opens in Writer.
+01:26  The first line reads: This is an example of typing.
+01:37  Typing continues on a second line.
+01:45  The second line reads: This is an another example of typing.
+
+01:51 Adding two cells in Calc
+01:51  The desktop applications menu opens.
+01:57  LibreOffice Calc opens a spreadsheet.
+02:04  Cell A1 is selected. The first value is 100.
+02:13  The second value, 200, is entered in B1.
+02:19  A formula is entered in C1.
+02:26  The first row now shows 100, 200 and 300.
+02:28  The demonstration continues in Calc.
+
+02:38 Presentation templates in Impress
+02:41  LibreOffice starts from the desktop.
+02:45  The applications menu appears alongside a document.
+02:52  Impress displays a gallery of presentation templates.
+02:57  A title slide opens with title and text placeholders.
+03:06  The slide layout panel appears on the right.

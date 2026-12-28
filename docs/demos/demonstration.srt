@@ -1,0 +1,127 @@
+1
+00:00:00,000 --> 00:00:04,000
+The spoken boot menu opens with Windows Boot Manager selected.
+
+2
+00:00:04,000 --> 00:00:06,000
+The selection moves to Ubuntu.
+
+3
+00:00:06,000 --> 00:00:08,567
+Accelin is selected and begins starting.
+
+4
+00:00:09,233 --> 00:00:11,167
+A glowing globe and the Accelin logo appear over mountains.
+
+5
+00:00:12,167 --> 00:00:16,000
+The screen reader describes the startup logo.
+
+6
+00:00:16,733 --> 00:00:23,733
+The sign-in panel opens. The password field is protected.
+
+7
+00:00:25,367 --> 00:00:29,367
+Sign-in succeeds. Accelin prepares the desktop.
+
+8
+00:00:31,367 --> 00:00:34,600
+The desktop opens on workspace one with Computer selected.
+
+9
+00:00:34,600 --> 00:00:39,133
+Keyboard commands switch to the second workspace.
+
+10
+00:00:39,267 --> 00:00:45,933
+The screen reader announces workspaces three and four.
+
+11
+00:00:46,700 --> 00:00:51,733
+The selection moves back through the workspaces.
+
+12
+00:00:53,733 --> 00:00:59,733
+Focus moves among workspace buttons on the taskbar.
+
+13
+00:01:00,733 --> 00:01:06,733
+The first workspace returns. Computer is selected.
+
+14
+00:01:07,067 --> 00:01:13,633
+The applications menu opens. The reader announces menu categories.
+
+15
+00:01:13,633 --> 00:01:15,800
+The Internet submenu is visible.
+
+16
+00:01:16,367 --> 00:01:19,367
+The browser starts.
+
+17
+00:01:19,867 --> 00:01:24,867
+A blank document opens in Writer.
+
+18
+00:01:26,867 --> 00:01:34,867
+The first line reads: This is an example of typing.
+
+19
+00:01:37,867 --> 00:01:43,567
+Typing continues on a second line.
+
+20
+00:01:45,567 --> 00:01:51,067
+The second line reads: This is an another example of typing.
+
+21
+00:01:51,567 --> 00:01:56,567
+The desktop applications menu opens.
+
+22
+00:01:57,000 --> 00:02:03,000
+LibreOffice Calc opens a spreadsheet.
+
+23
+00:02:04,000 --> 00:02:10,133
+Cell A1 is selected. The first value is 100.
+
+24
+00:02:13,133 --> 00:02:16,967
+The second value, 200, is entered in B1.
+
+25
+00:02:19,967 --> 00:02:25,000
+A formula is entered in C1.
+
+26
+00:02:26,000 --> 00:02:26,867
+The first row now shows 100, 200 and 300.
+
+27
+00:02:28,167 --> 00:02:35,000
+The demonstration continues in Calc.
+
+28
+00:02:41,000 --> 00:02:44,267
+LibreOffice starts from the desktop.
+
+29
+00:02:45,267 --> 00:02:51,267
+The applications menu appears alongside a document.
+
+30
+00:02:52,867 --> 00:02:54,333
+Impress displays a gallery of presentation templates.
+
+31
+00:02:57,333 --> 00:03:04,033
+A title slide opens with title and text placeholders.
+
+32
+00:03:06,033 --> 00:03:10,033
+The slide layout panel appears on the right.

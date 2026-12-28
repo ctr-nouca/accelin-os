@@ -4,6 +4,18 @@ Recorded on 28 December 2026. These clips show a development build using a demo 
 
 Each text guide describes selected actions by time. The matching SRT contains those descriptions for use in a video player. Both summarise actions and omit some speech.
 
+## From startup to office work
+
+[Watch the combined demonstration (3 minutes 10 seconds, MP4)](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/demonstration.mp4) | [Read the timed guide](demonstration.txt) | [Download action descriptions (SRT)](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/demonstration.srt)
+
+This edit joins five demonstrations at their original playback speed. It shortens silent pauses and omits browsing, private screen content and inactive sections. The MP4 includes chapters and an optional English description track in subtitle format.
+
+- 00:00 — Spoken boot menu and sign-in
+- 00:30 — Workspaces and application launcher
+- 01:19 — Typing in Writer
+- 01:51 — Adding two cells in Calc
+- 02:38 — Presentation templates in Impress
+
 ## Accelin in 90 seconds
 
 [Watch overview (90 seconds, MP4)](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/overview.mp4) | [Read overview guide](overview.txt) | [Download overview descriptions](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/overview.srt)
