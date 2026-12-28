@@ -2,7 +2,11 @@
 
 Recorded on 28 December 2026. These clips show a development build using a demo account. Use the MP4 links to open or download each recording. For small interface text, use full screen at 720p.
 
-Each text guide describes selected actions by time. The matching SRT contains those descriptions for use in a video player. Both summarise actions and omit some speech.
+For the earlier desktop and office clips, each text guide describes selected actions by time. The matching SRT contains those descriptions for use in a video player. Both summarise actions and omit some speech.
+
+## Display accessibility
+
+[Explore seven screenshots and three silent keyboard demonstrations](display-accessibility/README.md). Follow the steps to change zoom, preview high contrast and track the text cursor while reading.
 
 ## From startup to office work
 
