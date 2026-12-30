@@ -1,6 +1,8 @@
 # Display accessibility in Accelin
 
-These three silent recordings show keyboard operation on an installed Accelin development build. The walkthroughs below describe the visible changes. Each screenshot opens at full size when selected.
+**Recording note** — We recorded these three keyboard demonstrations in a virtual machine running an Accelin development build. All three videos are silent by design. In [other Accelin demonstrations with audio](../README.md), the virtual machine recording may make screen reader speech sound muffled or distorted at times.
+
+The walkthroughs below describe the visible changes. Each screenshot opens at full size when selected.
 
 With the Crystal Midnight theme, select **Reduce transparency** in the taskbar settings before using Magnifier. This lets Magnifier control the display.
 

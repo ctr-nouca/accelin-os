@@ -1,59 +1,73 @@
+<p align="center">
+  <img src="docs/accelin.png" width="160" height="160" alt="Accelin logo. A mint letter A over a glowing globe.">
+</p>
+
 # Accelin
 
-**Accelin is an independent Linux distribution designed to help people with disabilities, particularly blind and low-vision users, use computers independently.**
+**Accessible Linux from startup to shutdown**
 
-[Explore display accessibility](docs/demos/display-accessibility/README.md) with seven screenshots and three silent videos covering magnification, high contrast and cursor tracking.
+How do you choose an operating system before your screen reader starts? If speech stops in the middle of an assignment, how do you get it back without closing your work?
 
-**Project status** — The founder reports completing a demonstration on 1 December 2026. This repository contains documentation and demonstration videos. Source, installation media and independent test results are unavailable here.
+Accelin is an independent Linux distribution designed to give blind and low-vision people control over those moments. Its founder, Noushad C. A., is a blind software developer from Kerala, India, with over ten years of experience in accessibility testing.
+
+[Explore the architecture](docs/architecture/README.md) | [Read the roadmap](ROADMAP.md) | [Review the budget](FUNDING.md) | [Contribute](CONTRIBUTING.md)
 
 [Watch the 90-second overview (MP4)](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/overview.mp4) | [Watch the combined demo (3:10, MP4)](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/demonstration.mp4) | [All videos and text guides](docs/demos/README.md)
 
-## Why Accelin
+[Explore display accessibility](docs/demos/display-accessibility/README.md) with seven screenshots and three silent videos covering magnification, high contrast and cursor tracking.
 
-A desktop screen reader cannot help someone choose an operating system before the desktop starts. If speech stops during work, even the controls needed to restart it may become inaccessible. Accelin aims to give blind and low-vision people independent access from startup through recovery and shutdown.
+**Project status** — Noushad reports completing a working demonstration on 1 December 2026 using personal resources. This repository currently contains documentation, demonstration videos and artwork. There is no public installer or source release yet.
 
-In school or at work, hearing the previous spreadsheet cell after moving to a new column can lead to a wrong decision. Accelin aims to keep speech aligned with keyboard navigation and make study tools available offline.
+## Native Android support in the development build
 
-## Why migration matters
+You can install and use supported Android apps much like native Accelin applications. Open an Android package (APK) to install it, then launch the app from the desktop alongside your other applications. Use Android Application Manager to remove it. Accelin’s compatibility runtime connects directly to Accelin Core for keyboard navigation and spoken feedback through Accelin Reader.
 
-The founder reviewed mailing-list discussions and compiled 117 reported barriers to using Linux as a primary operating system. They include silent installation prompts, loss of speech after updates and dependence on applications required by schools or employers. Experiences vary by hardware and software version. Some barriers may already have upstream fixes.
+The 30 December 2026 development build includes this work. Compatibility varies by application. See [Android accessibility and testing](docs/architecture/README.md#native-android-runtime) for the features checked so far.
 
-## Prototype described by the founder
+[Android gaming](ROADMAP.md#planned-android-gaming-support) is planned. The goal is to use the computer's graphics processor (GPU) to run supported games without a separate simulator or virtual machine.
 
-The December 2026 proposal describes these capabilities. Hardware coverage, reliability and performance still need independent evaluation.
+## Three moments in the prototype
 
-- **Spoken Boot Menu** announces Linux and Windows choices on compatible computers.
-- **Recovery and Task Manager** uses its own speech to help restart the reader or close a frozen application.
-- **Accelin Core and Accelin Reader** work with a modified LibreOffice Calc to announce cell values and headings. The founder reports less delay. No benchmark is available here.
-- **Accelin Study** supports offline recognition and annotation of scanned reading material.
+These examples describe the founder's prototype. Independent testing of hardware support, reliability and speech timing is still ahead.
 
-See the [architecture overview](docs/architecture/README.md) for how these components interact.
+### Choose what starts
 
-## Source release commitment
+On a shared computer with Linux and Windows, the **Spoken Boot Menu** announces the selected system before the desktop loads. On compatible machines, a user can move through the choices with the arrow keys, repeat the selection and press Enter to start it.
 
-Accelin is applying for funding and has received no funds to date. Accelin will publish its full source code as soon as it receives enough funding to cover one year of operations. The first installable release will follow development and accessibility testing.
+### Hear the right number
 
-## Planned work
+Imagine checking a school budget. You move from the amount allocated to the amount spent. If speech lags by one cell, you may hear the right number under the wrong heading.
 
-Once funding arrives, Accelin will prepare a private beta for evaluation. The founder’s existing demonstration provides the starting point.
+A modified **LibreOffice Calc** sends the selected value and its row and column headings directly to **Accelin Core**. The aim is for **Accelin Reader** to follow the user's movement, even when they move quickly through a sheet.
 
-Accelin plans to support Windows applications through Wine and CrossOver and Android applications through containers. Planned [accessibility bridges](docs/architecture/README.md#planned-windows-and-android-bridges) would connect these applications to Accelin Core so people can navigate controls and hear changes through Accelin Reader. Application compatibility remains unverified.
+### Recover when speech stops
 
-The first proposed release focuses on installation, recovery, browser navigation and responsive speech. Later work includes voice commands, alternative input and additional languages. See the [roadmap](ROADMAP.md) for pilot and release plans.
+**Recovery and Task Manager** has its own speech. A user can restart the desktop reader or close a frozen application while leaving other work open. Recovery during a complete system freeze is a separate [engineering and testing challenge](docs/architecture/README.md#startup-and-recovery).
 
-## Getting involved
+## From a scanned chapter to study notes
 
-This repository is being prepared for open collaboration. At present, there is no code to build or install. You can help shape the project by discussing its goals, accessibility requirements, architecture, and first milestones through GitHub Issues and Discussions (where enabled).
+The founder describes **Accelin Study** as a way to recognise text in a scanned chapter, check the reading order, bookmark passages and take notes offline. The goal is for a student to continue working at home without uploading the document or purchasing another copy of specialist software.
 
-Before contributing, read [CONTRIBUTING.md](CONTRIBUTING.md). Please include accessibility impact and test evidence in proposed changes. People with disabilities, assistive technology users, translators, documentation writers, designers, testers, and developers are all welcome.
+## Help us choose what to test
 
-## Accessibility commitments for project work
+Noushad compiled [117 reported barriers to adopting Linux](docs/linux-migration-barriers.md) from mailing-list discussions. Some depend on a particular device, application or release. Some may already have upstream fixes.
 
-Accessibility should apply to the project’s software, development process, and public materials. Proposed practices include keyboard-first operation, screen reader checks, clear focus and error states, accessible issue and documentation formats, and testing with affected users when feasible. See [docs/accessibility/README.md](docs/accessibility/README.md). These guidelines do not claim that Accelin itself is currently accessible.
+**What is one task that keeps you from using Linux every day?** [Describe the barrier on GitHub](https://github.com/ctr-nouca/accelin-os/issues/new?template=accessibility.yml). Tell us what you tried, what you expected to hear or see, and where you got stuck. You can participate without sharing medical details.
 
-## Funding and sustainability
+## What the first year would fund
 
-The founder reports that funding constraints interrupted regular development after the demonstration. Funding would support engineering, testing with disabled users, an open-source release and maintenance. Our first-year LFX Crowdfunding target is **USD 90,000**. See the [funding plan](FUNDING.md) for the estimates and assumptions.
+Accelin has submitted an LFX Crowdfunding application with a **USD 90,000 first-year goal**. Approval and funding are pending. The [itemised budget](FUNDING.md) includes assistive devices, engineering time and user testing.
+
+- Prepare a private beta for evaluation and document which devices work.
+- Invite five institutions and 50 participants in India to a proposed pilot. Recruitment is unconfirmed.
+- Assess whether participants can install the system, recover speech, navigate a spreadsheet and submit a browser form independently.
+- Publish accessible guides and report limitations alongside results.
+
+**Source release commitment** — Accelin will publish its full source code as soon as it receives enough funding to cover one year of operations.
+
+## Longer-term plans
+
+The [roadmap](ROADMAP.md) covers voice commands, alternative input devices, braille and regional language support. Windows application support through Wine and CrossOver remains [planned](docs/architecture/README.md#windows-applications).
 
 ## Licensing
 
@@ -68,13 +82,13 @@ See the [licence terms](LICENSE), [component guide](docs/licensing.md) and [name
 - [Roadmap](ROADMAP.md)
 - [Funding](FUNDING.md)
 - [Security policy](SECURITY.md)
-- [Architecture questions](docs/architecture/README.md)
+- [Technical architecture](docs/architecture/README.md)
 - [Accessible development and testing](docs/accessibility/README.md)
 - [Licensing guide](docs/licensing.md)
 
 ## Founder and contact
 
-Noushad C. A., founder and lead developer, is a blind software developer from Kerala, India, with over ten years of experience in accessibility testing. He developed the demonstration independently using personal resources.
+Noushad C. A. is the founder and lead developer.
 
 Accelin is an unregistered initiative. Noushad will continue leading the project as an independent developer until funding is secured.
 

@@ -49,4 +49,4 @@ Maintain a public record of funded milestones, progress, delays, and project exp
 
 ## Campaign status
 
-The USD 90,000 target is a fundraising proposal. LFX eligibility, expense categories and beneficiaries remain unconfirmed. A donation link will be added here if the initiative is approved and published.
+Accelin has submitted its USD 90,000 application to LFX Crowdfunding. Approval is pending. LFX eligibility, expense categories and beneficiaries remain unconfirmed. A donation link will be added here if the initiative is approved and published.

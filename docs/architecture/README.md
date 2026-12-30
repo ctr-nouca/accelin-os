@@ -12,9 +12,23 @@ The proposed design loads a separate Recovery OS into memory before the main sys
 
 In the described direct path, modified LibreOffice Calc sends the current cell value and headings to Accelin Core. Core prioritises navigation and typing so Accelin Reader can begin speaking before a long cell finishes arriving. A compatibility bridge serves applications using the Linux accessibility interface AT-SPI. Measure the two paths separately.
 
-## Planned Windows and Android bridges
+## Application compatibility
 
-The goal is to help people keep using applications they depend on for work, education and communication when moving to Linux. The following integrations are planned. No supported application list or delivery date has been established.
+### Native Android runtime
+
+The 30 December 2026 development build includes Accelin's native Android compatibility runtime. It replaces the earlier Waydroid container approach. The runtime connects to Accelin Core and Accelin Reader for keyboard navigation, text editing and spoken feedback.
+
+Android Package Installer opens APK files. Android Application Manager lets users select an installed app, press **Delete** or choose **Uninstall**, then confirm or cancel. Confirming removal deletes the app's private data and permissions. Shared documents and the original APK remain.
+
+#### What has been checked
+
+Internal development checks covered installation, launching ARM64 and x86-64 test apps, keyboard navigation, Reader feedback on network permissions, and cancelling or confirming removal. These results concern specific test cases. A full installation review and tests of third-party applications on physical devices remain open.
+
+See the [compatibility testing plan](../../ROADMAP.md#android-compatibility-testing) for how to report results.
+
+### Planned graphics support for Android games
+
+The goal is to let supported games use the host GPU through Accelin's Android runtime. Existing application graphics checks do not establish game compatibility. The graphics interfaces, driver requirements and supported hardware remain open design questions.
 
 ### Windows applications
 
@@ -27,9 +41,7 @@ IAccessible is part of MSAA. Keep its handling explicit within that bridge. Wher
 
 Review distribution terms separately for Wine, CrossOver and each application before packaging. The integration plan assumes no right to redistribute third-party software.
 
-### Android applications
-
-Run Android applications in containers and connect their accessibility information to Accelin Core through a dedicated bridge. The container runtime and transport are undecided. Proposed checks include following focus across the desktop and container, announcing control changes and routing supported actions back to the intended application.
+#### Planned Windows bridge safeguards
 
 Limit access to the authorised session. Keep password values out of speech and logs. If a bridge disconnects, announce the loss of access and provide a keyboard route back to the desktop.
 

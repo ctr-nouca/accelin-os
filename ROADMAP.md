@@ -1,6 +1,6 @@
-﻿# Roadmap
+# Roadmap
 
-The founder reports completing a demonstration on 1 December 2026. Accelin is applying for funding and has received no funds to date.
+The founder reports completing a demonstration on 1 December 2026. Accelin has submitted its LFX Crowdfunding application and has received no funds to date.
 
 ## Private beta preparation
 
@@ -41,13 +41,21 @@ Ask participants which tasks matter to them. Record independent completion, spee
 - **Months 19–24** — Improve English and Malayalam speech and text recognition, Hindi text recognition and braille. Explore Tamil, Kannada and Telugu. Develop captions and visual alerts and pilot an optional assistant that requests permission before changing files or settings.
 - **Months 25–60** — Maintain releases, continue security fixes, check accessibility after upgrades, support rollback and publish quarterly reports.
 
-## Windows and Android application access
+## Android compatibility testing
 
-These [planned integrations](docs/architecture/README.md#planned-windows-and-android-bridges) have no assigned release date.
+The [native Android runtime](docs/architecture/README.md#native-android-runtime) is implemented in the development build. The next step is to evaluate everyday tasks in third-party applications.
 
-1. Ask users which Windows and Android tasks prevent them from moving to Linux. Select a repeatable task for each platform.
-2. Evaluate MSAA through IAccessible and UI Automation in both Wine and CrossOver. Evaluate the Android accessibility bridge in a container.
-3. Record whether the application launches, whether the task can be completed by keyboard with Accelin Reader and whether focus returns to the desktop after a failure. Report each result separately with application and runtime versions.
+1. Ask users which apps they depend on. Record the app version, runtime build and device for each trial.
+2. Check installation, launch and removal separately. Test a complete task with the keyboard and Accelin Reader, including focus order, announcements and recovery from an error.
+3. Publish results by task, including failures and untested features. A successful launch alone does not establish accessibility.
+
+## Planned Android gaming support
+
+Extend the Android runtime to use the host graphics processor (GPU) for games without requiring a separate simulator or virtual machine. Proposed checks include rendering accuracy, frame pacing, input response and access to game menus with Accelin Reader. Game and GPU compatibility remain unverified.
+
+## Planned Windows application access
+
+Evaluate [MSAA and UI Automation](docs/architecture/README.md#windows-applications) in Wine and CrossOver separately. Check keyboard operation, speech and focus recovery for each application. No release date has been set.
 
 ## How to propose a roadmap change
 

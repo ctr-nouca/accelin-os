@@ -1,5 +1,7 @@
 # Accelin video demonstrations
 
+**Recording note** — We recorded these demonstrations in a virtual machine. In videos with audio, screen reader speech may sound muffled or distorted at times. The three display accessibility videos are silent by design.
+
 Recorded on 28 December 2026. These clips show a development build using a demo account. Use the MP4 links to open or download each recording. For small interface text, use full screen at 720p.
 
 For the earlier desktop and office clips, each text guide describes selected actions by time. The matching SRT contains those descriptions for use in a video player. Both summarise actions and omit some speech.
