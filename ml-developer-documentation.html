@@ -48,7 +48,14 @@
 <button>തിരയുക</button> <a href="ml-directory.html" >എല്ലാ താളുകളും</a></form></details>
 </div></header>
 <main id="main" tabindex="-1"><div class="banner"><div class="wrap"><nav class="crumbs" aria-label="താളിന്റെ സ്ഥാനം"><a href="ml-index.html" >മുഖപ്പേജ്</a><span aria-hidden="true">/</span><a href="ml-documentation.html" >പഠനം</a><span aria-hidden="true">/</span><span aria-current="page">വികസന രേഖകൾ</span></nav><h1>വികസന രേഖകൾ</h1></div></div>
-<div class="wrap content"><article><p class="summary">രേഖകൾ, പരിശോധനാപദ്ധതി, പ്രാപ്യതാ അഭിപ്രായം എന്നിവയിൽ സഹായിക്കാം. മാറ്റത്തിന് ആവശ്യവും പരിശോധനയും വിശദീകരിക്കുക.</p>
+<div class="wrap content"><article><p class="summary">രേഖകൾ, പരിശോധനാപദ്ധതി, പ്രാപ്യതാ അഭിപ്രായം എന്നിവയിൽ സഹായിക്കാം. മാറ്റത്തിന് ആവശ്യവും പരിശോധനയും വിശദീകരിക്കുക.</p><nav class="contents" aria-label="ഈ താളിൽ"><strong>ഈ താളിൽ</strong><ul><li><a href="#part-1">രേഖകളിലെ മാറ്റം തയ്യാറാക്കുക</a></li><li><a href="#part-2">ഉപയോക്താവിന്റെ അനുഭവം പരിശോധിക്കുക</a></li></ul></nav>
+<h2 id="part-1" tabindex="-1">രേഖകളിലെ മാറ്റം തയ്യാറാക്കുക</h2>
+<ol>
+<li>CONTRIBUTING.md വായിക്കുക. വെബ്സൈറ്റ് സഹായിക്ക് _web/guides.txt തിരുത്തുക. ഓരോ വരിയിലും ഇംഗ്ലീഷും മലയാളവും ലംബ വരയാൽ വേർതിരിക്കുന്നു. വിഭാഗങ്ങളുടെ ലിങ്കുകൾ നിലനിർത്താൻ തലക്കെട്ടുകളുടെ ക്രമം പാലിക്കുക.</li>
+<li>ശേഖരത്തിന്റെ പ്രധാന ഫോൾഡറിൽ python -B -X utf8 _web/build.py പ്രവർത്തിപ്പിക്കുക. സൃഷ്ടിച്ച HTML ഉം രണ്ടു മാനുവലുകളും പരിശോധിക്കുക. സ്വകാര്യ സ്ഥിരീകരണ ഫയലുകളോ പ്രവേശന വിവരങ്ങളോ ചേർക്കരുത്.</li>
+</ol>
+<h2 id="part-2" tabindex="-1">ഉപയോക്താവിന്റെ അനുഭവം പരിശോധിക്കുക</h2>
+<p>Python Playwright ഉം Edge ഉം ഉണ്ടെങ്കിൽ python -B -X utf8 _web/check.py പ്രവർത്തിപ്പിക്കുക. സ്ക്രീൻ റീഡറിൽ രണ്ടു ഭാഷകളിലും താൾ തുറക്കുക. ഉള്ളടക്ക ലിങ്ക് തുറന്ന് തലക്കെട്ടിന് ഫോക്കസ് കിട്ടുന്നുണ്ടോ എന്നും തുടർവായന എവിടെ തുടങ്ങുന്നുവെന്നും പരിശോധിക്കുക.</p><div class="links"><a href="ml-technical-architecture-notes.html" >സാങ്കേതിക ഘടനാ കുറിപ്പുകൾ</a><a href="ml-accessibility-testing.html" >പ്രാപ്യതാ പരിശോധന</a><a href="ml-contribute-to-accelin.html" >പങ്കാളിയാകുക</a></div>
 <p><a href="https://github.com/ctr-nouca/accelin-os/tree/main/docs/demos" >GitHub രേഖ · docs/demos</a></p>
 <button id="save" hidden aria-pressed="false">താൾ സൂക്ഷിക്കുക</button> <span role="status" id="status"></span>
 <h2>കൂടുതൽ അറിയുക</h2><div class="links"><a href="ml-documentation.html" >രേഖകൾ</a><a href="ml-directory.html" >എല്ലാ താളുകളും</a></div><nav class="pager" aria-label="വിഭാഗത്തിലെ താളുകൾ"><a href="ml-migration-from-linux.html" >മുൻ താൾ · ലിനക്സിൽ നിന്ന് മാറൽ</a><a href="ml-technical-architecture-notes.html" >അടുത്ത താൾ · സാങ്കേതിക ഘടനാ കുറിപ്പുകൾ</a></nav></article>

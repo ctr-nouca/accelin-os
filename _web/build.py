@@ -219,8 +219,17 @@ def render(n,l):
     else:
         body=project(n,l,links,mail)+render_guide(guides.get(file(n,0)),l)
         if n==63:
-            body+='<h2>'+tr('Technical guides','സാങ്കേതിക സഹായികൾ')+'</h2>'
-            body+=collection([13,33,22,34,72,35,52,48,17,76,94,87])
+            body+='<p>'+a(manual_path(l),tr('Download all guides in English (TXT)','എല്ലാ സഹായികളും മലയാളത്തിൽ ഡൗൺലോഡ് ചെയ്യുക (TXT)'),'download')+'</p>'
+            for en,ml,ids in chapters:
+                body+='<h2>'+tr(en,ml)+'</h2>'+collection(ids)
+        if n in (64,67):
+            body+=links([79,69,71])
+        if n==71:
+            body+=links([72,91,126])
+        if n in (73,74):
+            body+=links([48,52,65])
+        if n in (75,77):
+            body+=links([76,87,85])
         if n==36:
             body+='<h2>'+tr('Reading preferences','വായനാ ക്രമീകരണങ്ങൾ')+'</h2>'
             body+='<p>'+tr('Use A− and A+ to set text size from 100% to 200%. In Display settings you can also adjust line, word and letter spacing, underline links and reduce motion. Escape closes the panel. Reset display restores system preferences without deleting saved pages.',
@@ -288,6 +297,35 @@ def render(n,l):
 <h2>{tr('Explore further','കൂടുതൽ അറിയുക')}</h2>{nextlinks}{pager}</article>
 <nav class="panel" aria-label="{groups[g][l]}"><h2>{groups[g][l]}</h2>{listing(g)}</nav></div>'''
     return head+main+foot
+
+chapters=[
+    ('Start here','ഇവിടെ തുടങ്ങുക',[64,36,69,67]),
+    ('Installation and migration','ഇൻസ്റ്റലേഷനും മാറ്റവും',[65,73,74]),
+    ('Speech and recovery','ശബ്ദവും വീണ്ടെടുക്കലും',[33,22,34,71,72]),
+    ('Applications and devices','ആപ്പുകളും ഉപകരണങ്ങളും',[35,52,48,17]),
+    ('Development and testing','വികസനവും പരിശോധനയും',[75,13,76,77,87,94])
+]
+guide_ids=[i for _,_,ids in chapters for i in ids]
+assert len(guide_ids)==len(guides) and {file(i,0) for i in guide_ids}==set(guides)
+
+def manual_path(l):
+    return f'docs/accelin-manual-{langs[l]}.txt'
+
+def write_manual(l):
+    lines=['Accelin OS · '+rows[63][l],rows[63][2+l],url(63,l),'']
+    lines.extend(f'{num}. {rows[i][l]}' for num,i in enumerate(guide_ids,1))
+    for num,i in enumerate(guide_ids,1):
+        lines.extend(['',f'{num}. {rows[i][l]}',url(i,l),rows[i][2+l]])
+        step=0
+        for kind,en,ml in guides[file(i,0)]:
+            step=step+1 if kind=='li' else 0
+            if kind=='h2':
+                lines.append('')
+            lines.append((f'{step}. ' if step else '')+(en,ml)[l])
+    Path(manual_path(l)).write_text('\n'.join(lines)+'\n',encoding='utf8')
+
+for language in range(len(langs)):
+    write_manual(language)
 
 write_media()
 urls=[]

@@ -107,3 +107,81 @@ Use a disposable test system with a simulated startup failure. A proposed accept
 1 Open a navigation group, move to a link and press Escape. Check whether focus returns to the group heading. Try searching for initramfs in both language editions.|മെനുവിലെ ഒരു വിഭാഗം തുറന്ന് ലിങ്കിലെത്തി Escape അമർത്തുക. ഫോക്കസ് വിഭാഗത്തിന്റെ തലക്കെട്ടിൽ മടങ്ങുന്നുണ്ടോ നോക്കുക. രണ്ടു ഭാഷകളിലും initramfs തിരയുക.
 # Share the result|ഫലം അറിയിക്കുക
 A useful report can be as simple as “After I pressed Escape in the Learn menu, the menu closed but I could not tell where focus went.” Include the page address and browser. Tell us what you expected to hear next.|ഉദാഹരണത്തിന് പഠന മെനുവിൽ Escape അമർത്തിയപ്പോൾ മെനു അടഞ്ഞെങ്കിലും ഫോക്കസ് എവിടെയാണെന്ന് മനസ്സിലായില്ല എന്ന് അറിയിക്കാം. താൾ വിലാസവും ബ്രൗസറും അടുത്തതായി കേൾക്കാൻ പ്രതീക്ഷിച്ചതും ചേർക്കുക.
+
+@getting-started
+# Explore without installing|ഇൻസ്റ്റാൾ ചെയ്യാതെ പരിചയപ്പെടാം
+1 Open Video tutorials and find the overview. Choose the original video for screen reader speech, or open Listen with audio description for additional narration.|വീഡിയോ പാഠങ്ങളിൽ ആമുഖ വീഡിയോ കണ്ടെത്തുക. സ്ക്രീൻ റീഡറിന്റെ ശബ്ദത്തിന് യഥാർത്ഥ വീഡിയോയും കൂടുതൽ വിവരണത്തിന് ശബ്ദവിവരണം കേൾക്കുക എന്ന ഓപ്ഷനും തിരഞ്ഞെടുക്കുക.
+1 Open Read transcript. Use Tab to reach a time link and Enter to play from that point. The timestamps refer to the original recording.|വിവരണം വായിക്കുക തുറക്കുക. Tab ഉപയോഗിച്ച് സമയത്തിന്റെ ലിങ്കിലെത്തി Enter അമർത്തുക. സമയങ്ങൾ യഥാർത്ഥ വീഡിയോയിലേതാണ്.
+1 In the overview, listen at 0:41 for the applications menu and 0:53 for Calc. The separate audio edition runs on a different timeline.|ആമുഖ വീഡിയോയിൽ 0:41 മുതൽ ആപ്പുകളുടെ മെനുവും 0:53 മുതൽ കാൽക്കും ശ്രദ്ധിക്കുക. പ്രത്യേക ശബ്ദപതിപ്പിൽ സമയം വ്യത്യസ്തമാണ്.
+# Understand the recordings|റെക്കോർഡിങ്ങുകളെക്കുറിച്ച്
+The recordings show a development build in a virtual machine. Speech can sound muffled. English transcripts distinguish actions from spoken feedback and condense some interrupted announcements.|വെർച്വൽ മെഷീനിലെ വികസന പതിപ്പാണ് കാണിക്കുന്നത്. ശബ്ദം മങ്ങിയേക്കാം. ഇംഗ്ലീഷ് എഴുത്തുപതിപ്പിൽ പ്രവർത്തനവും അറിയിപ്പും വേർതിരിച്ചിട്ടുണ്ട്. മുറിഞ്ഞ ചില അറിയിപ്പുകൾ ചുരുക്കിയിട്ടുണ്ട്.
+
+@accessibility-configuration
+# Choose or restore a website theme|വെബ്സൈറ്റിന്റെ തീം തിരഞ്ഞെടുക്കാം
+1 Find Accessibility themes after High contrast. Press Enter to open the menu at the selected theme. Use Up and Down to explore. Escape closes without applying a change.|ഉയർന്ന കോൺട്രാസ്റ്റിനു ശേഷം പ്രാപ്യതാ തീമുകൾ കണ്ടെത്തുക. Enter അമർത്തുമ്പോൾ നിലവിലെ തീമിൽ മെനു തുറക്കും. മുകളിലേക്കും താഴേക്കുമുള്ള അമ്പടയാള കീകൾ ഉപയോഗിക്കുക. മാറ്റമില്ലാതെ അടയ്ക്കാൻ Escape അമർത്തുക.
+1 Press Enter to apply a theme. Try Color-independent for double underlines and patterned borders. The website leaves the colors in screenshots and videos unchanged.|തീം പ്രയോഗിക്കാൻ Enter അമർത്തുക. ഇരട്ട അടിവരയും വ്യത്യസ്ത അരികുകളും ലഭിക്കാൻ നിറത്തെ ആശ്രയിക്കാത്ത രൂപങ്ങളും വരകളും തിരഞ്ഞെടുക്കുക. ചിത്രങ്ങളുടെയും വീഡിയോകളുടെയും നിറം മാറില്ല.
+1 To restore system colors, open the menu, press Home and then Enter. Text size and other reading preferences stay in place. Reset display clears all display preferences.|സിസ്റ്റം നിറങ്ങളിലേക്ക് മടങ്ങാൻ മെനു തുറന്ന് Home, തുടർന്ന് Enter അമർത്തുക. അക്ഷര വലുപ്പവും മറ്റു വായനാ ക്രമീകരണങ്ങളും തുടരും. പഴയ ക്രമീകരണം തിരഞ്ഞെടുത്താൽ എല്ലാ കാഴ്ചാ ക്രമീകരണങ്ങളും പുനഃസ്ഥാപിക്കും.
+# Move settings to another browser|മറ്റൊരു ബ്രൗസറിലേക്ക് മാറ്റാം
+1 In Display settings, choose Export settings. Keep the downloaded accelin-display.json file.|കാഴ്ചാ ക്രമീകരണത്തിൽ ക്രമീകരണങ്ങൾ ഡൗൺലോഡ് ചെയ്യുക തിരഞ്ഞെടുക്കുക. accelin-display.json സൂക്ഷിക്കുക.
+1 Open this website in the destination browser. Choose Import settings and select the file. Check your text size and theme. An invalid file leaves current settings unchanged.|മറ്റേ ബ്രൗസറിൽ ഈ സൈറ്റ് തുറക്കുക. ക്രമീകരണങ്ങൾ ഇറക്കുമതി ചെയ്യുക തിരഞ്ഞെടുത്ത് ഫയൽ നൽകുക. അക്ഷര വലുപ്പവും തീമും പരിശോധിക്കുക. ഫയൽ അസാധുവെങ്കിൽ മാറ്റമുണ്ടാവില്ല.
+# If preferences disappear|ക്രമീകരണങ്ങൾ നഷ്ടപ്പെട്ടാൽ
+Check that you are using the same browser profile and site address. Private windows may discard saved preferences when closed. If the browser blocks local storage, export your settings before leaving.|ഒരേ ബ്രൗസർ പ്രൊഫൈലും സൈറ്റ് വിലാസവുമാണോ എന്ന് പരിശോധിക്കുക. സ്വകാര്യ ജാലകം അടയ്ക്കുമ്പോൾ ക്രമീകരണങ്ങൾ നഷ്ടപ്പെട്ടേക്കാം. ലോക്കൽ സ്റ്റോറേജ് തടഞ്ഞിട്ടുണ്ടെങ്കിൽ പോകും മുമ്പ് ക്രമീകരണങ്ങൾ ഡൗൺലോഡ് ചെയ്യുക.
+
+@keyboard-shortcuts
+# Optional website shortcuts|വെബ്സൈറ്റിലെ ഐച്ഛിക കുറുക്കുവഴികൾ
+Enable shortcuts in Display settings. Move focus outside input fields and lists before trying them. If your screen reader or operating system uses the same keys, use the labeled controls instead.|കാഴ്ചാ ക്രമീകരണത്തിൽ കുറുക്കുവഴികൾ പ്രവർത്തനക്ഷമമാക്കുക. ഇൻപുട്ട് ഫീൽഡുകൾക്കും പട്ടികകൾക്കും പുറത്തേക്ക് ഫോക്കസ് മാറ്റുക. സ്ക്രീൻ റീഡറോ സിസ്റ്റമോ ഈ കീകൾ ഉപയോഗിക്കുന്നുണ്ടെങ്കിൽ പേരുള്ള നിയന്ത്രണങ്ങൾ ഉപയോഗിക്കുക.
+Alt + Shift + D opens Display settings. Alt + Shift + T opens Accessibility themes. Alt + Shift + R toggles the reading ruler. Alt + Shift + M toggles reading mode.|Alt + Shift + D കാഴ്ചാ ക്രമീകരണവും Alt + Shift + T പ്രാപ്യതാ തീമുകളും തുറക്കും. Alt + Shift + R വായനാ വരയും Alt + Shift + M വായനാ മോഡും ഓൺ അല്ലെങ്കിൽ ഓഫ് ചെയ്യും.
+# Accelin boot menu|ആക്സെലിൻ ബൂട്ട് മെനു
+Use the arrow keys to hear another entry. F2 repeats the current selection. Enter starts the selected entry. These commands apply before Linux starts.|മറ്റൊരു ഇനം കേൾക്കാൻ അമ്പടയാള കീകൾ ഉപയോഗിക്കുക. F2 നിലവിലെ തിരഞ്ഞെടുപ്പ് ആവർത്തിക്കും. Enter തിരഞ്ഞെടുത്ത ഇനം ആരംഭിക്കും. ലിനക്സ് തുടങ്ങുന്നതിനു മുമ്പാണ് ഈ കീകൾ ഉപയോഗിക്കുന്നത്.
+
+@user-manual
+# Follow a writing task|എഴുത്ത് പരിശീലനം
+1 In Video tutorials, open the Writer clip. At 0:07 compare the first line in the transcript with the spoken typing feedback.|വീഡിയോ പാഠങ്ങളിൽ റൈറ്റർ തുറക്കുക. 0:07 ൽ എഴുത്തുപതിപ്പിലെ ആദ്യ വരിയും ടൈപ്പ് ചെയ്യുമ്പോഴുള്ള ശബ്ദവും താരതമ്യം ചെയ്യുക.
+1 If the echoes overlap, choose 0.75× playback speed. Use Back 10 seconds to replay the sentence.|അറിയിപ്പുകൾ ഇടകലർന്നാൽ വേഗം 0.75× ആക്കുക. വീണ്ടും കേൾക്കാൻ 10 സെക്കൻഡ് പിന്നോട്ട് തിരഞ്ഞെടുക്കുക.
+# Check a spreadsheet total|സ്പ്രെഡ്ഷീറ്റിലെ തുക പരിശോധിക്കുക
+1 Open the separate Calc clip. At 0:14 identify A1 and its value 100. At 0:24 listen for 200 in B1.|പ്രത്യേക കാൽക്ക് വീഡിയോ തുറക്കുക. 0:14 ൽ A1 എന്ന സെല്ലും 100 എന്ന മൂല്യവും തിരിച്ചറിയുക. 0:24 ൽ B1 ലെ 200 ശ്രദ്ധിക്കുക.
+1 At 0:33 follow the formula in C1. At 0:41 the row shows 100, 200 and 300. Check whether the feedback identifies the cell as well as the result.|0:33 ൽ C1 ലെ സൂത്രവാക്യം ശ്രദ്ധിക്കുക. 0:41 ൽ വരിയിൽ 100, 200, 300 എന്നിവ കാണാം. ഫലത്തോടൊപ്പം സെല്ലും അറിയിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക.
+
+@installation-guide
+# Before a future installation test|ഭാവിയിലെ ഇൻസ്റ്റലേഷൻ പരീക്ഷണത്തിന് മുമ്പ്
+No tested public image or partitioning procedure is provided here. The demonstration is a walkthrough of a development build. Leave your working system unchanged.|പരിശോധിച്ച പൊതു ഇമേജോ പാർട്ടീഷൻ നടപടികളോ ഇവിടെ ലഭ്യമല്ല. വികസന പതിപ്പാണ് വീഡിയോയിൽ കാണിക്കുന്നത്. നിലവിലെ സിസ്റ്റത്തിൽ മാറ്റം വരുത്തരുത്.
+1 List your computer model, keyboard, audio output and assistive devices. Note which device you need to hear startup prompts.|കമ്പ്യൂട്ടർ മോഡൽ, കീബോർഡ്, ശബ്ദ ഉപകരണം, സഹായ ഉപകരണങ്ങൾ എന്നിവ രേഖപ്പെടുത്തുക. തുടക്കത്തിലെ അറിയിപ്പുകൾ കേൾക്കാനുള്ള ഉപകരണം കുറിക്കുക.
+1 Verify that a separate backup opens and that you can access your existing recovery tools without relying on the new system.|വേറിട്ട ബാക്കപ്പ് തുറക്കാമെന്നും പുതിയ സിസ്റ്റത്തെ ആശ്രയിക്കാതെ നിലവിലെ വീണ്ടെടുക്കൽ ഉപകരണങ്ങൾ ഉപയോഗിക്കാമെന്നും ഉറപ്പാക്കുക.
+# When to stop|എപ്പോൾ നിർത്തണം
+If you cannot independently identify the destination drive or hear the effect of a disk operation, stop before confirming. Report the last accessible step without sharing disk identifiers.|ലക്ഷ്യ ഡ്രൈവോ പ്രവർത്തനത്തിന്റെ ഫലമോ തിരിച്ചറിയാനാകുന്നില്ലെങ്കിൽ സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് നിർത്തുക. ഡിസ്കിന്റെ തിരിച്ചറിയൽ വിവരങ്ങൾ ഇല്ലാതെ അവസാനമായി ഉപയോഗിക്കാനായ ഘട്ടം അറിയിക്കുക.
+
+@troubleshooting
+# Locate the last spoken step|അവസാനം കേട്ട ഘട്ടം കണ്ടെത്തുക
+1 Identify the context. Are you playing a web recording or using a development build? For a recording, note the clip and time. The three visual demonstrations are silent by design.|വെബിലെ വീഡിയോയാണോ വികസന പതിപ്പാണോ ഉപയോഗിക്കുന്നത് എന്ന് തിരിച്ചറിയുക. വീഡിയോയുടെ പേരും സമയവും കുറിക്കുക. കാഴ്ചാ സൗകര്യങ്ങൾ കാണിക്കുന്ന മൂന്ന് വീഡിയോകൾക്ക് ശബ്ദമില്ല.
+1 On a test machine, note whether speech stopped at the boot menu, sign-in or desktop. In the spoken boot menu only, press F2 to repeat the selection. Avoid confirming an unknown selection.|പരീക്ഷണ യന്ത്രത്തിൽ ശബ്ദം നിലച്ചത് ബൂട്ട് മെനുവിലോ പ്രവേശനത്തിലോ ഡെസ്ക്ടോപ്പിലോ എന്ന് കുറിക്കുക. ശബ്ദമുള്ള ബൂട്ട് മെനുവിൽ മാത്രം F2 ഉപയോഗിച്ച് തിരഞ്ഞെടുപ്പ് വീണ്ടും കേൾക്കുക. അറിയാത്ത ഇനം സ്ഥിരീകരിക്കരുത്.
+# Write a reproducible report|പ്രശ്നം ആവർത്തിക്കാനുള്ള വിവരങ്ങൾ
+Include the build or page URL, language, audio device, exact keys, expected feedback and actual response. Replace personal filenames and text with examples. Send security issues through the private reporting channel.|പതിപ്പോ താൾ വിലാസമോ, ഭാഷ, ശബ്ദ ഉപകരണം, കീകൾ, പ്രതീക്ഷിച്ച അറിയിപ്പ്, ലഭിച്ച പ്രതികരണം എന്നിവ നൽകുക. സ്വകാര്യ ഫയൽ പേരുകൾക്കും വാചകങ്ങൾക്കും പകരം ഉദാഹരണങ്ങൾ ഉപയോഗിക്കുക. സുരക്ഷാ പ്രശ്നങ്ങൾ സ്വകാര്യമായി റിപ്പോർട്ട് ചെയ്യുക.
+
+@migration-from-windows
+# Check one essential workflow|പ്രധാനപ്പെട്ട ഒരു ജോലി പരിശോധിക്കുക
+1 Choose a daily task such as editing a formatted document. Record the file type and the steps you can complete with your current screen reader.|ഫോർമാറ്റ് ചെയ്ത രേഖ തിരുത്തുന്നതുപോലുള്ള ഒരു ജോലി തിരഞ്ഞെടുക്കുക. ഫയൽ തരവും നിലവിലെ സ്ക്രീൻ റീഡറിൽ ചെയ്യാവുന്ന ഘട്ടങ്ങളും കുറിക്കുക.
+1 When an evaluation build is available, use a sample document. Check reading order, headings, editing, saving and reopening. Compare the result in the original application.|പരീക്ഷണ പതിപ്പ് ലഭിക്കുമ്പോൾ മാതൃകാ രേഖ ഉപയോഗിക്കുക. വായനാക്രമം, തലക്കെട്ടുകൾ, തിരുത്തൽ, സൂക്ഷിക്കൽ, വീണ്ടും തുറക്കൽ എന്നിവ പരിശോധിക്കുക. പഴയ ആപ്പിൽ ഫലം താരതമ്യം ചെയ്യുക.
+# Identify blockers|തടസ്സങ്ങൾ കണ്ടെത്തുക
+If a required Windows application depends on a planned accessibility bridge, keep the existing workflow available. Opening a file alone does not establish accessible editing.|ആവശ്യമായ വിൻഡോസ് ആപ്പിന് ഭാവിയിൽ വരാനിരിക്കുന്ന പ്രാപ്യതാ പാലം വേണമെങ്കിൽ നിലവിലെ സംവിധാനം നിലനിർത്തുക. ഫയൽ തുറന്നതുകൊണ്ട് മാത്രം തിരുത്താനാകുമെന്ന് ഉറപ്പില്ല.
+
+@migration-from-linux
+# Compare two sessions|രണ്ട് സെഷനുകൾ താരതമ്യം ചെയ്യുക
+1 Record how you log in, switch windows and recover speech on your current desktop. Note any custom keyboard layout and voice settings.|നിലവിലെ ഡെസ്ക്ടോപ്പിൽ പ്രവേശിക്കുന്നതും ജാലകങ്ങൾ മാറുന്നതും ശബ്ദം വീണ്ടെടുക്കുന്നതും രേഖപ്പെടുത്തുക. കീബോർഡ് വിന്യാസവും ശബ്ദ ക്രമീകരണവും കുറിക്കുക.
+1 During a future evaluation, repeat one task with the same keyboard and headphones. Record the first key that behaves differently and what receives focus.|ഭാവിയിലെ പരീക്ഷണത്തിൽ അതേ കീബോർഡും ഹെഡ്ഫോണും ഉപയോഗിച്ച് ഒരു ജോലി ആവർത്തിക്കുക. വ്യത്യാസമുള്ള ആദ്യ കീയും ഫോക്കസ് കിട്ടിയ ഇനവും രേഖപ്പെടുത്തുക.
+# Keep configurations separate|ക്രമീകരണങ്ങൾ വേർതിരിക്കുക
+Keep a backup of your existing profile. Recreate one preference at a time in a test profile. Importing an entire desktop configuration may overwrite useful defaults.|നിലവിലെ പ്രൊഫൈലിന്റെ ബാക്കപ്പ് സൂക്ഷിക്കുക. പരീക്ഷണ പ്രൊഫൈലിൽ ഓരോ ക്രമീകരണമായി പുനഃസൃഷ്ടിക്കുക. മുഴുവൻ ക്രമീകരണവും പകർത്തിയാൽ ആദ്യ ക്രമീകരണങ്ങൾ നഷ്ടപ്പെട്ടേക്കാം.
+
+@developer-documentation
+# Prepare a documentation change|രേഖകളിലെ മാറ്റം തയ്യാറാക്കുക
+1 Read CONTRIBUTING.md. For a website guide, edit _web/guides.txt. Each line contains English and Malayalam separated by a vertical bar. Keep heading order consistent so section links remain useful.|CONTRIBUTING.md വായിക്കുക. വെബ്സൈറ്റ് സഹായിക്ക് _web/guides.txt തിരുത്തുക. ഓരോ വരിയിലും ഇംഗ്ലീഷും മലയാളവും ലംബ വരയാൽ വേർതിരിക്കുന്നു. വിഭാഗങ്ങളുടെ ലിങ്കുകൾ നിലനിർത്താൻ തലക്കെട്ടുകളുടെ ക്രമം പാലിക്കുക.
+1 From the repository root run python -B -X utf8 _web/build.py. Review the generated HTML and both text manuals. Never add private verification files or local credentials to a change.|ശേഖരത്തിന്റെ പ്രധാന ഫോൾഡറിൽ python -B -X utf8 _web/build.py പ്രവർത്തിപ്പിക്കുക. സൃഷ്ടിച്ച HTML ഉം രണ്ടു മാനുവലുകളും പരിശോധിക്കുക. സ്വകാര്യ സ്ഥിരീകരണ ഫയലുകളോ പ്രവേശന വിവരങ്ങളോ ചേർക്കരുത്.
+# Verify the user journey|ഉപയോക്താവിന്റെ അനുഭവം പരിശോധിക്കുക
+With Python Playwright and Edge installed, run python -B -X utf8 _web/check.py. Then open both language versions with a screen reader. Activate a contents link, confirm the heading receives focus and check the next reading position.|Python Playwright ഉം Edge ഉം ഉണ്ടെങ്കിൽ python -B -X utf8 _web/check.py പ്രവർത്തിപ്പിക്കുക. സ്ക്രീൻ റീഡറിൽ രണ്ടു ഭാഷകളിലും താൾ തുറക്കുക. ഉള്ളടക്ക ലിങ്ക് തുറന്ന് തലക്കെട്ടിന് ഫോക്കസ് കിട്ടുന്നുണ്ടോ എന്നും തുടർവായന എവിടെ തുടങ്ങുന്നുവെന്നും പരിശോധിക്കുക.
+
+@api-documentation
+# Example integration proposal|സംയോജനത്തിനുള്ള മാതൃകാ നിർദേശം
+This example describes expected behavior for discussion. It defines no callable method, event name or supported interface.|ചർച്ചയ്ക്കുള്ള പ്രതീക്ഷിത പെരുമാറ്റമാണ് ഇത്. ഉപയോഗിക്കാവുന്ന രീതിയോ ഇവന്റിന്റെ പേരോ പിന്തുണയുള്ള ഇന്റർഫേസോ ഇത് നിർവചിക്കുന്നില്ല.
+1 Describe the source and focus owner. For a spreadsheet, specify the selected cell, visible value and relevant headings. State which information must remain private.|ഉറവിടവും ഫോക്കസുള്ള ഘടകവും വിവരിക്കുക. സ്പ്രെഡ്ഷീറ്റിൽ തിരഞ്ഞെടുത്ത സെൽ, കാണുന്ന മൂല്യം, തലക്കെട്ടുകൾ എന്നിവ നൽകുക. സ്വകാര്യമായി സൂക്ഷിക്കേണ്ട വിവരങ്ങൾ വ്യക്തമാക്കുക.
+1 Move rapidly from A1 through B1 to C1 using sample values. Specify whether the final announcement matches C1 and whether any earlier value interrupts it.|മാതൃകാ മൂല്യങ്ങൾ ഉപയോഗിച്ച് A1 ൽ നിന്ന് B1 വഴി C1 ലേക്ക് വേഗത്തിൽ നീങ്ങുക. അവസാന അറിയിപ്പ് C1 നോട് യോജിക്കുന്നുണ്ടോ എന്നും മുൻ മൂല്യം തടസ്സപ്പെടുത്തുന്നുണ്ടോ എന്നും കുറിക്കുക.
+# Include failure cases|പരാജയ സാഹചര്യങ്ങൾ ചേർക്കുക
+Repeat with an empty cell and with focus leaving the grid. Record the final focus, spoken response and any stale announcement. Keep observed results separate from proposed behavior.|ശൂന്യമായ സെല്ലിലും ഫോക്കസ് പട്ടികയ്ക്ക് പുറത്തേക്ക് മാറ്റിയും ആവർത്തിക്കുക. അവസാന ഫോക്കസും ശബ്ദവും പഴയ അറിയിപ്പുകളും രേഖപ്പെടുത്തുക. നിരീക്ഷിച്ച ഫലവും നിർദേശിച്ച പെരുമാറ്റവും വേർതിരിക്കുക.

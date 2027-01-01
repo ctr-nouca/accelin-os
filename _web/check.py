@@ -124,6 +124,17 @@ with sync_playwright() as p:
  for prefix in ('','ml-'):
   t.goto(root+prefix+'documentation.html')
   assert t.locator('main article a[href$="spoken-boot-and-dual-boot.html"]').count()>=1
+  manual=t.locator('main article a[download]').get_attribute('href')
+  response=t.request.get(root+manual)
+  assert response.ok and response.body()==Path(manual).read_bytes()
+  chapters=re.findall(r'^https://accelin.org/(.+?\.html)$',response.body().decode('utf8').replace('\r',''),re.M)[1:]
+  assert len(set(chapters))==len(chapters)==22
+  for chapter in chapters:
+   assert t.locator('main article a[href="'+chapter+'"]').count()>=1
+   assert 'class="contents"' in Path(chapter).read_text(encoding='utf8')
+  t.goto(root+prefix+'accessibility-configuration.html')
+  t.locator('.contents a').last.press('Enter')
+  assert t.evaluate('document.activeElement.id')=='part-3'
   t.goto(root+prefix+'spoken-boot-and-dual-boot.html')
   assert 'Flite' in t.locator('main article').inner_text()
   jump=t.locator('.contents a').nth(1)

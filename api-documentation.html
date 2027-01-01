@@ -48,7 +48,15 @@
 <button>Search</button> <a href="directory.html" >All pages</a></form></details>
 </div></header>
 <main id="main" tabindex="-1"><div class="banner"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" >Home</a><span aria-hidden="true">/</span><a href="documentation.html" >Learn</a><span aria-hidden="true">/</span><span aria-current="page">API documentation</span></nav><h1>API documentation</h1></div></div>
-<div class="wrap content"><article><p class="summary">No public API contract exists. Integration proposals should specify event ordering, focus ownership, error handling and which text may be spoken.</p>
+<div class="wrap content"><article><p class="summary">No public API contract exists. Integration proposals should specify event ordering, focus ownership, error handling and which text may be spoken.</p><nav class="contents" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#part-1">Example integration proposal</a></li><li><a href="#part-2">Include failure cases</a></li></ul></nav>
+<h2 id="part-1" tabindex="-1">Example integration proposal</h2>
+<p>This example describes expected behavior for discussion. It defines no callable method, event name or supported interface.</p>
+<ol>
+<li>Describe the source and focus owner. For a spreadsheet, specify the selected cell, visible value and relevant headings. State which information must remain private.</li>
+<li>Move rapidly from A1 through B1 to C1 using sample values. Specify whether the final announcement matches C1 and whether any earlier value interrupts it.</li>
+</ol>
+<h2 id="part-2" tabindex="-1">Include failure cases</h2>
+<p>Repeat with an empty cell and with focus leaving the grid. Record the final focus, spoken response and any stale announcement. Keep observed results separate from proposed behavior.</p><div class="links"><a href="technical-architecture-notes.html" >Technical architecture notes</a><a href="accessibility-testing.html" >Accessibility testing</a><a href="contribute-to-accelin.html" >Contribute to Accelin</a></div>
 <p><a href="https://github.com/ctr-nouca/accelin-os/tree/main/docs/demos" >Project reference on GitHub · docs/demos</a></p>
 <button id="save" hidden aria-pressed="false">Save page</button> <span role="status" id="status"></span>
 <h2>Explore further</h2><div class="links"><a href="documentation.html" >Documentation</a><a href="directory.html" >All pages</a></div><nav class="pager" aria-label="Section pages"><a href="technical-architecture-notes.html" >Previous · Technical architecture notes</a><a href="tutorials.html" >Next · Tutorials</a></nav></article>

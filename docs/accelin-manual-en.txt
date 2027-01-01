@@ -1,0 +1,310 @@
+Accelin OS · Documentation
+Start with the spoken boot tour or find a keyboard command. These guides describe the development build. No account is required.
+https://accelin.org/documentation.html
+
+1. Getting started
+2. Accessibility configuration
+3. Keyboard shortcuts
+4. User manual
+5. Installation guide
+6. Migration from Windows
+7. Migration from Linux
+8. Spoken boot and dual boot
+9. Accelin Reader
+10. Recovery and Task Manager
+11. Troubleshooting
+12. Recovery guide
+13. Assistive technology integration
+14. Application installation
+15. Windows app compatibility
+16. Performance and reliability
+17. Developer documentation
+18. System architecture
+19. Technical architecture notes
+20. API documentation
+21. Accessibility testing
+22. Public roadmap
+
+1. Getting started
+https://accelin.org/getting-started.html
+Open the overview and read its timed descriptions. At 41 seconds follow the applications menu. At 53 seconds switch attention to Calc.
+
+Explore without installing
+1. Open Video tutorials and find the overview. Choose the original video for screen reader speech, or open Listen with audio description for additional narration.
+2. Open Read transcript. Use Tab to reach a time link and Enter to play from that point. The timestamps refer to the original recording.
+3. In the overview, listen at 0:41 for the applications menu and 0:53 for Calc. The separate audio edition runs on a different timeline.
+
+Understand the recordings
+The recordings show a development build in a virtual machine. Speech can sound muffled. English transcripts distinguish actions from spoken feedback and condense some interrupted announcements.
+
+2. Accessibility configuration
+https://accelin.org/accessibility-configuration.html
+Choose among 15 website themes, restore system colors or transfer reading preferences. These settings affect this website only.
+
+Choose or restore a website theme
+1. Find Accessibility themes after High contrast. Press Enter to open the menu at the selected theme. Use Up and Down to explore. Escape closes without applying a change.
+2. Press Enter to apply a theme. Try Color-independent for double underlines and patterned borders. The website leaves the colors in screenshots and videos unchanged.
+3. To restore system colors, open the menu, press Home and then Enter. Text size and other reading preferences stay in place. Reset display clears all display preferences.
+
+Move settings to another browser
+1. In Display settings, choose Export settings. Keep the downloaded accelin-display.json file.
+2. Open this website in the destination browser. Choose Import settings and select the file. Check your text size and theme. An invalid file leaves current settings unchanged.
+
+If preferences disappear
+Check that you are using the same browser profile and site address. Private windows may discard saved preferences when closed. If the browser blocks local storage, export your settings before leaving.
+
+3. Keyboard shortcuts
+https://accelin.org/keyboard-shortcuts.html
+Boot menu — arrows select, Enter starts. Magnifier — Super + Shift + Up zooms in, Super + Escape restores the view. Contrast preview — Space.
+
+Optional website shortcuts
+Enable shortcuts in Display settings. Move focus outside input fields and lists before trying them. If your screen reader or operating system uses the same keys, use the labeled controls instead.
+Alt + Shift + D opens Display settings. Alt + Shift + T opens Accessibility themes. Alt + Shift + R toggles the reading ruler. Alt + Shift + M toggles reading mode.
+
+Accelin boot menu
+Use the arrow keys to hear another entry. F2 repeats the current selection. Enter starts the selected entry. These commands apply before Linux starts.
+
+4. User manual
+https://accelin.org/user-manual.html
+Follow three everyday tasks in the demo library: open the application menu, enter text in Writer and calculate a total in Calc.
+
+Follow a writing task
+1. In Video tutorials, open the Writer clip. At 0:07 compare the first line in the transcript with the spoken typing feedback.
+2. If the echoes overlap, choose 0.75× playback speed. Use Back 10 seconds to replay the sentence.
+
+Check a spreadsheet total
+1. Open the separate Calc clip. At 0:14 identify A1 and its value 100. At 0:24 listen for 200 in B1.
+2. At 0:33 follow the formula in C1. At 0:41 the row shows 100, 200 and 300. Check whether the feedback identifies the cell as well as the result.
+
+5. Installation guide
+https://accelin.org/installation-guide.html
+An installer guide awaits a tested image. Before a future test, identify the target disk, verify backups and arrange an accessible recovery method.
+
+Before a future installation test
+No tested public image or partitioning procedure is provided here. The demonstration is a walkthrough of a development build. Leave your working system unchanged.
+1. List your computer model, keyboard, audio output and assistive devices. Note which device you need to hear startup prompts.
+2. Verify that a separate backup opens and that you can access your existing recovery tools without relying on the new system.
+
+When to stop
+If you cannot independently identify the destination drive or hear the effect of a disk operation, stop before confirming. Report the last accessible step without sharing disk identifiers.
+
+6. Migration from Windows
+https://accelin.org/migration-from-windows.html
+List essential apps, file formats and assistive devices. Test a copy of a real task before switching. Windows app bridges remain planned.
+
+Check one essential workflow
+1. Choose a daily task such as editing a formatted document. Record the file type and the steps you can complete with your current screen reader.
+2. When an evaluation build is available, use a sample document. Check reading order, headings, editing, saving and reopening. Compare the result in the original application.
+
+Identify blockers
+If a required Windows application depends on a planned accessibility bridge, keep the existing workflow available. Opening a file alone does not establish accessible editing.
+
+7. Migration from Linux
+https://accelin.org/migration-from-linux.html
+Record your desktop, reader, voice and shortcuts. Compare workflows and preserve configuration backups. No in-place migration is documented.
+
+Compare two sessions
+1. Record how you log in, switch windows and recover speech on your current desktop. Note any custom keyboard layout and voice settings.
+2. During a future evaluation, repeat one task with the same keyboard and headphones. Record the first key that behaves differently and what receives focus.
+
+Keep configurations separate
+Keep a backup of your existing profile. Recreate one preference at a time in a test profile. Importing an entire desktop configuration may overwrite useful defaults.
+
+8. Spoken boot and dual boot
+https://accelin.org/spoken-boot-and-dual-boot.html
+On compatible systems use the arrows to hear each operating system, then Enter to start your choice. Available entries depend on the machine.
+
+What the installer sets up
+In the development build, the installer sets up Accelin’s own spoken boot manager for supported UEFI dual-boot installations. UEFI is the firmware interface that lets the computer start a boot program before it loads an operating system.
+The graphical menu provides its own screen reading for system selection. GRUB can still take part in loading Linux after you choose it. The spoken selection happens before that step.
+
+Two speech engines in the boot menu
+The boot menu integrates two text-to-speech engines, eSpeak NG and Flite. The tested Flite voice is SLT. The menu reads the selected operating system aloud and can repeat it on demand. These checks cover the boot menu itself.
+
+Choose a system by ear
+1. Listen for the current choice when the menu opens.
+2. Use the arrow keys to move. A new selection interrupts the previous announcement.
+3. Press F2 to hear the current choice again. Check the name before pressing Enter.
+4. Press Enter to start the selected system.
+
+Follow the recording
+The recording opens on Windows Boot Manager. At 4 seconds the selection moves to Ubuntu. At 6 seconds Accelin starts. The sign-in panel appears at 24 seconds. These are markers for this recording. Startup time and available entries vary by computer.
+The boot manager remembers speech preferences. Its menu reader covers the choices it presents. It cannot establish whether every firmware setup screen or emergency shell will speak.
+
+9. Accelin Reader
+https://accelin.org/accelin-reader.html
+Accelin Reader speaks focused controls and application content. In the Calc clip, listen for the value as focus moves to the next cell.
+
+Follow the keyboard
+In the desktop recording, listen as the applications menu opens. Each change of category gives the reader a new item to announce. The useful question is whether you can tell what pressing Enter will open.
+
+Try a listening exercise
+Use the Calc recording on the office applications page. First listen without looking at the sheet. Note the selected cell and its value. Then compare what you heard with the timed guide.
+1. At 14 seconds, follow the first entry in A1.
+2. At 24 seconds, follow the second entry in B1.
+3. At 41 seconds, check the total in C1. The row contains 100, 200 and 300.
+
+Report confusing speech
+A delayed announcement and an incorrect announcement can feel similar. Tell us which key you pressed, which value you expected and what you heard first. If you used a recording, include the time. Virtual machine audio may sound muffled.
+
+10. Recovery and Task Manager
+https://accelin.org/recovery-and-task-manager.html
+Independent speech lets you restart the desktop reader or close a stalled app. A complete system freeze is a different failure and remains unverified.
+
+The reader stops responding
+Suppose you are editing a document and speech suddenly stops. If Recovery and Task Manager still speaks, its independent speech lets you identify the reader restart option. Restarting only the reader lets other applications stay open.
+
+One application stops responding
+Check the application name before closing it. Closing a stalled application can discard its unsaved changes. Once speech returns, confirm where keyboard focus is before continuing to type.
+
+Limits of the current evidence
+If the whole system stops processing input or audio, the recovery tool may also be unreachable. The proposal describes loading a separate recovery system into memory. Its behavior during a complete freeze still needs hardware testing.
+
+11. Troubleshooting
+https://accelin.org/troubleshooting.html
+Magnifier fails with Crystal Midnight? Enable Reduce transparency in taskbar settings. If the issue persists, report the theme, zoom level and exact steps.
+
+Locate the last spoken step
+1. Identify the context. Are you playing a web recording or using a development build? For a recording, note the clip and time. The three visual demonstrations are silent by design.
+2. On a test machine, note whether speech stopped at the boot menu, sign-in or desktop. In the spoken boot menu only, press F2 to repeat the selection. Avoid confirming an unknown selection.
+
+Write a reproducible report
+Include the build or page URL, language, audio device, exact keys, expected feedback and actual response. Replace personal filenames and text with examples. Send security issues through the private reporting channel.
+
+12. Recovery guide
+https://accelin.org/recovery-guide.html
+If desktop speech stops, try restarting the reader through Recovery and Task Manager before closing applications. Its activation shortcut has not been published.
+
+Identify where speech stopped
+1. Before starting the operating system, try F2 in the Accelin boot menu to repeat the current choice.
+2. If the desktop was already running, check whether Recovery and Task Manager can speak. Avoid a full restart if unsaved work remains open.
+3. If Linux stops while trying to mount its main filesystem, a different environment may be running. Desktop recovery instructions do not apply there.
+
+Planned speech for the initramfs shell
+An emergency shell is a text prompt that can appear before the desktop loads. Work on accessibility for this shell is queued to begin when funding becomes available. We have no verified spoken repair procedure for it today.
+Proposed checks include hearing the prompt, reviewing the startup error, editing a command and reading its output. If you cannot confirm the prompt or target disk, avoid entering repair commands blindly.
+
+13. Assistive technology integration
+https://accelin.org/assistive-technology-integration.html
+The Android runtime connects to Accelin Core for focus and speech. Test whether a control exposes its name, role and state before assuming the whole app is accessible.
+
+Android in the development build
+The 30 December 2026 build uses Accelin’s own Android compatibility runtime. It replaced the earlier Waydroid container approach. The runtime connects to Accelin Core and Reader for keyboard focus, text editing and speech.
+
+What internal tests covered
+Development checks included installing packages, launching ARM64 and x86-64 test applications, keyboard navigation and Reader feedback on network permissions. Testers also checked both cancelling and confirming app removal.
+
+What remains open
+Third-party applications still need task-level checks on physical devices. A game may start but have menus you cannot navigate by keyboard. Using the host graphics processor for Android gaming remains a development goal.
+
+14. Application installation
+https://accelin.org/application-installation.html
+In the development build, open a trusted Android APK to install it. Launch from the desktop. Use Android Application Manager to remove it.
+
+Install and launch an Android application
+These steps describe the development build. A public installer is not available yet. Use a test package from a trusted source and check what permissions the application requests.
+1. Open the APK file with Android Package Installer. APK is the package format used to distribute Android apps.
+2. After installation, open the application from the desktop. Check whether the reader identifies the first focused control.
+3. Try one task from beginning to end. For example, type a short note, correct a word and check that the saved text can be read again.
+
+Remove an application
+Open Android Application Manager, select the application and press Delete or choose Uninstall. Check the selected name before confirming. Cancel if you need to keep the application or its private data.
+Confirming removal clears the app’s private data and permissions. Shared documents and the original APK remain. Removing the app is therefore different from deleting a downloaded APK.
+
+15. Windows app compatibility
+https://accelin.org/windows-app-compatibility.html
+Proposed bridges would pass MSAA, IAccessible and UI Automation information to Accelin Core. No Windows application is confirmed.
+
+Two planned accessibility bridges
+Microsoft Active Accessibility (MSAA) uses the IAccessible interface. The proposed bridge would pass a control’s name, role, state and supported actions to Accelin Core. For example, a user needs to hear both the name of a checkbox and whether it is checked.
+The second bridge would translate Microsoft UI Automation (UIA) elements, properties and events. If both interfaces describe the same button, a key test is whether Reader announces it only once and follows focus to the next control.
+
+A proposed test in Wine and CrossOver
+Use the same application version and sample document in each environment. Open a dialog, change a value, cancel it and check whether focus returns to the original field. Record differences in what was spoken.
+This is a design and testing plan. There is no confirmed list of accessible Windows applications or a release date for these bridges.
+
+16. Performance and reliability
+https://accelin.org/performance-and-reliability.html
+To measure speech delay, time the interval from each arrow key to the first correct cell announcement. Repeat with the same sheet and hardware. No independent benchmark is published.
+
+A repeatable spreadsheet test
+1. Prepare a small sheet with distinct row and column headings and a different value in every cell. Start at the same cell on each run.
+2. Record the build, computer, audio output, voice and speech rate. Keep them fixed when comparing two navigation runs.
+3. Move one cell at a time, then try a short burst of arrow keys. Record the final cell and the first correct information spoken about it.
+
+Separate speed from accuracy
+Fast speech can still give the wrong value. Count missed, repeated and outdated announcements separately. If nothing relevant is spoken, record a missed announcement instead of assigning a zero delay.
+Report the number of trials and the range of delays. The public videos illustrate the workflow. Their edited timings and virtual machine audio cannot establish a latency benchmark.
+
+17. Developer documentation
+https://accelin.org/developer-documentation.html
+Public work currently covers documentation, test plans and accessibility feedback. Describe the user need and acceptance checks before proposing changes.
+
+Prepare a documentation change
+1. Read CONTRIBUTING.md. For a website guide, edit _web/guides.txt. Each line contains English and Malayalam separated by a vertical bar. Keep heading order consistent so section links remain useful.
+2. From the repository root run python -B -X utf8 _web/build.py. Review the generated HTML and both text manuals. Never add private verification files or local credentials to a change.
+
+Verify the user journey
+With Python Playwright and Edge installed, run python -B -X utf8 _web/check.py. Then open both language versions with a screen reader. Activate a contents link, confirm the heading receives focus and check the next reading position.
+
+18. System architecture
+https://accelin.org/system-architecture.html
+Applications send information about focus and content to Accelin Core. Accelin Reader turns it into speech. Recovery has its own speech path.
+
+Before the desktop starts
+On a supported dual-boot setup, the firmware starts Accelin’s spoken boot manager. The manager announces the available systems as you move through them. This speech works before the selected Linux kernel starts.
+After you select Linux, early startup has a different job. It must make the main filesystem available. If that fails, the system may open a command prompt in a temporary environment called initramfs. Speech for this prompt is planned.
+
+How Accelin Core follows focus
+Focus identifies the control that will receive your next keystroke. In a spreadsheet a value alone can be misleading. For example, the same number might represent an amount budgeted or an amount already spent.
+The modified Calc application supplies the selected value and its row and column headings directly to Core. Other Linux applications can expose information through AT-SPI, the desktop accessibility interface. The two paths need separate testing.
+
+When speech stops
+Recovery and Task Manager can speak independently of the desktop reader. This matters when the document is still open and restarting the reader could let you continue working. A fully frozen computer needs a separate recovery test.
+
+19. Technical architecture notes
+https://accelin.org/technical-architecture-notes.html
+Trace a Calc selection through Core to Reader. Check that rapid focus changes cancel stale values and preserve the current headings. These are test goals.
+
+Review the direct path
+When a user moves from a long description to a numeric cell, the design gives navigation priority over finishing the old description. Track the key event, the new selection and the first relevant speech as separate observations.
+
+Check the compatibility path separately
+For a Linux application using AT-SPI, check what the application exposes when focus changes. Compare the reported name, role and state with what Accelin Reader announces. A missing label in the application and a dropped announcement in Reader require different fixes.
+
+Record a reproducible example
+Include the application version, reader settings, steps, expected output and actual output. Use synthetic test data. Do not attach a private spreadsheet, a password or an unredacted activity log.
+
+20. API documentation
+https://accelin.org/api-documentation.html
+No public API contract exists. Integration proposals should specify event ordering, focus ownership, error handling and which text may be spoken.
+
+Example integration proposal
+This example describes expected behavior for discussion. It defines no callable method, event name or supported interface.
+1. Describe the source and focus owner. For a spreadsheet, specify the selected cell, visible value and relevant headings. State which information must remain private.
+2. Move rapidly from A1 through B1 to C1 using sample values. Specify whether the final announcement matches C1 and whether any earlier value interrupts it.
+
+Include failure cases
+Repeat with an empty cell and with focus leaving the grid. Record the final focus, spoken response and any stale announcement. Keep observed results separate from proposed behavior.
+
+21. Accessibility testing
+https://accelin.org/accessibility-testing.html
+Try the website with a keyboard or reader. Record the browser, assistive technology, steps, expected focus and actual result. A diagnosis is unnecessary.
+
+A ten-minute website review
+1. Start at the homepage. Press Tab once and activate Skip to content. Check that the next Tab reaches the demo link.
+2. Reload the page. Use the High contrast button, choose a palette and increase text size. Open another page to check that both choices persist.
+3. Open a navigation group, move to a link and press Escape. Check whether focus returns to the group heading. Try searching for initramfs in both language editions.
+
+Share the result
+A useful report can be as simple as “After I pressed Escape in the Learn menu, the menu closed but I could not tell where focus went.” Include the page address and browser. Tell us what you expected to hear next.
+
+22. Public roadmap
+https://accelin.org/public-roadmap.html
+The first six funded months focus on installer preparation and pilot planning. Later goals include dictation, alternative input devices and language support. Dates depend on funding and testing.
+
+Early boot accessibility after funding
+Work on screen reader access to the emergency initramfs shell is queued to start when funding becomes available. The goal is to let a user review an early startup error and interact with the command prompt by ear if Linux cannot mount its root filesystem.
+
+How to evaluate this work
+Use a disposable test system with a simulated startup failure. A proposed acceptance test is to identify the prompt, repeat the error, edit a harmless command and review the result without sighted assistance. These checks are separate from boot menu navigation and desktop recovery.
