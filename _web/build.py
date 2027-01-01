@@ -1,0 +1,146 @@
+"""Run from the repository root with Python 3.11 or newer."""
+from pathlib import Path
+from html import escape
+import re
+
+rows = [None]+[line.split('|') for line in Path('_web/pages.txt').read_text(encoding='utf-8-sig').splitlines()]
+assert len(rows)==129 and all(len(r)==4 for r in rows[1:])
+groups = {1:('Project','പദ്ധതി'),11:('Technology','സാങ്കേതികവിദ്യ'),21:('Accessibility','പ്രാപ്യത'),38:('Applications','ആപ്പുകൾ'),53:('Downloads','ഡൗൺലോഡ്'),63:('Learn','പഠനം'),82:('Community','സമൂഹം'),98:('Funding','ധനസഹായം'),109:('News and research','വാർത്തയും ഗവേഷണവും'),119:('Policies','നയങ്ങൾ')}
+langs=['en','ml']
+base='https://ctr-nouca.github.io/accelin-os/'
+repo='https://github.com/ctr-nouca/accelin-os'
+mail='mailto:ctr.nouca@gmail.com'
+demo='docs/demos/'
+visual=demo+'display-accessibility/'
+refs={1:'README.md',11:'docs/architecture',21:'docs/accessibility',38:'docs/architecture',53:'ROADMAP.md',63:'docs/demos',82:'CONTRIBUTING.md',98:'FUNDING.md',109:'docs/linux-migration-barriers.md',119:'docs/licensing.md',125:'CODE_OF_CONDUCT.md',126:'SECURITY.md',128:'TRADEMARKS.md',94:'ROADMAP.md',6:'docs/linux-migration-barriers.md',18:'SECURITY.md'}
+related={1:[79,12,94,98],9:[53,94,100],10:[91,126],12:[52,50,79],15:[16,14],17:[39,87],18:[126,119],21:[25,26,33,34],22:[23,79],23:[69,25],25:[26,71],33:[32,79],36:[25,26],37:[87,50],38:[39,50,52],48:[49,73],53:[55,79,94],63:[64,69,71,79],67:[39,78,79],68:[25,26,34],71:[72,93,91],80:[25,72,53],82:[83,85,91],91:[126],98:[100,102,107],109:[95,118],111:[112,10],119:[124,127,10],121:[91,10]}
+def file(n,l):
+    name='index' if n==1 else 'directory' if not n else re.sub('[^a-z0-9]+','-',rows[n][0].lower()).strip('-')
+    return ('ml-' if l else '')+name+'.html'
+
+def a(url,label,attrs=''):
+    return f'<a href="{escape(url)}" {attrs}>{label}</a>'
+
+def render(n,l):
+    def tr(en,ml): return (en,ml)[l]
+    def title(i): return rows[i][l] if i else tr('All pages','എല്ലാ താളുകളും')
+    def link(i,label=None): return a(file(i,l),label or title(i),'aria-current="page"' if n==i else '')
+    def links(nums): return '<div class="links">'+''.join(link(j) for j in nums if j!=n)+'</div>'
+    def section(i): return max(x for x in groups if x<=max(i,1))
+    g=section(n)
+    def listing(k):
+        return '<ul>'+''.join('<li>'+link(j)+'</li>' for j in range(1,129) if section(j)==k)+'</ul>'
+    def select(name,label,options):
+        return f'<label>{label}<select id="{name}">'+''.join(f'<option value="{v}">{s}</option>' for v,s in options)+'</select></label>'
+    theme=select('theme',tr('Theme','തീം'),zip(['auto','light','dark','contrast'],tr(['System','Light','Dark','High contrast'],['സിസ്റ്റം','വെളിച്ചം','ഇരുട്ട്','ഉയർന്ന കോൺട്രാസ്റ്റ്'])))
+    size=select('size',tr('Text size','അക്ഷര വലുപ്പം'),[(v,str(v)+'%') for v in [100,112,125,150,175,200]])
+    desc=rows[n][2+l] if n else tr('Search all 128 topics by title.','128 വിഷയങ്ങൾ തലക്കെട്ടനുസരിച്ച് തിരയുക.')
+    alt=1-l
+    head=f'''<!doctype html>
+<html lang="{langs[l]}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title(n)} · Accelin OS — {groups[g][l]}</title>
+<meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{base+file(n,l)}">
+<link rel="alternate" hreflang="{langs[alt]}" href="{base+file(n,alt)}">
+<link rel="alternate" hreflang="{langs[l]}" href="{base+file(n,l)}">
+<link rel="icon" href="docs/accelin.png"><link rel="stylesheet" href="site.css">
+<script src="preferences.js"></script></head>
+<body id="top"><a class="skip" href="#main">{tr('Skip to content','ഉള്ളടക്കത്തിലേക്ക്')}</a>
+<header><div class="wrap bar">
+<a class="brand" href="{file(1,l)}"><img src="docs/accelin.png" width="42" height="42" alt="">Accelin</a>
+<nav aria-label="{tr('Main','പ്രധാന മെനു')}">{link(21)}{link(63)}{link(98,tr('Support','സഹായം'))}{link(0,tr('All pages','എല്ലാ താളുകളും'))}
+<a lang="{langs[alt]}" href="{file(n,alt)}">{tr('മലയാളം','English')}</a>
+<details hidden id="display"><summary>{tr('Display','കാഴ്ച')}</summary><div class="tools">{theme}{size}
+<button id="clear">{tr('Reset display','കാഴ്ച പുനഃക്രമീകരിക്കുക')}</button></div></details>
+</nav></div></header>
+<main id="main" tabindex="-1">'''
+    foot=f'''</main><footer class="wrap"><div class="bar">
+<a href="#top">{tr('Back to top','മുകളിലേക്ക്')}</a>
+{links([10,119,121,126,122])}{a(repo,'GitHub')}</div>
+<p class="small">Accelin contributors · CC BY-SA 4.0 · {tr('Documentation adapted from the Accelin project.','ആക്സെലിൻ രേഖകളെ ആധാരമാക്കി.')}</p></footer></body></html>'''
+    def video():
+        return f'''<video controls playsinline preload="none" poster="boot-menu.jpg" aria-label="{tr('Accelin overview','ആക്സെലിൻ അവലോകനം')}">
+<source src="{demo}overview.mp4" type="video/mp4"><track kind="captions" label="English action descriptions" src="overview.vtt" srclang="en" default></video>
+<div class="links">{a(demo+'overview.txt',tr('Timed descriptions (English)','സമയക്കുറിപ്പ് (ഇംഗ്ലീഷ്)'))}{a(demo+'overview.mp4',tr('Open MP4','MP4 തുറക്കുക'))}</div>'''
+    shots={
+        'magnifier-start':tr('Zoom is set to 150% with magnification off.','സൂം 150% ആണ്. വലുതാക്കൽ ഓഫാണ്.'),
+        'magnifier-150':tr('At 150% the enabled checkbox has focus.','150% സൂമിൽ ഫോക്കസ് ചെക്ക്ബോക്സിലാണ്.'),
+        'magnifier-200':tr('At 200% the outlined Zoom list nearly fills the screen.','200% സൂമിൽ ജാലകം സ്ക്രീനിൽ നിറയുന്നു.'),
+        'standard':tr('Dark grey Quick Access panel with high contrast unchecked.','ചാരനിറത്തിലുള്ള പാനലിൽ കോൺട്രാസ്റ്റ് തിരഞ്ഞെടുത്തിട്ടില്ല.'),
+        'high-contrast':tr('White outlines separate controls on black after saving high contrast.','കറുപ്പിൽ വെളുത്ത വരകൾ നിയന്ത്രണങ്ങൾ വേർതിരിക്കുന്നു.'),
+        'library':tr('The text editor shows the full sample library schedule.','ലൈബ്രറിയുടെ മാതൃകാ സമയക്രമം മുഴുവൻ കാണാം.'),
+        'reading':tr('Magnified text shows a reading circle at 11 and lunch at 12.30.','വലിയ അക്ഷരത്തിൽ 11 ന് വായനയും 12.30 ന് ഭക്ഷണവും കാണാം.')}
+    if n==1:
+        main=f'''<div class="hero"><div class="art"><img src="docs/accelin.png" alt=""></div>
+<div class="wrap intro"><p class="label">Accelin OS &nbsp; / &nbsp; {tr('Development preview','പരീക്ഷണ പതിപ്പ്')}</p>
+<h1>{tr('Accessible Linux<br>from boot to<br><em>shutdown.</em>','തുടക്കം മുതൽ<br>ഷട്ട്ഡൗൺ വരെ<br><em>പ്രാപ്യമായ ലിനക്സ്</em>')}</h1>
+<p class="lead">{tr('Accelin is an independent Linux distribution built around speech and keyboard access for blind and low-vision people.','കാഴ്ചയില്ലാത്തവർക്കും കാഴ്ചക്കുറവുള്ളവർക്കും ശബ്ദവും കീബോർഡ് നിയന്ത്രണവും നൽകുന്ന സ്വതന്ത്ര ലിനക്സ് വിതരണമാണ് ആക്സെലിൻ.')}</p>
+<div class="actions"><a class="button" href="#demo">▶ &nbsp; {tr('Watch the demo','വീഡിയോ കാണുക')}</a><a class="outline" href="{file(12,l)}">{tr('Explore features','സവിശേഷതകൾ')}</a></div></div></div>
+<section class="wrap split" id="demo"><div><p class="label">{tr('Prototype demo · 90 seconds','മാതൃക · 90 സെക്കൻഡ്')}</p>
+<h2>{tr('Hear Accelin at work','ആക്സെലിൻ കേൾക്കുക')}</h2><p>{rows[64][2+l]}</p><p class="small">{rows[79][2+l]}</p>{link(79)}</div><div>{video()}</div></section>
+<div class="light"><section class="wrap"><h2>{tr('Inside the development build','പരീക്ഷണ പതിപ്പിൽ')}</h2><div class="grid">'''
+        for j in (33,22,25,52):
+            main+=f'<article><h3>{link(j)}</h3><p>{rows[j][2+l]}</p></article>'
+        main+=f'''</div>{links([2,7,13,53,82,109])}</section></div>
+<div class="dark"><section class="wrap split"><div><p class="label">{tr('First-year funding goal','ആദ്യ വർഷത്തെ ലക്ഷ്യം')}</p><h2>USD 90,000</h2>{link(100)}</div>
+<div><p>{rows[98][2+l]}</p><p>{rows[9][2+l]}</p>{links([94,10])}</div></section></div>'''
+    elif not n:
+        main=f'''<section class="wrap"><h1>{title(n)}</h1><p>{desc}</p>
+<div hidden id="finder"><label>{tr('Find a page','താൾ തിരയുക')} <input type="search" id="query"></label> <output for="query" id="count"></output>
+<h2>{tr('Saved in this browser','ഈ ബ്രൗസറിൽ സൂക്ഷിച്ചത്')}</h2><ul id="saved"></ul></div>
+<div class="grid" id="catalog">'''+''.join(f'<article><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
+    else:
+        body=''
+        if n in (119,120,124,127):
+            body+='<p><strong>'+tr('Draft for review','പരിശോധനയ്ക്കുള്ള കരട്')+'</strong></p>'
+        if n in (16,37):
+            body+='<p>'+link(87)+'</p>'
+        if n in (29,39,79):
+            body+='<p>'+a(repo+'/tree/main/docs/demos',tr('Recording notes and action summaries','വീഡിയോ കുറിപ്പുകളും സംഗ്രഹവും'))+'</p>'
+        if n==25:
+            body+='<p>'+tr('In the Zoom list, press Down Arrow to change 150% to 200%. Shift + Tab returns to the checkbox. Press Space to switch magnification off.','Zoom പട്ടികയിൽ താഴേയ്ക്കുള്ള അമ്പ് അമർത്തി 150% ൽ നിന്ന് 200% ആക്കുക. Shift + Tab വഴി മടങ്ങി Space അമർത്തി വലുതാക്കൽ ഓഫ് ചെയ്യുക.')+'</p>'
+        if n in (119,124):
+            body+='<p>'+tr('To remove saved links, open each saved page and press Save page again. Clearing site data removes local preferences and bookmarks.','സൂക്ഷിച്ച താളിൽ വീണ്ടും സൂക്ഷിക്കൽ ബട്ടൺ അമർത്തി നീക്കാം. ബ്രൗസറിലെ സൈറ്റ് ഡാറ്റ മായ്ച്ചാൽ ക്രമീകരണങ്ങളും മായും.')+'</p>'
+
+        if n in (10,90,97,98,99,101,102,103,104,105,106,111,116,121,127,128):
+            body+=a(mail,tr('Email the founder','സ്ഥാപകന് ഇമെയിൽ അയയ്ക്കുക'))
+        if n in (83,85,87,89,91,92,93,121):
+            body+='<p>'+a(repo+'/issues'+('/new' if n in [91,92] else ''),tr('Open GitHub Issues','GitHub Issues തുറക്കുക'))+'</p>'
+        if n in [10,18,91,126]:
+            body+='<p>'+a(repo+'/security/advisories/new',tr('Report a vulnerability privately','സുരക്ഷാ പിഴവ് സ്വകാര്യമായി അറിയിക്കുക'))+'</p>'
+        if n in (50,100):
+            data={50:[('Calc',tr('Addition','കൂട്ടൽ')),('Writer',tr('Text entry','എഴുത്ത്')),('Impress',tr('Slides','സ്ലൈഡുകൾ'))],100:list(zip(tr(['Equipment','Office','Staff','Tools','User testing','Legal and administration','Hosting','Contingency','Buffer'],['ഉപകരണങ്ങൾ','ഓഫീസ്','വികസനം','സോഫ്റ്റ്‌വെയർ','പരിശോധന','നിയമവും ഭരണവും','ഹോസ്റ്റിങ്','അപ്രതീക്ഷിതം','കരുതൽ']),[40000,10320,29000,4000,1000,1000,400,600,3680]))}[n]
+            body+=f'<table><caption>{title(n)}</caption><tr><th>{tr("Item","ഇനം")}</th><th>{"USD" if n==100 else tr("Demonstrated task","പ്രദർശനം")}</th></tr>'+''.join(f'<tr><th scope="row">{x}</th><td>{y}</td></tr>' for x,y in data)+'</table>'
+        if n==79:
+            body+=video()
+        for j,key,word in [(33,'boot','Boot'),(22,'desktop','Desktop'),(39,'writer','Writer'),(39,'calc','Calc'),(39,'impress','Impress'),(79,'demonstration','Full demo')]:
+            if n in (j,79):
+                body+='<p>'+a(demo+key+'.mp4',word+' MP4')+' · '+a(demo+key+'.txt',word+' '+tr('text guide','വിവരണം'))+'</p>'
+        for j,key,pics in [(25,'magnifier',['magnifier-start','magnifier-150','magnifier-200']),(26,'high-contrast',['standard','high-contrast']),(25,'reading',['library','reading'])]:
+            if n in (79,j,112):
+                body+='<p>'+a(visual+key+'.mp4',key+' MP4')+'</p>'
+                if n!=j: body+='<p>'+link(j)+'</p>'
+                for pic in pics:
+                    body+=a(visual+pic+'.png',f'<img class="shot" loading="lazy" src="{visual+pic}.png" alt="{shots[pic]}">')
+        if n==112: body+=a('docs/accelin.png',tr('Project logo','ലോഗോ'))
+        ref=refs.get(n,refs[g])
+        source=repo+('/blob/main/' if ref.endswith('.md') else '/tree/main/')+ref
+        nextlinks=links(related.get(n,[g,0]))
+        main=f'''<div class="banner"><div class="wrap"><p class="label">{link(1)} / {groups[g][l]}</p><h1>{title(n)}</h1></div></div>
+<div class="wrap content"><article><p class="summary">{escape(desc)}</p>{body}
+<p>{a(source,tr('Project reference on GitHub','GitHub രേഖ')+' · '+ref)}</p>
+<button id="save" hidden aria-pressed="false">{tr('Save page','താൾ സൂക്ഷിക്കുക')}</button> <span role="status" id="status"></span>
+<h2>{tr('Explore further','കൂടുതൽ അറിയുക')}</h2>{nextlinks}</article>
+<nav class="panel" aria-label="{groups[g][l]}"><h2>{groups[g][l]}</h2>{listing(g)}</nav></div>'''
+    return head+main+foot
+
+urls=[]
+for l in range(len(langs)):
+    for n in range(129):
+        dest=file(n,l)
+        assert dest not in urls
+        Path(dest).write_text(render(n,l),encoding='utf8')
+        urls.append(dest)
+Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base+u}</loc></url>' for u in urls)+'</urlset>',encoding='utf8')
+print(len(urls),'pages')
