@@ -1,3 +1,4 @@
+from community import community
 from project import project
 """Run from the repository root with Python 3.11 or newer."""
 from pathlib import Path
@@ -121,6 +122,7 @@ def render(n,l):
     trail_links.append(f'<span aria-current="page">{title(n)}</span>')
     crumbs='<nav class="crumbs" aria-label="'+tr('Breadcrumb','താളിന്റെ സ്ഥാനം')+'">'+'<span aria-hidden="true">/</span>'.join(trail_links)+'</nav>'
     card='<meta name="twitter:card" content="summary_large_image">' if 'about' in page else ''
+    draft_script='<script defer src="community.js"></script>' if n in (83,91,92,97) else ''
     head=f'''<!doctype html>
 <html lang="{langs[l]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -139,7 +141,7 @@ def render(n,l):
 <link rel="alternate" hreflang="{langs[alt]}" href="{url(n,alt)}">
 <link rel="alternate" hreflang="{langs[l]}" href="{url(n,l)}">
 <link rel="icon" href="docs/accelin.png"><link rel="stylesheet" href="site.css">
-<script src="preferences.js"></script></head>
+<script src="preferences.js"></script>{draft_script}</head>
 <body id="top"><a class="skip" href="#main">{tr('Skip to content','ഉള്ളടക്കത്തിലേക്ക്')}</a>
 <header>
 <div class="access" id="access" hidden>
@@ -207,7 +209,7 @@ def render(n,l):
 <ol class="steps"><li><strong>{tr('December 2026 · Demonstrated','ഡിസംബർ 2026 · പ്രദർശനം')}</strong><p>{rows[95][2+l]}</p></li>
 <li><strong>{tr('Next · Private beta','അടുത്തത് · സ്വകാര്യ ബീറ്റ')}</strong><p>{rows[55][2+l]}</p></li>
 <li><strong>{tr('Planned · Pilot in India','പദ്ധതി · ഇന്ത്യയിലെ പരീക്ഷണം')}</strong><p>{tr('The first-year goal is to test everyday computing tasks with 50 participants at five institutions.','ആദ്യവർഷം അഞ്ച് സ്ഥാപനങ്ങളിൽ നിന്നുള്ള 50 പേരുമായി ദൈനംദിന കമ്പ്യൂട്ടർ ജോലികൾ പരീക്ഷിക്കുകയാണ് ലക്ഷ്യം.')}</p></li></ol>
-{links([19,94,87])}</div></section>
+{links([19,94,82])}</div></section>
 <div class="dark"><section class="wrap split"><div><p class="label">{tr('First-year funding goal','ആദ്യ വർഷത്തെ ലക്ഷ്യം')}</p><h2>USD 90,000</h2>{link(100)}</div>
 <div><p>{rows[98][2+l]}</p><p>{rows[9][2+l]}</p>{links([98,90,112])}</div></section></div>'''
     elif not n:
@@ -217,7 +219,7 @@ def render(n,l):
 <nav class="topics" aria-label="{tr('Jump to a section','വിഭാഗത്തിലേക്ക് പോകുക')}">{''.join(a('#topic-'+str(k),v[l]) for k,v in groups.items())}</nav>
 <div class="grid" id="catalog" tabindex="-1">'''+''.join(f'<article id="topic-{k}" tabindex="-1"><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
     else:
-        body=project(n,l,links,mail)+render_guide(guides.get(file(n,0)),l)
+        body=community(n,l,links,repo,mail)+project(n,l,links,mail)+render_guide(guides.get(file(n,0)),l)
         if n==63:
             body+='<p>'+a(manual_path(l),tr('Download all guides in English (TXT)','എല്ലാ സഹായികളും മലയാളത്തിൽ ഡൗൺലോഡ് ചെയ്യുക (TXT)'),'download')+'</p>'
             for en,ml,ids in chapters:
@@ -246,11 +248,11 @@ def render(n,l):
         if n in (119,124):
             body+='<p>'+tr('To remove saved links, open each saved page and press Save page again. Clearing site data removes local preferences and bookmarks.','സൂക്ഷിച്ച താളിൽ വീണ്ടും സൂക്ഷിക്കൽ ബട്ടൺ അമർത്തി നീക്കാം. ബ്രൗസറിലെ സൈറ്റ് ഡാറ്റ മായ്ച്ചാൽ ക്രമീകരണങ്ങളും മായും.')+'</p>'
 
-        if n in (10,97,99,101,102,103,104,105,106,111,116,121,127,128):
+        if n in (10,99,101,102,103,104,105,106,111,116,121,127,128):
             body+=a(mail,tr('Email the founder','സ്ഥാപകന് ഇമെയിൽ അയയ്ക്കുക'))
-        if n in (83,85,87,89,91,92,93,121):
-            body+='<p>'+a(repo+'/issues'+('/new' if n in [91,92] else ''),tr('Open GitHub Issues','GitHub Issues തുറക്കുക'))+'</p>'
-        if n in [10,18,91,126]:
+        if n in (85,87,89,93,121):
+            body+='<p>'+a(repo+'/issues',tr('Open GitHub Issues','GitHub Issues തുറക്കുക'))+'</p>'
+        if n in [10,18,126]:
             body+='<p>'+a(repo+'/security/advisories/new',tr('Report a vulnerability privately','സുരക്ഷാ പിഴവ് സ്വകാര്യമായി അറിയിക്കുക'))+'</p>'
         if n in (50,100):
             data={50:[('Calc',tr('Addition','കൂട്ടൽ')),('Writer',tr('Text entry','എഴുത്ത്')),('Impress',tr('Slides','സ്ലൈഡുകൾ'))],100:list(zip(tr(['Equipment','Office','Staff','Tools','User testing','Legal and administration','Hosting','Contingency','Buffer'],['ഉപകരണങ്ങൾ','ഓഫീസ്','വികസനം','സോഫ്റ്റ്‌വെയർ','പരിശോധന','നിയമവും ഭരണവും','ഹോസ്റ്റിങ്','അപ്രതീക്ഷിതം','കരുതൽ']),[40000,10320,29000,4000,1000,1000,400,600,3680]))}[n]

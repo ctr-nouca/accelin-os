@@ -337,3 +337,12 @@ video::cue{background:black;color:white}
 :root[data-palette=patterns] body :focus-visible{outline:4px dashed var(--ink);outline-offset:3px}
 :root[data-palette=patterns] main tr:nth-child(even)>*{border-block-end:3px double currentColor}
 #theme-popup button[aria-checked=true]::before{content:"✓" / "";background:none;box-shadow:none;border:none;width:auto;height:auto}
+
+/* Community draft editor */
+.draft{border:1px solid currentColor;border-radius:.75rem;padding:clamp(.5rem,3vw,1.5rem)}
+.draft label{display:block;font-weight:650;margin-block:.5rem}
+.draft textarea{display:block;width:100%;min-width:0;resize:vertical;padding:.55rem;
+  background:var(--paper);color:var(--ink);font:inherit;line-height:1.6;
+  border:2px solid currentColor;border-radius:.4rem;margin-bottom:1.2rem}
+.draft [role=status]:empty{margin:0}
+.draft [hidden]{display:none}

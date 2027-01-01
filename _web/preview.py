@@ -8,7 +8,7 @@ import re
 allowed={'/'+p.name for p in Path('.').glob('*.html')}
 allowed.update('/'+p.as_posix() for p in Path('docs').rglob('*')
                if p.is_file() and p.suffix in {'.mp4','.vtt','.m4a','.txt','.png','.srt'})
-allowed.update({'/robots.txt','/sitemap.xml','/','/site.css','/preferences.js','/boot-menu.jpg','/sunrise.jpg','/overview.vtt'})
+allowed.update({'/robots.txt','/sitemap.xml','/','/site.css','/preferences.js','/community.js','/boot-menu.jpg','/sunrise.jpg','/overview.vtt'})
 
 class Handler(SimpleHTTPRequestHandler):
     def send_head(self):
