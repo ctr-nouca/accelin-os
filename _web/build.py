@@ -1,6 +1,7 @@
 """Run from the repository root with Python 3.11 or newer."""
 from pathlib import Path
 from html import escape
+import json
 import re
 
 rows = [None]+[line.split('|') for line in Path('_web/pages.txt').read_text(encoding='utf-8-sig').splitlines()]
@@ -43,17 +44,49 @@ def render(n,l):
     theme=select('theme',tr('Theme','തീം'),zip(['auto','light','dark','contrast'],tr(['System','Light','Dark','High contrast'],['സിസ്റ്റം','വെളിച്ചം','ഇരുട്ട്','ഉയർന്ന കോൺട്രാസ്റ്റ്'])))
     size=select('size',tr('Text size','അക്ഷര വലുപ്പം'),[(v,str(v)+'%') for v in [100,112,125,150,175,200]])
     desc=rows[n][2+l] if n else tr('Search 128 topics in English or Malayalam.','128 വിഷയങ്ങൾ ഇംഗ്ലീഷിലോ മലയാളത്തിലോ തിരയുക.')
+    if n==1:
+        desc=tr('Explore Accelin OS, a Linux distribution for blind and low-vision users. Hear the spoken boot menu, screen reader and spreadsheet navigation in a 90-second demo.',
+                'കാഴ്ചയില്ലാത്തവർക്കും കാഴ്ചക്കുറവുള്ളവർക്കുമുള്ള ലിനക്സ് വിതരണമായ ആക്സെലിൻ പരിചയപ്പെടാം. 90 സെക്കൻഡ് വീഡിയോയിൽ ബൂട്ട് മെനുവും സ്ക്രീൻ റീഡറും കേൾക്കാം.')
+    if n==79:
+        desc=tr('Watch Accelin OS start, sign in and navigate LibreOffice with speech. Explore magnification and high contrast with keyboard walkthroughs and timed text guides.',
+                'ആക്സെലിൻ ലോഗിനും ലിബ്രെഓഫീസ് ഉപയോഗവും കേൾക്കാം. സ്ക്രീൻ വലുതാക്കലും കോൺട്രാസ്റ്റും വീഡിയോകളിലും സമയക്കുറിപ്പുകളിലും കാണാം.')
+    page_title=title(n)+' · Accelin OS' if n!=1 else 'Accelin OS · '+rows[1][2+l]
+    site_id=base+'#website'
+    graph=[]
+    if n==1:
+        graph.append({'@type':'WebSite','@id':site_id,'url':base,'name':'Accelin OS',
+                      'alternateName':'Accelin','inLanguage':langs})
+    page={'@type':'WebPage','name':page_title,'url':url(n,l),'inLanguage':langs[l],
+          'description':desc,'isPartOf':{'@id':site_id}}
+    graph.append(page)
+    if n!=1:
+        trail=list(dict.fromkeys([1,g,n]))
+        page['breadcrumb']={'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':pos,'name':title(i),'item':url(i,l)}
+            for pos,i in enumerate(trail,1)]}
+    data=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<',r'\u003c')
+    tag_path=Path('_web/google-verification.txt')
+    verification=''
+    if n==1 and l==0 and tag_path.exists():
+        token=tag_path.read_text(encoding='utf-8-sig').strip()
+        if not re.fullmatch(r'[A-Za-z0-9_-]+',token):
+            raise ValueError('Expected only the Google ownership verification content value')
+        verification=f'<meta name="google-site-verification" content="{token}">'
     alt=1-l
     head=f'''<!doctype html>
 <html lang="{langs[l]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{'Accelin OS · '+desc if n==1 else title(n)+' · Accelin OS'}</title>
-<meta property="og:title" content="{escape(title(n))} · Accelin OS">
+<title>{escape(page_title)}</title>{verification}
+<script type="application/ld+json">{data}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Accelin OS">
+<meta property="og:title" content="{escape(page_title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{url(n,l)}">
 <meta property="og:image" content="{base}boot-menu.jpg">
 <meta property="og:image:alt" content="{tr('Accelin spoken boot menu','ആക്സെലിൻ ബൂട്ട് മെനു')}">
 <meta name="description" content="{escape(desc)}">
+<link rel="alternate" hreflang="x-default" href="{url(n,0)}">
 <link rel="canonical" href="{url(n,l)}">
 <link rel="alternate" hreflang="{langs[alt]}" href="{url(n,alt)}">
 <link rel="alternate" hreflang="{langs[l]}" href="{url(n,l)}">
@@ -165,4 +198,5 @@ for l in range(len(langs)):
         Path(dest).write_text(render(n,l),encoding='utf8')
         urls.append(url(n,l))
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in urls)+'</urlset>',encoding='utf8')
+Path('robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n',encoding='utf8')
 print(len(urls),'pages')

@@ -1,4 +1,4 @@
-﻿"""Local preview of published assets with byte ranges for the chapter player."""
+"""Local preview of published assets with byte ranges for the chapter player."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -8,7 +8,7 @@ import re
 allowed={'/'+p.name for p in Path('.').glob('*.html')}
 allowed.update('/'+p.as_posix() for p in Path('docs').rglob('*')
                if p.is_file() and p.suffix in {'.mp4','.txt','.png','.srt'})
-allowed.update({'/','/site.css','/preferences.js','/boot-menu.jpg','/sunrise.jpg','/overview.vtt'})
+allowed.update({'/robots.txt','/sitemap.xml','/','/site.css','/preferences.js','/boot-menu.jpg','/sunrise.jpg','/overview.vtt'})
 
 class Handler(SimpleHTTPRequestHandler):
     def send_head(self):

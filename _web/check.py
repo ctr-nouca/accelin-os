@@ -1,6 +1,8 @@
-﻿from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright
 from preview import Handler, ThreadingHTTPServer
 import threading
+import json, re
+import xml.etree.ElementTree as ET
 
 
 server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
@@ -16,6 +18,10 @@ with sync_playwright() as p:
    for k,v in attrs:
     if k in ('src','href') and not v.startswith(('#','https','mailto:')):
      assert Path(v).exists(),v
+ locs=[node.text for node in ET.parse('sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+ assert len(set(locs))==len(locs)==258
+ assert 'Sitemap: https://accelin.org/sitemap.xml' in Path('robots.txt').read_text()
+ titles=set()
  for f in Path('.').glob('*.html'):
   s=f.read_text(encoding='utf8')
   Scan().feed(s)
@@ -23,6 +29,21 @@ with sync_playwright() as p:
   expected='https://accelin.org/'+('' if f.name=='index.html' else f.name)
   assert f'<link rel="canonical" href="{expected}">' in s
   assert f'<loc>{expected}</loc>' in Path('sitemap.xml').read_text()
+  assert expected in locs
+  graph=json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>',s)[1])['@graph']
+  page=graph[-1]
+  assert page['name'] not in titles and page['url']==expected
+  titles.add(page['name'])
+  assert page['inLanguage']==('ml' if f.name.startswith('ml-') else 'en')
+  if 'breadcrumb' in page:
+   assert page['breadcrumb']['itemListElement'][-1]['item']==expected
+  else:
+   assert graph[0]['@type']=='WebSite'
+  versions=dict(re.findall(r'hreflang="(.*?)" href="(.*?)"',s))
+  assert versions.keys()=={'en','ml','x-default'}
+  assert versions['en']==versions['x-default'] and versions[page['inLanguage']]==expected
+  assert set(versions.values())<=set(locs)
+ assert len(titles)==258
  root=t.url
  t.keyboard.press('Tab')
  assert t.evaluate('document.activeElement.className')=='skip'
