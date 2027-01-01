@@ -4,7 +4,17 @@ The December 2026 proposal describes the following design. This repository has n
 
 ## Startup and recovery
 
-The Spoken Boot Menu announces system choices before desktop speech starts. Recovery and Task Manager uses independent speech to guide users through restarting Accelin Reader or closing an application. Restarting the main system may lose unsaved work.
+In supported dual-boot installations the development installer configures
+Accelin’s spoken UEFI boot manager. It provides screen reading before the
+selected Linux kernel starts. The boot menu integrates eSpeak NG and Flite
+with the SLT voice. Arrow keys change the selection and interrupt the previous
+announcement. F2 repeats the selection and Enter starts it. GRUB can still
+load Linux after selection. See the [recorded sequence](../demos/boot.txt).
+
+[Emergency initramfs shell accessibility](../../ROADMAP.md#planned-emergency-initramfs-shell-accessibility)
+is planned after funding. Boot menu speech does not cover that shell.
+
+Recovery and Task Manager uses independent speech to guide users through restarting Accelin Reader or closing an application. Restarting the main system may lose unsaved work.
 
 The proposed design loads a separate Recovery OS into memory before the main system. Its ability to retain input and audio during a full freeze needs separate evaluation. Review input privacy, device compatibility and failure modes before recommending this configuration.
 

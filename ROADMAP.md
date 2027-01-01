@@ -18,6 +18,17 @@ Recruit technical staff and pilot partners. Review the source and prepare build 
 
 Review installation, accessibility, security and spending against the first-year plan. Publish findings and remaining issues. This review concerns the installer and ongoing work. Source publication occurs when the funding threshold is met.
 
+## Planned emergency initramfs shell accessibility
+
+Work will begin when funding becomes available. If Linux cannot mount the root
+filesystem, a user may need to interact with a shell before desktop speech
+starts. The spoken boot menu and Recovery and Task Manager cover different
+stages. Speech in this shell is not yet implemented.
+
+On a disposable test system, simulate a failed mount. Check whether the user
+can hear the prompt, review the error, edit a harmless command and read the
+result independently. Record keyboard and audio devices and any loss of speech.
+
 ## Suggested acceptance checks
 
 - Choose a system by ear on a compatible dual-boot computer. Confirm the selected system starts.

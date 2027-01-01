@@ -241,3 +241,11 @@ header nav a,footer a,.links a{padding-block:.3rem}
   .mast .searchbox[open]{width:100%}
   .mast #primary{width:100%}
 }
+
+/* Keep long guides linear and their section links visible at high zoom. */
+.contents{display:block;background:var(--tint);border-inline-start:.25rem solid var(--link);padding:1rem 1.25rem;margin-block:1.6rem}
+.contents ul{margin-bottom:0}
+.content article h2[id]{scroll-margin-block:1.5rem;line-height:1.35}
+.content article ol{padding-inline-start:1.6rem}
+.content article ol li{margin-bottom:.85rem}
+.content article ol li::marker{font-weight:700;color:var(--link)}

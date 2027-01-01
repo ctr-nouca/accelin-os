@@ -1,6 +1,7 @@
 """Run from the repository root with Python 3.11 or newer."""
 from pathlib import Path
 from html import escape
+from guides import load_guides, render_guide
 import json
 import re
 
@@ -24,6 +25,14 @@ def file(n,l):
 def a(url,label,attrs=''):
     return f'<a href="{escape(url)}" {attrs}>{label}</a>'
 
+guides=load_guides('_web/guides.txt')
+assert set(guides)<={file(i,0) for i in range(2,len(rows))}
+related.update({13:[33,22,34,76],22:[39,23,17,79],33:[32,72,94],34:[72,33,94],
+                35:[52,50,48],48:[49,73,76],52:[35,50,94],72:[34,33,94],
+                76:[13,17,87],87:[91,121],94:[72,55,100]})
+refs.update({22:'docs/architecture',33:'docs/demos',34:'docs/architecture',35:'docs/architecture',
+             72:'ROADMAP.md',76:'docs/architecture',87:'docs/accessibility'})
+
 def render(n,l):
     def tr(en,ml): return (en,ml)[l]
     def title(i): return rows[i][l] if i else tr('All pages','എല്ലാ താളുകളും')
@@ -44,6 +53,8 @@ def render(n,l):
     def listing(k):
         def item(j):
             terms = ' '.join(rows[j])
+            if not n:
+                terms+=' '+' '.join(text for row in guides.get(file(j,0),[]) for text in row[1:])
             if j==52: terms+=' Android APK ആൻഡ്രോയ്ഡ്'
             if j==79: terms+=' demo demonstration വീഡിയോ'
             attrs = f' data-terms="{escape(terms)}"' if not n else ''
@@ -202,7 +213,10 @@ def render(n,l):
 <nav class="topics" aria-label="{tr('Jump to a section','വിഭാഗത്തിലേക്ക് പോകുക')}">{''.join(a('#topic-'+str(k),v[l]) for k,v in groups.items())}</nav>
 <div class="grid" id="catalog" tabindex="-1">'''+''.join(f'<article id="topic-{k}" tabindex="-1"><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
     else:
-        body=''
+        body=render_guide(guides.get(file(n,0)),l)
+        if n==63:
+            body+='<h2>'+tr('Technical guides','സാങ്കേതിക സഹായികൾ')+'</h2>'
+            body+=collection([13,33,22,34,72,35,52,48,17,76,94,87])
         if n==36:
             body+='<h2>'+tr('Reading preferences','വായനാ ക്രമീകരണങ്ങൾ')+'</h2>'
             body+='<p>'+tr('Use A− and A+ to set text size from 100% to 200%. In Display settings you can also adjust line, word and letter spacing, underline links and reduce motion. Escape closes the panel. Reset display restores system preferences without deleting saved pages.',
@@ -228,6 +242,11 @@ def render(n,l):
         if n in (50,100):
             data={50:[('Calc',tr('Addition','കൂട്ടൽ')),('Writer',tr('Text entry','എഴുത്ത്')),('Impress',tr('Slides','സ്ലൈഡുകൾ'))],100:list(zip(tr(['Equipment','Office','Staff','Tools','User testing','Legal and administration','Hosting','Contingency','Buffer'],['ഉപകരണങ്ങൾ','ഓഫീസ്','വികസനം','സോഫ്റ്റ്‌വെയർ','പരിശോധന','നിയമവും ഭരണവും','ഹോസ്റ്റിങ്','അപ്രതീക്ഷിതം','കരുതൽ']),[40000,10320,29000,4000,1000,1000,400,600,3680]))}[n]
             body+=f'<table><caption>{title(n)}</caption><tr><th>{tr("Item","ഇനം")}</th><th>{"USD" if n==100 else tr("Demonstrated task","പ്രദർശനം")}</th></tr>'+''.join(f'<tr><th scope="row">{x}</th><td>{y}</td></tr>' for x,y in data)+'</table>'
+        if n in (33,22):
+            body+='<h2>'+tr('Recordings and text guides','വീഡിയോകളും വിവരണങ്ങളും')+'</h2>'
+            body+='<p>'+tr('Recorded in a virtual machine. Speech may sound muffled. English guides summarize selected actions.','വെർച്വൽ മെഷീനിലെ ശബ്ദം മങ്ങിയേക്കാം. ഇംഗ്ലീഷ് കുറിപ്പുകൾ പ്രധാന പ്രവർത്തനങ്ങൾ വിവരിക്കുന്നു.')+'</p>'
+        if n==22:
+            body+='<p>'+a(demo+'calc.mp4','Calc MP4')+' · '+a(demo+'calc.txt',tr('Calc text guide','Calc വിവരണം'))+'</p>'
         if n==79:
             body+=video()
         for j,key,word in [(33,'boot','Boot'),(22,'desktop','Desktop'),(39,'writer','Writer'),(39,'calc','Calc'),(39,'impress','Impress'),(79,'demonstration','Full demo')]:

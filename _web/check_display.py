@@ -33,7 +33,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     assert t.evaluate("document.activeElement.id")=='contrast'
     t.keyboard.press('Space')
     assert t.locator('#contrast').get_attribute('aria-pressed')=='true'
-    for slug in ['','ml-index.html','directory.html','funding-requirements.html']:
+    for slug in ['','ml-index.html','directory.html','funding-requirements.html','spoken-boot-and-dual-boot.html','ml-recovery-guide.html']:
         t.goto(root+slug)
         t.locator('#display summary').click()
         for theme in ['contrast','paper','yellow','gold','ocean','ice','sepia']:
@@ -59,7 +59,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         t.check('#'+key)
     t.select_option('#size','200')
     t.set_viewport_size(dict(width=320,height=720))
-    for slug in ['','ml-index.html','directory.html','ml-funding-requirements.html']:
+    for slug in ['','ml-index.html','directory.html','ml-funding-requirements.html','ml-spoken-boot-and-dual-boot.html','recovery-guide.html']:
         t.goto(root+slug)
         t.locator('#display summary').click()
         assert t.evaluate('document.documentElement.dataset.palette')=='sepia'

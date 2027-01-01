@@ -121,5 +121,19 @@ with sync_playwright() as p:
  t.goto(root+'accelin-reader.html')
  assert t.locator('.crumbs a').count()==2
  assert t.locator('.footgroups h2').count()==4
+ for prefix in ('','ml-'):
+  t.goto(root+prefix+'documentation.html')
+  assert t.locator('main article a[href$="spoken-boot-and-dual-boot.html"]').count()>=1
+  t.goto(root+prefix+'spoken-boot-and-dual-boot.html')
+  assert 'Flite' in t.locator('main article').inner_text()
+  jump=t.locator('.contents a').nth(1)
+  jump.focus()
+  t.keyboard.press('Enter')
+  assert t.evaluate("document.activeElement.id")=='part-2'
+  t.goto(root+prefix+'directory.html')
+  t.fill('#query','initramfs')
+  assert t.locator('#catalog a[href$="recovery-guide.html"]:visible').count()==1
+  t.fill('#query','Flite')
+  assert t.locator('#catalog a[href$="spoken-boot-and-dual-boot.html"]:visible').count()==1
  print('tests complete')
  b.close()
