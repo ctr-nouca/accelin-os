@@ -193,13 +193,36 @@ def render(n,l):
         'high-contrast':tr('White outlines separate controls on black after saving high contrast.','കറുപ്പിൽ വെളുത്ത വരകൾ നിയന്ത്രണങ്ങൾ വേർതിരിക്കുന്നു.'),
         'library':tr('The text editor shows the full sample library schedule.','ലൈബ്രറിയുടെ മാതൃകാ സമയക്രമം മുഴുവൻ കാണാം.'),
         'reading':tr('Magnified text shows a reading circle at 11 and lunch at 12.30.','വലിയ അക്ഷരത്തിൽ 11 ന് വായനയും 12.30 ന് ഭക്ഷണവും കാണാം.')}
+    def session():
+        name=tr('Full-length demonstration','മുഴുനീള പ്രദർശനം')
+        sections=[(0,'Spoken boot','ബൂട്ട് മെനു'),(40,'Workspaces','പ്രവർത്തന ഇടങ്ങൾ'),
+                  (137,'Web reading','വെബ് വായന'),(330,'Writer','റൈറ്റർ'),(374,'Calc','കാൽക്ക്'),
+                  (510,'WhatsApp · sign-in hidden','WhatsApp · പ്രവേശനം മറച്ചിരിക്കുന്നു'),(610,'Impress','ഇംപ്രസ്')]
+        src='docs/demos/session'
+        jumps=''.join(f'<li><a href="{src}.mp4#t={sec}" data-jump="{sec}">{sec//60}:{sec%60:02d} · {tr(en,ml)}</a></li>' for sec,en,ml in sections)
+        return f"""<div class="recording" id="session-player">
+<h2>{name} · 13:46</h2>
+<p>{tr('Recorded in a virtual machine on 28 December 2026. Speech may sound muffled. Spoken and visual notes replace private screens, including WhatsApp sign-in, and third-party media. The original timing is preserved.',
+'2026 ഡിസംബർ 28 ന് വെർച്വൽ മെഷീനിൽ പകർത്തിയത്. ശബ്ദം മങ്ങിയേക്കാം. WhatsApp പ്രവേശനം ഉൾപ്പെടെയുള്ള സ്വകാര്യ ദൃശ്യങ്ങൾക്കും മറ്റ് മാധ്യമങ്ങൾക്കും പകരം ശബ്ദവും കുറിപ്പുകളും ചേർത്തിട്ടുണ്ട്. സമയം മാറ്റിയിട്ടില്ല.')}</p>
+<video id="session-video" aria-label="{name} · 13:46" controls playsinline preload="none" poster="boot-menu.jpg">
+<source src="{src}.mp4" type="video/mp4">
+<track kind="subtitles" srclang="en" label="English action summaries" default src="{src}.vtt"></video>
+<div class="transport" hidden><button data-step="-10">{tr('Back 10 seconds','10 സെക്കൻഡ് പിന്നോട്ട്')}</button>
+<button data-step="10">{tr('Forward 10 seconds','10 സെക്കൻഡ് മുന്നോട്ട്')}</button>
+<label>{tr('Speed','വേഗം')}<select><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
+<p role="status" class="clip-status"></p>
+<details><summary>{tr('Play from a chapter','അധ്യായം തിരഞ്ഞെടുക്കുക')}</summary><ol>{jumps}</ol></details>
+<div class="links"><a href="{src}.mp4" download>{tr('Download full video','മുഴുവൻ വീഡിയോ ഡൗൺലോഡ് ചെയ്യുക')} (MP4)</a>
+<a href="{src}.txt">{tr('Timed action summary','സമയക്രമത്തിലുള്ള വിവരണം')} (English TXT)</a>
+<a href="{src}.vtt" download>{tr('Action subtitles','വിവരണങ്ങൾ')} (English VTT)</a></div></div>"""
     if n==1:
         main=f'''<div class="hero"><div class="art"><img src="docs/accelin.png" alt=""></div>
 <div class="wrap intro"><p class="label">Accelin OS &nbsp; / &nbsp; {tr('Development preview','പരീക്ഷണ പതിപ്പ്')}</p>
 <h1>{tr('Accessible Linux<br>from boot to<br><em>shutdown.</em>','തുടക്കം മുതൽ<br>ഷട്ട്ഡൗൺ വരെ<br><em>പ്രാപ്യമായ ലിനക്സ്</em>')}</h1>
 <p class="lead">{tr('Accelin is an independent Linux distribution built around speech and keyboard access for blind and low-vision people.','കാഴ്ചയില്ലാത്തവർക്കും കാഴ്ചക്കുറവുള്ളവർക്കും ശബ്ദവും കീബോർഡ് നിയന്ത്രണവും നൽകുന്ന സ്വതന്ത്ര ലിനക്സ് വിതരണമാണ് ആക്സെലിൻ.')}</p>
-<div class="actions"><a class="button" href="#demo"><span aria-hidden="true">▶</span> {tr('Watch the demo','വീഡിയോ കാണുക')}</a><a class="outline" href="{file(12,l)}">{tr('Explore features','സവിശേഷതകൾ')}</a></div></div></div>
-<section class="wrap split" id="demo"><div><p class="label">{tr('Prototype demo · 90 seconds','മാതൃക · 90 സെക്കൻഡ്')}</p>
+<div class="actions"><a class="button" href="#demo"><span aria-hidden="true">▶</span> {tr('Full demo · 13:46','മുഴുവൻ വീഡിയോ · 13:46')}</a><a class="outline" href="#short-demo">{tr("Overview · 1:30","ആമുഖം · 1:30")}</a><a class="outline" href="{file(12,l)}">{tr('Explore features','സവിശേഷതകൾ')}</a></div></div></div>
+<section class="wrap" id="demo" tabindex="-1">{session()}</section>
+<section class="wrap split" id="short-demo" tabindex="-1"><div><p class="label">{tr('Prototype demo · 90 seconds','മാതൃക · 90 സെക്കൻഡ്')}</p>
 <h2>{tr('Hear Accelin at work','ആക്സെലിൻ കേൾക്കുക')}</h2><p>{rows[64][2+l]}</p><p class="small">{rows[79][2+l]}</p>{link(79)}</div><div>{video()}</div></section>
 <div class="light"><section class="wrap"><p class="label">{tr('Prototype features','മാതൃകയിലെ സൗകര്യങ്ങൾ')}</p><h2>{tr('Inside the development build','പരീക്ഷണ പതിപ്പിൽ')}</h2><div class="grid">'''
         for j in (33,22,25,52):
@@ -271,6 +294,7 @@ def render(n,l):
         clips={22:['desktop','calc'],33:['boot'],39:['writer','calc','impress'],25:['magnifier','reading'],26:['high-contrast'],79:list(titles)}
         if n in clips:
             if n==79:
+                body+=session()
                 body+='<nav class="contents" aria-label="'+tr('Choose a video','വീഡിയോ തിരഞ്ഞെടുക്കുക')+'"><ul>'
                 body+=''.join(f'<li><a href="#clip-{key}">{titles[key][l]} · {clock(lengths[key])}</a></li>' for key in clips[n])+'</ul></nav>'
                 body+='<p>'+tr('Select a time in a transcript to replay that moment. Rapid and interrupted announcements are condensed. The three display videos have no original sound.','വീണ്ടും കേൾക്കാൻ വിവരണത്തിലെ സമയം തിരഞ്ഞെടുക്കുക. വേഗത്തിലുള്ളതും മുറിഞ്ഞതുമായ വായന ചുരുക്കിയിട്ടുണ്ട്. മൂന്ന് ദൃശ്യ വീഡിയോകളിൽ യഥാർത്ഥ ശബ്ദമില്ല.')+'</p>'

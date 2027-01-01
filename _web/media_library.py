@@ -5,7 +5,7 @@ from describe import notes, silent, base, out
 
 titles={
     'overview':('Accelin in 90 seconds','90 സെക്കൻഡിൽ ആക്സെലിൻ'),
-    'demonstration':('Full demonstration','പൂർണ്ണ പ്രദർശനം'),
+    'demonstration':('Edited highlights','തിരഞ്ഞെടുത്ത ഭാഗങ്ങൾ'),
     'boot':('Boot menu and sign-in','ബൂട്ട് മെനുവും ലോഗിനും'),
     'desktop':('Workspaces and applications','വർക്ക്‌സ്പേസുകളും ആപ്പുകളും'),
     'writer':('Typing in Writer','Writer ൽ ടൈപ്പ് ചെയ്യൽ'),

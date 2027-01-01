@@ -1,0 +1,38 @@
+Accelin OS | 28 December 2026 | Timed action summary, not a verbatim transcript.
+
+00:00  Spoken boot menu. The selection changes to Accelin.
+00:10  The Accelin startup logo appears.
+00:20  Recording note: The login panel opens. Sign in details are hidden.
+00:39  The desktop opens on workspace one.
+00:50  The reader announces changes between workspaces.
+01:18  Focus moves among taskbar controls.
+01:32  The applications menu opens. The Internet submenu is selected.
+01:52  Recording note: The browser opens. A search asks what accessibility means. Search suggestions are hidden.
+02:17  Search results lead to an article on accessibility.
+02:29  The reader moves through headings and definitions.
+02:59  A cookie dialog is visible as speech continues.
+03:32  Recording note: The address bar opens for a new search. Browser history and search results are hidden.
+04:07  Recording note: A video site opens. The screen reader moves through navigation controls.
+04:34  Recording note: A dialog appears over the player. Third party video and sound are omitted.
+05:05  Recording note: The browser returns to the search page. LibreOffice starts and opens Writer.
+05:30  Writer opens. Text appears on the first line.
+05:45  Typing continues in Writer.
+05:57  Recording note: The browser briefly returns before the desktop appears.
+06:14  Calc opens from the applications menu.
+06:32  Values 100 and 200 are entered in A1 and B1.
+06:50  A formula in C1 gives a total of 300.
+07:15  A dialog appears over Calc.
+07:28  Recording note: The applications menu opens. Some screen contents and speech are hidden.
+07:56  Recording note: The demonstration moves between the desktop and the menu.
+08:30  Recording note: An application loads in a window on the left of the desktop.
+08:52  Recording note: A sign in code appears. The code and account details are hidden.
+09:28  Recording note: A list of files appears. File names and spoken details are hidden.
+09:55  The desktop and applications menu appear.
+10:10  LibreOffice opens a document.
+10:24  Impress presents a template gallery.
+10:35  A slide opens with title and text placeholders.
+11:06  The presentation editor remains open.
+11:40  Recording note: The presentation closes and a document appears. A dialog opens.
+12:15  Recording note: The dialog remains open before the desktop returns.
+12:49  The desktop returns. There is a pause in the recording.
+13:20  Recording note: A final dialog appears. The recording ends on the desktop.

@@ -50,13 +50,13 @@ with sync_playwright() as p:
  t.keyboard.press('Enter')
  t.keyboard.press('Tab')
  assert t.evaluate('document.activeElement.hash')=='#demo'
- t.locator('video').evaluate('v=>v.play()')
+ t.locator('#overview').evaluate('v=>v.play()')
  t.wait_for_timeout(500)
- print(t.evaluate('''()=>{let v=document.querySelector("video");return [v.currentTime,v.duration,v.textTracks[0].cues.length]}'''))
+ print(t.evaluate('''()=>{let v=document.querySelector("#overview");return [v.currentTime,v.duration,v.textTracks[0].cues.length]}'''))
  t.locator('[data-seek="53"]').focus()
  t.keyboard.press('Enter')
  t.wait_for_function("document.activeElement.id==='overview' && document.activeElement.currentTime>=53")
- t.locator('video').evaluate('v=>v.pause()')
+ t.locator('#overview').evaluate('v=>v.pause()')
  for slug in ['','ml-index','funding-requirements','ml-video-tutorials','directory','ml-directory','screen-magnifier','ml-funding-requirements']:
   t.goto(root+(slug+'.html' if slug else ''),wait_until='domcontentloaded')
   for w in [320,390,768,940,1440]:

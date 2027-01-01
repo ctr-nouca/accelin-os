@@ -6,6 +6,10 @@ Recorded on 28 December 2026. These clips show a development build using a demo 
 
 For the earlier desktop and office clips, each text guide describes selected actions by time. The matching SRT contains those descriptions for use in a video player. Both summarise actions and omit some speech.
 
+## Full-length session ? 13 minutes 46 seconds
+
+[Watch the recording](https://accelin.org/#demo) or [download the MP4](https://accelin.org/docs/demos/session.mp4). The original timeline is preserved. Spoken and visual notes replace sensitive sections, including the WhatsApp sign-in code, and third-party media. The [timed summary](session.txt) and [English subtitles](session.vtt) describe selected actions rather than transcribing every word.
+
 ## Display accessibility
 
 [Explore seven screenshots and three silent keyboard demonstrations](display-accessibility/README.md). Follow the steps to change zoom, preview high contrast and track the text cursor while reading.
