@@ -64,6 +64,39 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         t.locator('#display summary').click()
         assert t.evaluate('document.documentElement.dataset.palette')=='sepia'
         assert t.evaluate('document.documentElement.scrollWidth')==320,(slug,t.evaluate('document.documentElement.scrollWidth'))
+    picker=t.locator('#theme-picker')
+    popup=t.locator('#theme-popup')
+    assert popup.is_hidden()
+    picker.press('Enter')
+    assert t.get_by_role('menuitemradio').count()==10
+    assert popup.evaluate('m=>m.scrollWidth<=m.clientWidth')
+    assert t.evaluate("document.activeElement.dataset.choice")=='sepia'
+    t.keyboard.press('ArrowDown')
+    assert t.evaluate("document.activeElement.dataset.choice")=='auto'
+    t.keyboard.press('Escape')
+    assert popup.is_hidden() and t.evaluate("document.activeElement.id")=='theme-picker'
+    assert t.input_value('#theme')=='sepia'
+    picker.press('ArrowUp')
+    t.keyboard.press('Home')
+    t.keyboard.press('ArrowUp')
+    t.keyboard.press('ArrowUp')
+    t.keyboard.press('Space')
+    assert t.input_value('#theme')=='ice' and popup.is_hidden()
+    t.goto(root+'ml-index.html')
+    assert t.input_value('#theme')=='ice'
+    picker.click()
+    assert popup.locator('[aria-checked=true]').count()==1
+    assert popup.evaluate('m=>m.scrollWidth<=m.clientWidth')
+    t.keyboard.press('Tab')
+    assert popup.is_hidden() and t.evaluate("document.activeElement.id")=='smaller'
+    picker.click()
+    t.mouse.click(1,1)
+    assert popup.is_hidden()
+    for value in t.locator('#theme option').evaluate_all('opts=>opts.map(o=>o.value)'):
+        picker.click()
+        popup.locator('[data-choice='+value+']').click()
+        assert t.input_value('#theme')==value and popup.is_hidden()
+    t.locator('#display summary').click()
     t.locator('#clear').click()
     assert t.inner_text('#percentage')=='100%'
     t.emulate_media(contrast='more',color_scheme='dark')

@@ -273,3 +273,25 @@ video::cue{background:black;color:white}
 .project-item{margin-block:.8rem;padding-block:.35rem}
 .project-item[open]{padding-bottom:1rem}
 .project-item summary{min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+
+/* Keep all choices readable in the active palette, including at large text sizes. */
+#theme-picker::after{content:" ▾" / ""}
+#theme-popup{
+  position:fixed;z-index:1000;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+  width:min(23rem,94vw);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;
+  padding:.8rem;border:2px solid currentColor;border-radius:.8rem;
+  background:var(--paper);color:var(--ink);box-shadow:0 .7rem 2rem #0004;
+  scroll-padding-block:.85rem
+}
+#theme-popup button{
+  display:grid;grid-template-columns:1.2em minmax(0,1fr);align-items:center;gap:.45em;
+  width:100%;text-align:start;border:2px solid transparent;background:var(--paper);color:var(--ink);
+  padding:.45rem .5rem;white-space:normal;overflow-wrap:anywhere
+}
+#theme-popup button::before{content:"";width:.8em;height:.8em;border:2px solid;border-radius:50%}
+#theme-popup button[aria-checked=true]{border-color:currentColor}
+#theme-popup button[aria-checked=true]::before{background:currentColor;box-shadow:inset 0 0 0 3px var(--paper)}
+#theme-popup button:hover,#theme-popup button:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+@media(forced-colors:active){
+  #theme-popup button[aria-checked=true]::before{background:Highlight;forced-color-adjust:none}
+}

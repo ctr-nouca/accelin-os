@@ -36,6 +36,76 @@
     const settings=byId('display')
     const toggle=byId('contrast')
     const status=byId('display-status')
+    // Reuse the localized settings list and its persistence handler.
+    const themes=byId('theme')
+    const picker=document.createElement('button')
+    const popup=document.createElement('div')
+    const label=ml?'????????? ??????':'Accessibility themes'
+    picker.id='theme-picker'
+    picker.type='button'
+    picker.textContent=label
+    picker.setAttribute('aria-haspopup','menu')
+    picker.setAttribute('aria-controls','theme-popup')
+    picker.setAttribute('aria-expanded','false')
+    popup.id='theme-popup'
+    popup.setAttribute('role','menu')
+    popup.setAttribute('aria-label',label)
+    popup.hidden=true
+    toggle.after(picker,popup)
+    function dismiss(restore){
+      popup.hidden=true
+      picker.setAttribute('aria-expanded','false')
+      if(restore) picker.focus()
+    }
+    const items=Array.from(themes.options,choice=>{
+      const item=document.createElement('button')
+      item.type='button'
+      item.tabIndex=-1
+      item.setAttribute('role','menuitemradio')
+      item.dataset.choice=choice.value
+      item.textContent=choice.textContent
+      item.onclick=()=>{
+        themes.value=choice.value
+        themes.dispatchEvent(new Event('change',{bubbles:true}))
+        dismiss(true)
+      }
+      popup.append(item)
+      return item
+    })
+    function openThemes(index){
+      popup.hidden=false
+      picker.setAttribute('aria-expanded','true')
+      items[index].focus()
+    }
+    picker.onclick=()=>popup.hidden ? openThemes(themes.selectedIndex) : dismiss(true)
+    picker.onkeydown=e=>{
+      if(!['ArrowDown','ArrowUp'].includes(e.key)) return
+      e.preventDefault()
+      openThemes(e.key==='ArrowDown'?0:items.length-1)
+    }
+    popup.onkeydown=e=>{
+      const i=items.indexOf(e.target)
+      if(e.key==='Tab'){
+        dismiss(true)
+        return
+      }
+      if(e.key==='Escape'){
+        e.preventDefault()
+        dismiss(true)
+        return
+      }
+      const target={ArrowDown:(i+1)%items.length,ArrowUp:(i+items.length-1)%items.length,
+                    Home:0,End:items.length-1}[e.key]
+      if(typeof target==='number'){
+        e.preventDefault()
+        items[target].focus()
+      }
+    }
+    function outside(e){
+      if(!popup.hidden && !popup.contains(e.target) && e.target!==picker) dismiss(false)
+    }
+    document.addEventListener('pointerdown',outside)
+    document.addEventListener('focusin',outside)
     function sync(){
       apply()
       for(const key in options){
@@ -43,6 +113,8 @@
         if(control.type==='checkbox') control.checked=options[key]
         else control.value=options[key]
       }
+      for(const item of items) item.setAttribute('aria-checked',item.dataset.choice===options.theme)
+      picker.setAttribute('aria-label',label+' ? '+themes.selectedOptions[0].textContent)
       toggle.setAttribute('aria-pressed',Boolean(root.dataset.palette))
       byId('percentage').textContent=options.size+'%'
       byId('smaller').setAttribute('aria-disabled',options.size==='100')
