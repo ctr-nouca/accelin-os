@@ -11,12 +11,13 @@
   }
   const palettes = ['contrast','paper','yellow','gold','ocean','ice','sepia']
   const sizes = [100,112,125,150,175,200]
-  const defaults = {theme:'auto',size:'100',line:'normal',letter:'normal',word:'normal',underline:false,motion:false}
+  const defaults = {theme:'auto',size:'100',line:'normal',letter:'normal',word:'normal',underline:false,motion:false,ruler:false,highlight:false,reading:false,plain:false,shortcuts:false,pointer:'normal'}
   const options = {...defaults}
   for(const key of Object.keys(options)){
     const value = read(key)
     if(typeof defaults[key]==='boolean') options[key]=value==='true'
     else if(key==='theme' && ['auto','light','dark',...palettes].includes(value)) options.theme=value
+    else if(key==='pointer' && ['large','extra'].includes(value)) options.pointer=value
     else if(key==='size' && sizes.map(String).includes(value)) options.size=value
     else if(['word','line','letter'].includes(key) && ['wide','extra'].includes(value)) options[key]=value
   }
@@ -106,7 +107,112 @@
     }
     document.addEventListener('pointerdown',outside)
     document.addEventListener('focusin',outside)
+    const tr=(en,mal)=>ml?mal:en
+    const tools=byId('clear').parentElement
+    const add=(tag,id,text)=>{
+      const node=document.createElement(tag)
+      node.id=id
+      node.textContent=text
+      tools.insertBefore(node,byId('clear'))
+      return node
+    }
+    for(const [key,label] of [
+      ['ruler',tr('Reading ruler · follows pointer or keyboard focus','വായനാ വര · പോയിന്ററിനോ ഫോക്കസിനോ ഒപ്പം നീങ്ങും')],
+      ['highlight',tr('Emphasize keyboard focus','കീബോർഡ് ഫോക്കസ് എടുത്തുകാണിക്കുക')],
+      ['reading',tr('Reading mode · hide sidebars and decorative images','വായനാ മോഡ് · വശത്തെ മെനുവും അലങ്കാര ചിത്രങ്ങളും മറയ്ക്കുക')],
+      ['plain',tr('Dyslexia-friendly reading · simple type and more spacing','വായിക്കാൻ ലളിതമായ അക്ഷരങ്ങളും കൂടുതൽ ഇടവും')],
+      ['shortcuts',tr('Enable Alt + Shift shortcuts · D display, T themes, R ruler, M reading mode','Alt + Shift കുറുക്കുവഴികൾ · D ക്രമീകരണം, T തീമുകൾ, R വായനാ വര, M വായനാ മോഡ്')]
+    ]){
+      const input=document.createElement('input')
+      input.type='checkbox'
+      input.id=key
+      add('label',key+'-label',' '+label).prepend(input)
+    }
+    const pointer=document.createElement('select')
+    pointer.id='pointer'
+    pointer.add(new Option(tr('System default','സിസ്റ്റം ക്രമീകരണം'),'normal'))
+    pointer.add(new Option(tr('Large','വലുത്'),'large'))
+    pointer.add(new Option(tr('Extra large','വളരെ വലുത്'),'extra'))
+    add('label','pointer-label',tr('Mouse pointer','മൗസ് പോയിന്റർ')).append(pointer)
+
+    const rule=document.createElement('div')
+    rule.id='reading-rule'
+    rule.setAttribute('aria-hidden','true')
+    document.body.append(rule)
+    const moveRule=y=>{rule.style.top=Math.max(0,Math.min(innerHeight-4,y))+'px'}
+    document.addEventListener('pointermove',e=>{
+      if(options.ruler && e.pointerType!=='touch') moveRule(e.clientY+16)
+    })
+    function followFocus(){
+      if(!options.ruler) return
+      const box=document.activeElement.getBoundingClientRect()
+      moveRule(box.bottom>0 && box.bottom<innerHeight ? box.bottom+5 : innerHeight/2)
+    }
+    document.addEventListener('focusin',()=>requestAnimationFrame(followFocus))
+    window.addEventListener('resize',followFocus)
+    document.addEventListener('keydown',e=>{
+      if(!options.shortcuts || !e.altKey || !e.shiftKey || e.ctrlKey || e.metaKey ||
+         e.repeat || e.defaultPrevented || e.target.closest('input,textarea,select,[contenteditable]')) return
+      const key=e.code
+      if(!['KeyD','KeyT','KeyR','KeyM'].includes(key)) return
+      e.preventDefault()
+      if(key==='KeyT') openThemes(themes.selectedIndex)
+      else if(key==='KeyD'){
+        settings.open=true
+        settings.querySelector('summary').focus()
+      }else{
+        const id=key==='KeyR'?'ruler':'reading'
+        options[id]=!options[id]
+        const name=id==='ruler'?tr('Reading ruler','വായനാ വര'):tr('Reading mode','വായനാ മോഡ്')
+        update(name+' '+(options[id]?tr('on','ഓൺ'):tr('off','ഓഫ്')))
+      }
+    })
+
+    const download=add('button','export-display',tr('Export settings','ക്രമീകരണങ്ങൾ ഡൗൺലോഡ് ചെയ്യുക'))
+    const upload=add('button','import-display',tr('Import settings','ക്രമീകരണങ്ങൾ ഇറക്കുമതി ചെയ്യുക'))
+    const file=document.createElement('input')
+    file.type='file'
+    file.accept='.json,application/json'
+    file.hidden=true
+    tools.append(file)
+    const result=add('p','transfer-result','')
+    result.setAttribute('aria-hidden','true')
+    download.onclick=()=>{
+      const data=JSON.stringify({version:1,options,previous,preferred},null,2)
+      const link=document.createElement('a')
+      link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}))
+      link.download='accelin-display.json'
+      link.click()
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+    }
+    upload.onclick=()=>file.click()
+    file.onchange=async()=>{
+      const source=file.files[0]
+      if(!source) return
+      file.value=''
+      try{
+        if(source.size>16384) throw Error()
+        const data=JSON.parse(await source.text())
+        if(data.version!==1 || !palettes.includes(data.preferred) ||
+           !['light','dark','auto'].includes(data.previous)) throw Error()
+        const next={}
+        for(const key of Object.keys(defaults)){
+          const value=data.options[key]
+          if(typeof defaults[key]==='boolean' ? typeof value!=='boolean' :
+             !Array.from(byId(key).options).some(o=>o.value===value)) throw Error()
+          next[key]=value
+        }
+        Object.assign(options,next)
+        previous=data.previous
+        preferred=data.preferred
+        update(tr('Settings imported','ക്രമീകരണങ്ങൾ ലഭിച്ചു'))
+        result.textContent=status.textContent
+      }catch{
+        status.textContent=result.textContent=tr('Choose a valid Accelin display JSON file. Settings unchanged.','ശരിയായ ആക്സെലിൻ JSON ഫയൽ തിരഞ്ഞെടുക്കുക. ക്രമീകരണങ്ങൾ മാറ്റിയിട്ടില്ല.')
+      }
+    }
     function sync(){
+      if(options.ruler) requestAnimationFrame(followFocus)
       apply()
       for(const key in options){
         const control=byId(key)
@@ -121,6 +227,7 @@
       byId('larger').setAttribute('aria-disabled',options.size==='200')
     }
     function update(message){
+      result.textContent=''
       sync()
       const saved=Object.entries({...options,previous,palette:preferred}).map(([k,v])=>write(k,v)).every(Boolean)
       status.textContent=message+(saved?'':ml?' ഈ താളിൽ മാത്രം.':' This page only. Storage unavailable.')
