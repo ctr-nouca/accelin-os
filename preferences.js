@@ -19,12 +19,13 @@
   ]
   const palettes = [...visionThemes.map(([key])=>key),'contrast','paper','yellow','gold','ocean','ice','sepia']
   const sizes = [100,112,125,150,175,200]
-  const defaults = {theme:'auto',size:'100',line:'normal',letter:'normal',word:'normal',underline:false,motion:false,ruler:false,highlight:false,reading:false,plain:false,shortcuts:false,pointer:'normal'}
+  const defaults = {theme:'auto',size:'100',line:'normal',letter:'normal',word:'normal',underline:false,motion:false,ruler:false,highlight:false,reading:false,plain:false,shortcuts:false,pointer:'normal',keyset:'letters'}
   const options = {...defaults}
   for(const key of Object.keys(options)){
     const value = read(key)
     if(typeof defaults[key]==='boolean') options[key]=value==='true'
     else if(key==='theme' && ['auto','light','dark',...palettes].includes(value)) options.theme=value
+    else if(key==='keyset' && value==='digits') options.keyset=value
     else if(key==='pointer' && ['large','extra'].includes(value)) options.pointer=value
     else if(key==='size' && sizes.map(String).includes(value)) options.size=value
     else if(['word','line','letter'].includes(key) && ['wide','extra'].includes(value)) options[key]=value
@@ -134,13 +135,19 @@
       ['highlight',tr('Emphasize keyboard focus','കീബോർഡ് ഫോക്കസ് എടുത്തുകാണിക്കുക')],
       ['reading',tr('Reading mode · hide sidebars and decorative images','വായനാ മോഡ് · വശത്തെ മെനുവും അലങ്കാര ചിത്രങ്ങളും മറയ്ക്കുക')],
       ['plain',tr('Dyslexia-friendly reading · simple type and more spacing','വായിക്കാൻ ലളിതമായ അക്ഷരങ്ങളും കൂടുതൽ ഇടവും')],
-      ['shortcuts',tr('Enable Alt + Shift shortcuts · D display, T themes, R ruler, M reading mode','Alt + Shift കുറുക്കുവഴികൾ · D ക്രമീകരണം, T തീമുകൾ, R വായനാ വര, M വായനാ മോഡ്')]
+      ['shortcuts',tr('Enable Alt + Shift shortcuts','Alt + Shift കുറുക്കുവഴികൾ പ്രവർത്തനക്ഷമമാക്കുക')]
     ]){
       const input=document.createElement('input')
       input.type='checkbox'
       input.id=key
       add('label',key+'-label',' '+label).prepend(input)
     }
+    // Allow a second key layout without changing the default shortcut behavior.
+    const layoutKeys=document.createElement('select')
+    layoutKeys.id='keyset'
+    layoutKeys.add(new Option(tr('D, T, R, M','D, T, R, M'),'letters'))
+    layoutKeys.add(new Option('1, 2, 3, 4','digits'))
+    add('label','keys-label',tr('Alt + Shift · display, themes, ruler, reading mode','Alt + Shift · കാഴ്ച, തീം, വായനാ വര, വായനാ മോഡ്')).append(layoutKeys)
     const pointer=document.createElement('select')
     pointer.id='pointer'
     pointer.add(new Option(tr('System default','സിസ്റ്റം ക്രമീകരണം'),'normal'))
@@ -166,7 +173,7 @@
     document.addEventListener('keydown',e=>{
       if(!options.shortcuts || !e.altKey || !e.shiftKey || e.ctrlKey || e.metaKey ||
          e.repeat || e.defaultPrevented || e.target.closest('input,textarea,select,[contenteditable]')) return
-      const key=e.code
+      const key=options.keyset==='digits'?({Digit1:'KeyD',Digit2:'KeyT',Digit3:'KeyR',Digit4:'KeyM'})[e.code]:e.code
       if(!['KeyD','KeyT','KeyR','KeyM'].includes(key)) return
       e.preventDefault()
       if(key==='KeyT') openThemes(themes.selectedIndex)
@@ -181,6 +188,14 @@
       }
     })
 
+    for(const [id,en,mal] of [['theme','Colors and text','നിറങ്ങളും അക്ഷരങ്ങളും'],['ruler','Reading aids','വായനാ സഹായങ്ങൾ'],['shortcuts','Keyboard shortcuts','കുറുക്കുവഴികൾ']]){
+      const heading=document.createElement('strong')
+      heading.className='settings-group'
+      heading.textContent=tr(en,mal)
+      byId(id).closest('label').before(heading)
+    }
+    const transferTitle=add('strong','transfer-title',tr('Transfer or reset','മാറ്റുകയോ പുനഃസ്ഥാപിക്കുകയോ ചെയ്യുക'))
+    transferTitle.className='settings-group'
     const download=add('button','export-display',tr('Export settings','ക്രമീകരണങ്ങൾ ഡൗൺലോഡ് ചെയ്യുക'))
     const upload=add('button','import-display',tr('Import settings','ക്രമീകരണങ്ങൾ ഇറക്കുമതി ചെയ്യുക'))
     const file=document.createElement('input')
@@ -210,7 +225,7 @@
            !['light','dark','auto'].includes(data.previous)) throw Error()
         const next={}
         for(const key of Object.keys(defaults)){
-          const value=data.options[key]
+          const value=key==='keyset' && !('keyset' in data.options)?'letters':data.options[key]
           if(typeof defaults[key]==='boolean' ? typeof value!=='boolean' :
              !Array.from(byId(key).options).some(o=>o.value===value)) throw Error()
           next[key]=value
@@ -309,6 +324,63 @@
     })
     sync()
     byId('access').hidden=false
+    // Enhance direct screenshot links without removing their no-script fallback.
+    const shots=[...document.querySelectorAll('a > img.shot')]
+    if(shots.length && window.HTMLDialogElement){
+      const viewer=document.createElement('dialog')
+      viewer.id='gallery'
+      viewer.setAttribute('aria-label',tr('Screenshot viewer','ചിത്രങ്ങൾ'))
+      const closeView=document.createElement('button')
+      closeView.textContent=tr('Close viewer','അടയ്ക്കുക')
+      closeView.onclick=()=>viewer.close()
+      const picture=document.createElement('img')
+      picture.alt=''
+      const description=document.createElement('p')
+      description.setAttribute('role','status')
+      description.id='image-note'
+      viewer.setAttribute('aria-describedby',description.id)
+      let current=0
+      function showImage(i){
+        current=(i+shots.length)%shots.length
+        picture.src=shots[current].src
+        description.textContent=(current+1)+' / '+shots.length+' · '+shots[current].alt
+        viewer.scrollTop=0
+      }
+      const bar=document.createElement('div')
+      bar.className='links'
+      bar.append(closeView)
+      for(const delta of [-1,1]){
+        const button=document.createElement('button')
+        button.textContent=delta<0?tr('Previous image','മുൻ ചിത്രം'):tr('Next image','അടുത്ത ചിത്രം')
+        button.onclick=()=>showImage(current+delta)
+        bar.append(button)
+      }
+      viewer.append(bar,description,picture)
+      document.body.append(viewer)
+      viewer.onkeydown=e=>{
+        if(!['ArrowLeft','ArrowRight'].includes(e.key)) return
+        e.preventDefault()
+        showImage(current+(e.key==='ArrowRight'?1:-1))
+      }
+      shots.forEach((shot,index)=>{
+        const anchor=shot.parentElement
+        anchor.setAttribute('aria-haspopup','dialog')
+        anchor.onclick=e=>{
+          if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return
+          e.preventDefault()
+          showImage(index)
+          viewer.showModal()
+        }
+      })
+    }
+    const settingsLink=byId('open-settings')
+    if(settingsLink){
+      settingsLink.hidden=false
+      settingsLink.onclick=()=>{
+        settings.open=true
+        themes.focus()
+      }
+    }
     const mast=document.querySelector('.mast')
     const primary=byId('primary')
     const toggleMenu=byId('menu-toggle')
@@ -352,6 +424,97 @@
       } else if(!toggleMenu.hidden && !primary.hidden){
         menu(false)
         toggleMenu.focus()
+      }
+    })
+    // Keep ordinary navigation links and Tab order alongside arrow navigation.
+    primary.addEventListener('keydown',event=>{
+      if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey) return
+      const key=event.key
+      const group=event.target.closest('details')
+      const top=[...primary.querySelectorAll('summary,:scope > a')]
+      const trigger=group?group.querySelector('summary'):event.target
+      if(key==='ArrowLeft'||key==='ArrowRight'){
+        event.preventDefault()
+        const delta=key==='ArrowRight'?1:-1
+        const target=top[(top.indexOf(trigger)+delta+top.length)%top.length]
+        collapse()
+        target.focus()
+        return
+      }
+      if(!group||!['ArrowDown','ArrowUp','Home','End'].includes(key)) return
+      event.preventDefault()
+      group.open=true
+      const links=[...group.querySelectorAll('a')]
+      const index=links.indexOf(event.target)
+      const next={Home:0,End:links.length-1,ArrowDown:(index+1)%links.length,
+        ArrowUp:index<=0?links.length-1:index-1}
+      links[next[key]].focus()
+    })
+
+    // Load the public title index once on demand. Search words stay in the browser.
+    const termInput=byId('site-term')
+    const matches=document.createElement('ul')
+    const count=document.createElement('span')
+    count.className='sr'
+    count.setAttribute('role','status')
+    matches.id='suggestions'
+    matches.hidden=true
+    matches.setAttribute('aria-label',tr('Suggested pages','നിർദേശിക്കുന്ന താളുകൾ'))
+    termInput.setAttribute('autocomplete','off')
+    termInput.parentElement.after(count,matches)
+    let titles,revision=0
+    const hideMatches=()=>{
+      revision++
+      matches.hidden=true
+      matches.replaceChildren()
+      count.textContent=''
+    }
+    termInput.addEventListener('input',async()=>{
+      hideMatches()
+      const current=revision
+      const query=termInput.value.trim().normalize().toLowerCase()
+      if(query.length<2) return
+      try{
+        titles??=fetch(search.action).then(response=>{
+          if(!response.ok) throw Error()
+          return response.text()
+        }).then(html=>{
+          const directory=document.createElement('template')
+          directory.innerHTML=html
+          return [...directory.content.querySelectorAll('#catalog li a')].map(a=>[a.textContent,a.getAttribute('href')])
+        })
+        const index=await titles
+        if(current!==revision||!termInput.closest('details').open) return
+        for(const [text,href] of index){
+          if(!text.normalize().toLowerCase().includes(query)||!/^[a-z0-9-]+\.html$/.test(href)) continue
+          const a=document.createElement('a')
+          a.textContent=text
+          a.href=href
+          const li=document.createElement('li')
+          li.append(a)
+          matches.append(li)
+          if(matches.children.length===5) break
+        }
+        const n=matches.children.length
+        matches.hidden=!n
+        count.textContent=n?n+tr(' suggestions. Down arrow to explore.',' നിർദേശങ്ങൾ. താഴേക്കുള്ള അമ്പ് അമർത്തുക.'):
+          tr('Press Enter to search all pages.','എല്ലാ താളുകളിലും തിരയാൻ Enter അമർത്തുക.')
+      }catch{titles=null}
+    })
+    search.parentElement.addEventListener('toggle',()=>{if(!search.parentElement.open) hideMatches()})
+    search.addEventListener('keydown',event=>{
+      if(matches.hidden) return
+      const choices=[termInput,...matches.querySelectorAll('a')]
+      const index=choices.indexOf(event.target)
+      if(index<0) return
+      if(event.key==='Escape'){
+        event.preventDefault()
+        event.stopPropagation()
+        hideMatches()
+        termInput.focus()
+      }else if(['ArrowDown','ArrowUp'].includes(event.key)){
+        event.preventDefault()
+        choices[(index+(event.key==='ArrowDown'?1:-1)+choices.length)%choices.length].focus()
       }
     })
     // Keep search terms out of requests and access logs.
@@ -399,6 +562,11 @@
       const video=clip.querySelector('video')
       const controls=clip.querySelector('.transport')
       const message=clip.querySelector('.clip-status')
+      const clipName=video.getAttribute('aria-label')
+      for(const control of clip.querySelectorAll('.transport button,summary')){
+        control.setAttribute('aria-label',control.textContent.trim()+' · '+clipName)
+      }
+      controls.querySelector('select').setAttribute('aria-label',tr('Speed','വേഗം')+' · '+clipName)
       controls.hidden=false
       controls.querySelector('select').onchange=e=>{video.playbackRate=Number(e.target.value)}
       const seek=async (time,play)=>{

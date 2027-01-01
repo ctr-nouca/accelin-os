@@ -1,0 +1,129 @@
+00:00  Accelin boot menu. Select an operating system to start.
+00:02  Windows Boot Manager selected.
+00:04  Ubuntu selected.
+00:05  Accelin selected.
+00:07  Starting Accelin.
+00:11  Starting Accelin.
+00:18  Loading Accelin.
+00:19  The Accelin logo appears over a rotating globe.
+00:20  [Narrator] The login panel opens. Sign in details are hidden.
+00:39  Desktop ready.
+00:41  Workspace one. Desktop. List view. Computer selected.
+00:50  Speak command keys on.
+00:54  Workspace two. Desktop. Two of four.
+00:57  Workspace three. Desktop. Three of four.
+01:01  Speak command keys off.
+01:03  Workspace four. Desktop. Four of four.
+01:09  Workspace three. Desktop. Three of four.
+01:11  Workspace two. Desktop. Two of four.
+01:16  Workspace three. Desktop. Three of four.
+01:18  Taskbar. Workspace three. Current desktop button.
+01:20  Workspace four. Button.
+01:23  Desktop… Workspace three. Desktop. Three of four. Button.
+01:26  Workspace one. Button.
+01:28  Workspace one. Desktop. List view. Computer selected.
+01:34  Applications. Search… Categories…
+01:35  All applications… All applications… Internet. Office.
+01:37  Internet. Internet. Expanded. Four apps.
+01:40  Chromium.
+01:41  Firefox Nightly.
+01:51  Nightly. Search with Google or enter address.
+01:52  [Narrator] The browser opens. A search asks what accessibility means. Search suggestions are hidden.
+02:17  [Rapid reader navigation] Overview. Main types. Standards. People also ask.
+02:20  Web result. What is accessibility? Heading level three. Link.
+02:24  What is accessibility? [Page title repeated]
+02:27  Skip to the content. Link. Banner landmark.
+02:30  What is accessibility? Heading level one.
+02:33  What is accessibility? Heading level one. A general definition. Heading level two.
+02:36  Accessibility is the practice of making information, activities and/or environments
+02:40  sensible, meaningful and usable for as many people as possible.
+02:43  Architectural design. Content accessibility. A philosophical definition. Heading level two.
+02:47  In defining and promoting accessibility, it’s important to properly differentiate the problem
+02:51  and purpose of accessibility. Let’s return to architectural design for an example.
+02:55  When a person utilizing a wheelchair for mobility encounters a curb, there clearly exists
+02:59  an instance of inaccessibility. A lack or limitation of access.
+03:02  [Reader explains that needing a wheelchair is not the problem.]
+03:05  The wheelchair is a legitimate means of mobility. The curb is the problem.
+03:08  This may seem obvious, but this distinction is seldom translated to the realm of content accessibility.
+03:12  Rather than viewing improperly formatted content or poorly written code as the problem,
+03:16  a person’s disability and use of assistive technology is seen by some as the issue to overcome.
+03:19  However, writing, coding and designing for equitable access is not about solving disability as a problem.
+03:23  It’s about accepting and respecting the solutions and technologies that enable alternative means of access,
+03:27  and then not constructing obstacles to their use.
+03:30  Accessibility is about equity. Heading level two.
+03:32  [Narrator] The address bar opens for a new search. Browser history and search results are hidden.
+04:07  [Narrator] A video site opens. The screen reader moves through navigation controls.
+04:34  [Narrator] A dialog appears over the player. Third party video and sound are omitted.
+05:05  [Narrator] The browser returns to the search page. LibreOffice starts and opens Writer.
+05:30  [Typing echo] F. Space. T Y P I N G.
+05:34  Period. Doc…
+05:37  [Letters and spaces echoed] This is an another
+05:41  example of typing. Period.
+05:45  This is an another example of typing.
+05:49  Save document. Dialog. Save button. Don’t save…
+05:52  YouTube. Investigation stories Malayalam. Google Search.
+05:55  Nightly. Investigation stories Malayalam… [title interrupted]
+05:57  [Narrator] The browser briefly returns before the desktop appears.
+06:14  Untitled one. LibreOffice Calc.
+06:17  A1. Table. Blank.
+06:19  B1. Blank. A1. Blank.
+06:24  Cell A1. Edit.
+06:27  One. Zero. Zero.
+06:29  B1. Table. Blank.
+06:32  Cell B1. Edit. Two.
+06:34  Zero. Zero.
+06:37  C1. Table. Blank.
+06:39  Cell C1. Edit. Equals.
+06:44  A. One.
+06:46  Plus sign. B. One.
+06:49  A2. Table. Blank.
+06:50  A1. Table. One hundred.
+06:55  B1. Table. Two hundred.
+06:57  C1. Three hundred.
+07:03  Save document. Dialog… Don’t save. Button.
+07:07  Workspace one. Desktop. List view. Computer selected.
+07:12  Applications. Search applications. Edit.
+07:15  [Interrupted menu announcement] All applications.
+07:18  All applications dialog. Internet. Collapsed. Four apps.
+07:21  Internet. Expanded. Four apps. Chromium.
+07:24  Firefox Nightly. WhatsApp Web.
+07:28  [Narrator] The applications menu opens. Some screen contents and speech are hidden.
+07:56  [Narrator] The demonstration moves between the desktop and the menu.
+08:30  [Narrator] An application loads in a window on the left of the desktop.
+08:52  [Narrator] A sign in code appears. The code and account details are hidden.
+09:28  [Narrator] A list of files appears. File names and spoken details are hidden.
+09:55  Writer. Suggestion.
+09:58  Workspace one. LibreOffice. Untitled one. LibreOffice Writer.
+10:02  Document. Edit. Applications. Search. I. M. Image…
+10:05  Suggestion. P. Impress suggestion.
+10:09  Untitled 2. LibreOffice Im…
+10:10  Select a template. Dialog. Search. Edit.
+10:15  Unnamed control. Combo box. Search. Edit.
+10:18  Unnamed control. Manage. Toggle. Not checked.
+10:20  Unnamed control. List…
+10:22  Untitled 2. LibreOffice Impress.
+10:31  Untitled 2. LibreOffice Impress.
+10:34  Untitled… Document. Edit.
+10:36  Untitled 2. LibreOffice Impress.
+10:39  Untitled 2. LibreOffice Impress.
+10:42  Save document… Applications. Search applications…
+10:45  Document. Edit. Tab.
+10:49  Save document. Dialog. Don’t save… Document. Edit.
+10:52  Applications. Search. I. M. P. Impress.
+10:55  Untitled two. LibreOffice… Select a template dialog. Search. Edit.
+11:01  Untitled two. LibreOffice Impress.
+11:05  Presentation title. Item selected.
+11:07  Presentation subtitle. Item selected.
+11:09  Presentation title. Item selected.
+11:14  Untitled two. LibreOffice Impress. Window. Workspace one.
+11:19  Save document. Don’t save… Document. Edit.
+11:27  Recovery and Task Manager. Applications tab. One of four.
+11:30  List box. LibreOffice Writer. Untitled one. [Rapid key echoes]
+11:34  [Repeated key echoes] Close LibreOffice Writer. Close button.
+11:38  Close request…
+11:40  [Narrator] The presentation closes and a document appears. A dialog opens.
+12:15  [Narrator] The dialog remains open before the desktop returns.
+13:06  Computer. Demo’s home. Computer. One of five.
+13:16  Shut down Accelin dialog. What would you like…
+13:18  Workspace one. Desktop. List view. Computer…
+13:20  [Narrator] A final dialog appears. The recording ends on the desktop.

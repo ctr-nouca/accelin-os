@@ -1,3 +1,4 @@
+from session_media import write_session
 from releases import release_page
 from community import community
 from project import project
@@ -85,8 +86,8 @@ def render(n,l):
     size=select('size',tr('Text size','അക്ഷര വലുപ്പം'),[(v,str(v)+'%') for v in [100,112,125,150,175,200]])
     desc=rows[n][2+l] if n else tr('Search 128 topics in English or Malayalam.','128 വിഷയങ്ങൾ ഇംഗ്ലീഷിലോ മലയാളത്തിലോ തിരയുക.')
     if n==1:
-        desc=tr('Explore Accelin OS, a Linux distribution for blind and low-vision users. Hear the spoken boot menu, screen reader and spreadsheet navigation in a 90-second demo.',
-                'കാഴ്ചയില്ലാത്തവർക്കും കാഴ്ചക്കുറവുള്ളവർക്കുമുള്ള ലിനക്സ് വിതരണമായ ആക്സെലിൻ പരിചയപ്പെടാം. 90 സെക്കൻഡ് വീഡിയോയിൽ ബൂട്ട് മെനുവും സ്ക്രീൻ റീഡറും കേൾക്കാം.')
+        desc=tr('Explore Accelin OS, a Linux distribution for blind and low-vision users. Watch the 13:46 demonstration or 90-second overview with speech and keyboard navigation.',
+                'കാഴ്ചയില്ലാത്തവർക്കും കാഴ്ചക്കുറവുള്ളവർക്കുമുള്ള ലിനക്സ് വിതരണമായ ആക്സെലിൻ പരിചയപ്പെടാം. 13 മിനിറ്റ് 46 സെക്കൻഡ് പ്രദർശനമോ 90 സെക്കൻഡ് ആമുഖമോ തിരഞ്ഞെടുക്കാം.')
     if n==79:
         desc=tr('Watch Accelin OS start, sign in and navigate LibreOffice with speech. Explore magnification and high contrast with keyboard walkthroughs and timed text guides.',
                 'ആക്സെലിൻ ലോഗിനും ലിബ്രെഓഫീസ് ഉപയോഗവും കേൾക്കാം. സ്ക്രീൻ വലുതാക്കലും കോൺട്രാസ്റ്റും വീഡിയോകളിലും സമയക്കുറിപ്പുകളിലും കാണാം.')
@@ -98,7 +99,7 @@ def render(n,l):
                       'alternateName':'Accelin','inLanguage':langs})
     page={'@type':'WebPage','name':page_title,'url':url(n,l),'inLanguage':langs[l],
           'description':desc,'isPartOf':{'@id':site_id}}
-    if n in (1,19,85,90,94,98,100,111,112):
+    if n in (1,7,19,79,85,90,94,98,100,101,102,109,111,112):
         page['about']={'@type':'Project','@id':base+'#project','name':'Accelin OS',
                        'url':base,'logo':base+'docs/accelin.png','sameAs':[repo],
                        'founder':{'@type':'Person','name':'Noushad C. A.','url':url(7,l)}}
@@ -206,12 +207,24 @@ def render(n,l):
 '2026 ഡിസംബർ 28 ന് വെർച്വൽ മെഷീനിൽ പകർത്തിയത്. ശബ്ദം മങ്ങിയേക്കാം. WhatsApp പ്രവേശനം ഉൾപ്പെടെയുള്ള സ്വകാര്യ ദൃശ്യങ്ങൾക്കും മറ്റ് മാധ്യമങ്ങൾക്കും പകരം ശബ്ദവും കുറിപ്പുകളും ചേർത്തിട്ടുണ്ട്. സമയം മാറ്റിയിട്ടില്ല.')}</p>
 <video id="session-video" aria-label="{name} · 13:46" controls playsinline preload="none" poster="boot-menu.jpg">
 <source src="{src}.mp4" type="video/mp4">
-<track kind="subtitles" srclang="en" label="English action summaries" default src="{src}.vtt"></video>
+<track kind="captions" srclang="en" label="English speech · condensed" {'' if l else 'default'} src="docs/demos/accessible/session.vtt">
+<track kind="subtitles" srclang="ml" label="മലയാളം · ദൃശ്യവിവരണം" {'default' if l else ''} src="docs/demos/accessible/session-ml.vtt">
+<track kind="subtitles" srclang="en" label="English action summaries" src="{src}.vtt"></video>
 <div class="transport" hidden><button data-step="-10">{tr('Back 10 seconds','10 സെക്കൻഡ് പിന്നോട്ട്')}</button>
 <button data-step="10">{tr('Forward 10 seconds','10 സെക്കൻഡ് മുന്നോട്ട്')}</button>
 <label>{tr('Speed','വേഗം')}<select><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
 <p role="status" class="clip-status"></p>
 <details><summary>{tr('Play from a chapter','അധ്യായം തിരഞ്ഞെടുക്കുക')}</summary><ol>{jumps}</ol></details>
+<details><summary>{tr('Listen with audio description','ശബ്ദവിവരണം കേൾക്കുക')} · English</summary>
+<p>{tr('Narration pauses the original audio, so chapter times differ.','വിവരണം ചേർത്തതിനാൽ സമയക്രമം വ്യത്യസ്തമാണ്.')}</p>
+<audio controls preload="none" aria-label="{name} · English audio description" src="docs/demos/accessible/session.m4a"></audio>
+<a download href="docs/demos/accessible/session.m4a">{tr('Download described audio','ശബ്ദവിവരണം ഡൗൺലോഡ് ചെയ്യുക')} (M4A)</a></details>
+<p>{tr('Speech may precede the action on screen. Rapid announcements are condensed in the English captions. Malayalam subtitles describe the actions.',
+'ദൃശ്യത്തിനു മുമ്പ് ശബ്ദം കേട്ടേക്കാം. വേഗത്തിലുള്ള അറിയിപ്പുകൾ ഇംഗ്ലീഷിൽ ചുരുക്കിയിട്ടുണ്ട്. മലയാളത്തിൽ ദൃശ്യവിവരണം ലഭ്യമാണ്.')}</p>
+<div class="links"><a href="docs/demos/accessible/session.txt">English speech (TXT)</a>
+<a href="docs/demos/accessible/session.vtt" download>English captions (VTT)</a>
+<a lang="ml" href="docs/demos/accessible/session-ml.txt">മലയാളം വിവരണം (TXT)</a>
+<a lang="ml" href="docs/demos/accessible/session-ml.vtt" download>മലയാളം ദൃശ്യവിവരണം (VTT)</a></div>
 <div class="links"><a href="{src}.mp4" download>{tr('Download full video','മുഴുവൻ വീഡിയോ ഡൗൺലോഡ് ചെയ്യുക')} (MP4)</a>
 <a href="{src}.txt">{tr('Timed action summary','സമയക്രമത്തിലുള്ള വിവരണം')} (English TXT)</a>
 <a href="{src}.vtt" download>{tr('Action subtitles','വിവരണങ്ങൾ')} (English VTT)</a></div></div>"""
@@ -246,6 +259,48 @@ def render(n,l):
 <div class="grid" id="catalog" tabindex="-1">'''+''.join(f'<article id="topic-{k}" tabindex="-1"><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
     else:
         body=release_page(n,l,links,repo)+community(n,l,links,repo,mail)+project(n,l,links,mail)+render_guide(guides.get(file(n,0)),l)
+        if n in (98,101,102,111,112):
+            brochure=Path('docs')/('accelin-partnership-'+langs[l]+'.txt')
+            brochure.write_text('\n\n'.join([
+                'Accelin OS · '+tr('Funding and pilot partnerships','ധനസഹായവും സ്ഥാപന സഹകരണവും'),
+                rows[1][2+l],rows[7][2+l],rows[95][2+l],
+                tr('What independence looks like','സ്വതന്ത്ര ഉപയോഗം'),
+                tr('Select an operating system by ear. Review a document by keyboard. Hear a cell value with its headings. These are tasks to evaluate on real equipment with blind and low-vision participants.',
+                   'ശബ്ദം കേട്ട് സിസ്റ്റം തിരഞ്ഞെടുക്കുക. കീബോർഡ് ഉപയോഗിച്ച് രേഖ വായിക്കുക. തലക്കെട്ടുകൾക്കൊപ്പം സെല്ലിലെ മൂല്യം കേൾക്കുക. കാഴ്ചയില്ലാത്തവരും കാഴ്ചക്കുറവുള്ളവരും യഥാർത്ഥ ഉപകരണങ്ങളിൽ പരീക്ഷിക്കേണ്ട ജോലികളാണിവ.'),
+                rows[100][2+l],rows[55][2+l],rows[102][2+l],
+                tr('Suggested first step','ആദ്യ നിർദേശം'),rows[101][2+l],
+                tr('Watch the demo','പ്രദർശനം')+' '+url(1,l)+'#demo',
+                tr('Review the budget','ബജറ്റ്')+' '+url(100,l),
+                tr('Contact the founder','സ്ഥാപകനെ ബന്ധപ്പെടുക')+' '+url(10,l)])+'\n',encoding='utf8')
+            body+='<p>'+a(brochure.as_posix(),tr('Download funding and partnership brief (TXT)','ധനസഹായവും സഹകരണവും സംബന്ധിച്ച കുറിപ്പ് ഡൗൺലോഡ് ചെയ്യുക (TXT)'),'download')+'</p>'
+        if n==7:
+            body+='<h2>'+tr('From accessibility testing to operating system development','പ്രാപ്യതാ പരിശോധനയിൽ നിന്ന് ഓപ്പറേറ്റിങ് സിസ്റ്റം വികസനത്തിലേക്ക്')+'</h2>'
+            body+='<p>'+tr('Noushad focuses on moments when a blind user might have to ask for sighted help. Choosing an operating system before login and recovering speech when an application stalls are two examples. Listen to the boot recording and explore the proposed tests for these tasks.',
+                          'കാഴ്ചയില്ലാത്ത ഒരാൾക്ക് മറ്റൊരാളുടെ സഹായം വേണ്ടിവരുന്ന ഘട്ടങ്ങളിലാണ് നൗഷാദ് ശ്രദ്ധിക്കുന്നത്. പ്രവേശനത്തിനു മുമ്പുള്ള സിസ്റ്റം തിരഞ്ഞെടുപ്പും ആപ്പ് നിലയ്ക്കുമ്പോൾ ശബ്ദം വീണ്ടെടുക്കുന്നതും ഉദാഹരണങ്ങളാണ്. ബൂട്ട് വീഡിയോയും നിർദേശിച്ച പരീക്ഷണങ്ങളും പരിശോധിക്കാം.')+'</p>'+links([33,34,55,10])
+        if n==36:
+            body='<button type="button" id="open-settings" hidden>'+tr('Open display settings','കാഴ്ചാ ക്രമീകരണം തുറക്കുക')+'</button>'+body
+        if n==109:
+            body+='<h2>'+tr('28 December 2026 · Recorded demonstration','2026 ഡിസംബർ 28 · പ്രദർശനം')+'</h2><p>'+rows[64][2+l]+'</p>'+links([79])
+            body+='<h2>'+tr('30 December 2026 · Android runtime','2026 ഡിസംബർ 30 · ആൻഡ്രോയ്ഡ് റൺടൈം')+'</h2><p>'+rows[95][2+l]+'</p>'+links([52,94])
+        if n==102:
+            body+='<h2>'+tr('Propose a pilot','പരീക്ഷണം നിർദേശിക്കാം')+'</h2><ol>'
+            for en,ml in [('Choose one task, such as reviewing a spreadsheet without sighted help.','മറ്റൊരാളുടെ സഹായമില്ലാതെ സ്പ്രെഡ്ഷീറ്റ് വായിക്കുന്നതുപോലെ ഒരു ജോലി തിരഞ്ഞെടുക്കുക.'),
+                          ('List the devices, languages and support the institution could provide. Leave out participant names.','സ്ഥാപനത്തിന് നൽകാവുന്ന ഉപകരണങ്ങളും ഭാഷകളും സഹായവും രേഖപ്പെടുത്തുക. പങ്കെടുക്കുന്നവരുടെ പേരുകൾ ഒഴിവാക്കുക.'),
+                          ('Suggest a way to record barriers and repeat the task after a fix. Agree on consent and privacy before recruiting.','തടസ്സങ്ങൾ രേഖപ്പെടുത്തി പരിഹാരത്തിനു ശേഷം വീണ്ടും പരീക്ഷിക്കാനുള്ള വഴി നിർദേശിക്കുക. ആളുകളെ ചേർക്കുന്നതിനു മുമ്പ് സമ്മതവും സ്വകാര്യതയും സംബന്ധിച്ച് ധാരണയിലെത്തുക.')]:
+                body+='<li>'+tr(en,ml)+'</li>'
+            body+='</ol>'+links([55,87,98])
+        if n in (119,127):
+            body+='<h2>'+tr('Drafts and downloads','കരടുകളും ഡൗൺലോഡുകളും')+'</h2><p>'+tr('Community drafts and checksum comparisons run in this browser. Downloaded copies remain on your device. Copying a draft puts its text on your clipboard. Review it before sharing through email or public GitHub Issues.',
+                    'കരടുകളും ചെക്ക്സം താരതമ്യവും ബ്രൗസറിൽ പ്രവർത്തിക്കുന്നു. ഡൗൺലോഡ് ചെയ്ത പകർപ്പുകൾ ഉപകരണത്തിൽ തുടരും. പകർത്തുന്ന കരട് ക്ലിപ്പ്ബോർഡിൽ എത്തും. ഇമെയിലിലോ GitHub ലോ പങ്കിടുന്നതിന് മുമ്പ് പരിശോധിക്കുക.')+'</p>'
+        if n==124:
+            body+='<p>'+tr('Reset display restores appearance settings. To remove a bookmark, open that page and activate Save page again. Clearing browser site data removes both settings and saved links.',
+                    'കാഴ്ചാ ക്രമീകരണം പുനഃസ്ഥാപിക്കുന്നത് രൂപം മാറ്റും. സൂക്ഷിച്ച ലിങ്ക് ഒഴിവാക്കാൻ ആ താളിൽ വീണ്ടും സൂക്ഷിക്കൽ ബട്ടൺ അമർത്തുക. സൈറ്റ് ഡാറ്റ നീക്കിയാൽ ക്രമീകരണങ്ങളും ലിങ്കുകളും നീങ്ങും.')+'</p>'
+        if n==98:
+            body+='<h2>'+tr('Why fund Accelin?','ആക്സെലിന് ധനസഹായം നൽകുന്നത് എന്തിന്?')+'</h2>'
+            body+='<p>'+tr('When speech fails before sign-in, a blind user may need someone else to choose an operating system or recover a stalled computer. Accelin brings spoken feedback to these stages. Funding would let testers check whether that independence holds across different keyboards, audio devices and computers.',
+                            'പ്രവേശനത്തിനു മുമ്പ് ശബ്ദം നഷ്ടപ്പെട്ടാൽ സിസ്റ്റം തിരഞ്ഞെടുക്കാനോ വീണ്ടെടുക്കാനോ മറ്റൊരാളുടെ സഹായം വേണ്ടിവന്നേക്കാം. ഈ ഘട്ടങ്ങളിൽ ആക്സെലിൻ ശബ്ദസഹായം നൽകുന്നു. വിവിധ കീബോർഡുകളിലും ശബ്ദ ഉപകരണങ്ങളിലും കമ്പ്യൂട്ടറുകളിലും സ്വതന്ത്രമായി പ്രവർത്തിക്കാമോ എന്ന് പരിശോധിക്കാൻ ധനസഹായം സഹായിക്കും.')+'</p>'
+            body+='<p>'+tr('For a pilot, record which tasks participants complete independently, where assistance is needed and which barriers remain after retesting. These are proposed measures. No pilot results are claimed.',
+                            'പരീക്ഷണത്തിൽ സ്വതന്ത്രമായി പൂർത്തിയാക്കിയ ജോലികളും സഹായം വേണ്ടിവന്ന ഘട്ടങ്ങളും വീണ്ടും പരിശോധിച്ചിട്ടും നിലനിൽക്കുന്ന തടസ്സങ്ങളും രേഖപ്പെടുത്താം. ഇവ നിർദേശങ്ങളാണ്. പരീക്ഷണ ഫലങ്ങളല്ല.')+'</p>'+links([19,55,79])
         if n==87:
             body+=links([55])
         if n==63:
@@ -273,7 +328,7 @@ def render(n,l):
             body+='<p>'+a(repo+'/tree/main/docs/demos',tr('Recording notes and action summaries','വീഡിയോ കുറിപ്പുകളും സംഗ്രഹവും'))+'</p>'
         if n==25:
             body+='<p>'+tr('In the Zoom list, press Down Arrow to change 150% to 200%. Shift + Tab returns to the checkbox. Press Space to switch magnification off.','Zoom പട്ടികയിൽ താഴേയ്ക്കുള്ള അമ്പ് അമർത്തി 150% ൽ നിന്ന് 200% ആക്കുക. Shift + Tab വഴി മടങ്ങി Space അമർത്തി വലുതാക്കൽ ഓഫ് ചെയ്യുക.')+'</p>'
-        if n in (119,124):
+        if n==119:
             body+='<p>'+tr('To remove saved links, open each saved page and press Save page again. Clearing site data removes local preferences and bookmarks.','സൂക്ഷിച്ച താളിൽ വീണ്ടും സൂക്ഷിക്കൽ ബട്ടൺ അമർത്തി നീക്കാം. ബ്രൗസറിലെ സൈറ്റ് ഡാറ്റ മായ്ച്ചാൽ ക്രമീകരണങ്ങളും മായും.')+'</p>'
 
         if n in (10,99,101,102,103,104,105,106,111,116,121,127,128):
@@ -359,6 +414,7 @@ for language in range(len(langs)):
     write_manual(language)
 
 write_media()
+write_session()
 urls=[]
 for l in range(len(langs)):
     for n in range(129):

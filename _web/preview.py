@@ -14,8 +14,12 @@ class Handler(SimpleHTTPRequestHandler):
     def send_head(self):
         name=urlsplit(self.path).path
         if name not in allowed:
-            self.send_error(404)
-            return
+            data=Path('404.html').read_bytes()
+            self.send_response(404)
+            self.send_header('Content-Type','text/html; charset=utf-8')
+            self.send_header('Content-Length',str(len(data)))
+            self.end_headers()
+            return BytesIO(data)
         match=re.fullmatch(r'bytes=(\d+)-(\d*)',self.headers.get('Range',''))
         if match and name.endswith(('.mp4','.m4a')):
             path=Path(name[1:])

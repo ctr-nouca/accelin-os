@@ -58,7 +58,7 @@ https://accelin.org/keyboard-shortcuts.html
 Boot menu — arrows select, Enter starts. Magnifier — Super + Shift + Up zooms in, Super + Escape restores the view. Contrast preview — Space.
 
 Optional website shortcuts
-Enable shortcuts in Display settings. Move focus outside input fields and lists before trying them. If your screen reader or operating system uses the same keys, use the labeled controls instead.
+Enable shortcuts in Display settings. Choose letters (D, T, R, M) or numbers (1, 2, 3, 4) for the same four actions in order. Move focus outside input fields and lists before trying them. If your screen reader or operating system uses the same keys, use the labeled controls instead.
 Alt + Shift + D opens Display settings. Alt + Shift + T opens Accessibility themes. Alt + Shift + R toggles the reading ruler. Alt + Shift + M toggles reading mode.
 
 Accelin boot menu

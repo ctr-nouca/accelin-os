@@ -6,6 +6,23 @@ from tempfile import TemporaryDirectory
 import sys
 
 notes={
+'session':[
+ (0,'Accelin development preview. A boot menu lists operating systems. Screen actions and reader speech sometimes occur at different times.'),
+ (10,'A globe appears above mountains at sunrise.'),
+ (45,'Desktop icons line the left edge. Workspace buttons run along the bottom.'),
+ (92,'An applications menu opens at the lower left.'),
+ (136,'Search results appear in a browser window. The address bar is masked.'),
+ (180,'A cookie preferences dialog covers part of the article. The reader continues speaking.'),
+ (329,'A white document fills the Writer window. Text appears near the top.'),
+ (374,'The desktop returns. Calc opens a grid of cells.'),
+ (403,'The first two cells in the row contain one hundred and two hundred.'),
+ (421,'The first row shows three hundred in the third cell.'),
+ (436,'A dialog appears over the spreadsheet.'),
+ (595,'The desktop returns with the launcher in the lower left.'),
+ (625,'A gallery of presentation templates fills the center of the window.'),
+ (639,'The slide has a title box above a second text area.'),
+ (704,'The recording hides the document dialog.'),
+ (773,'Desktop icons and the taskbar reappear. There is a pause before the final commands.')],
 'boot':[(0,'A graphical boot menu lists three operating systems. The highlighted choice changes as the arrow keys move.'),(9,'A glowing globe appears over mountain peaks at sunrise.'),(23,'A sign in panel opens. The password characters are hidden.')],
 'desktop':[(0,'The desktop has a mountain wallpaper, icons on the left and a taskbar along the bottom.'),(9,'The user switches between four workspaces.'),(52,'The applications menu opens from the lower left. The user opens Internet and selects a browser.')],
 'writer':[(0,'In Libre Office Writer, the user types on a white page. The first sentence reads, This is an example of typing.'),(8.6,'The insertion point moves to the next line. Listen for the second sentence.'),(22,'The user leaves the document. The recording includes a save prompt and speech from the browser.')],

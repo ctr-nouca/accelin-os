@@ -24,6 +24,9 @@ with sync_playwright() as p:
  titles=set()
  for f in Path('.').glob('*.html'):
   s=f.read_text(encoding='utf8')
+  if f.name=='404.html':
+   assert 'noindex' in s and '/directory.html' in s
+   continue
   Scan().feed(s)
   assert s.count('<h1>')==1
   expected='https://accelin.org/'+('' if f.name=='index.html' else f.name)

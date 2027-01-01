@@ -16,7 +16,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, sync_playwright() a
         page.press('#session-player [data-jump="510"]','Enter')
         page.wait_for_function("""()=>{
           const v=document.getElementById('session-video')
-          return !v.paused && v.currentTime>510 && v.textTracks[0].cues?.length>30
+          return !v.paused && v.currentTime>510 && Array.from(v.textTracks).some(track=>track.cues?.length>30)
         }""")
         assert page.evaluate("Math.abs(document.getElementById('session-video').duration-826.1)<0.2")
         assert page.evaluate('document.documentElement.scrollWidth<=320')

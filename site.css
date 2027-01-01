@@ -354,3 +354,17 @@ video::cue{background:black;color:white}
 .release-tool input[aria-invalid=true]{border:4px double currentColor}
 .release-tool input[type=checkbox]{width:1.25em;height:1.25em;vertical-align:middle}
 .release-tool [role=status]{font-weight:700}
+
+/* Suggestions remain in the search panel at any text size. */
+.mast #suggestions{position:static;width:100%;max-height:none;overflow:visible;padding:.45rem;border:0;box-shadow:none}
+.mast #suggestions a{padding:.5rem;display:block}
+.mast #suggestions[hidden]{display:none}
+#session-player{max-width:60rem;margin-inline:auto}
+#session-player details{padding-block:.35rem}
+#session-player audio{width:100%}
+#demo{padding-block:2rem}
+.tools .settings-group{grid-column:1/-1;border-bottom:1px solid;padding:.4rem 0}
+#gallery{width:min(94vw,78rem);max-height:92vh;background:var(--paper);color:var(--ink);border:2px solid;border-radius:1rem;padding:1rem;overflow:auto}
+#gallery::backdrop{background:rgba(0,0,0,.78)}
+#gallery img{width:100%;height:auto}
+#gallery .links{margin:0}

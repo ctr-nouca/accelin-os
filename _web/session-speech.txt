@@ -1,0 +1,56 @@
+﻿137 140 [Rapid reader navigation] Overview. Main types. Standards. People also ask.
+140 143 Web result. What is accessibility? Heading level three. Link.
+144 147 What is accessibility? [Page title repeated]
+147 150 Skip to the content. Link. Banner landmark.
+150 152 What is accessibility? Heading level one.
+153 156 What is accessibility? Heading level one. A general definition. Heading level two.
+156 160 Accessibility is the practice of making information, activities and/or environments
+160 163 sensible, meaningful and usable for as many people as possible.
+163 167 Architectural design. Content accessibility. A philosophical definition. Heading level two.
+167 171 In defining and promoting accessibility, it’s important to properly differentiate the problem
+171 175 and purpose of accessibility. Let’s return to architectural design for an example.
+175 179 When a person utilizing a wheelchair for mobility encounters a curb, there clearly exists
+179 182 an instance of inaccessibility. A lack or limitation of access.
+182 185 [Reader explains that needing a wheelchair is not the problem.]
+185 188 The wheelchair is a legitimate means of mobility. The curb is the problem.
+188 192 This may seem obvious, but this distinction is seldom translated to the realm of content accessibility.
+192 196 Rather than viewing improperly formatted content or poorly written code as the problem,
+196 199 a person’s disability and use of assistive technology is seen by some as the issue to overcome.
+199 203 However, writing, coding and designing for equitable access is not about solving disability as a problem.
+203 207 It’s about accepting and respecting the solutions and technologies that enable alternative means of access,
+207 210 and then not constructing obstacles to their use.
+210 212 Accessibility is about equity. Heading level two.
+330 334 [Typing echo] F. Space. T Y P I N G.
+334 336 Period. Doc…
+337 341 [Letters and spaces echoed] This is an another
+341 345 example of typing. Period.
+345 348 This is an another example of typing.
+349 352 Save document. Dialog. Save button. Don’t save…
+352 355 YouTube. Investigation stories Malayalam. Google Search.
+355 357 Nightly. Investigation stories Malayalam… [title interrupted]
+374 376.5 Untitled one. LibreOffice Calc.
+435 438 [Interrupted menu announcement] All applications.
+438 441 All applications dialog. Internet. Collapsed. Four apps.
+441 444 Internet. Expanded. Four apps. Chromium.
+444 446 Firefox Nightly. WhatsApp Web.
+595 597 Writer. Suggestion.
+598 602 Workspace one. LibreOffice. Untitled one. LibreOffice Writer.
+602 605 Document. Edit. Applications. Search. I. M. Image…
+605 608.5 Suggestion. P. Impress suggestion.
+645 648 Document. Edit. Tab.
+649 652 Save document. Dialog. Don’t save… Document. Edit.
+652 655 Applications. Search. I. M. P. Impress.
+655 659 Untitled two. LibreOffice… Select a template dialog. Search. Edit.
+661 664 Untitled two. LibreOffice Impress.
+665 667 Presentation title. Item selected.
+667 669 Presentation subtitle. Item selected.
+669 672 Presentation title. Item selected.
+674 677 Untitled two. LibreOffice Impress. Window. Workspace one.
+679 683 Save document. Don’t save… Document. Edit.
+687 690 Recovery and Task Manager. Applications tab. One of four.
+690 694 List box. LibreOffice Writer. Untitled one. [Rapid key echoes]
+694 697 [Repeated key echoes] Close LibreOffice Writer. Close button.
+698 700 Close request…
+786 789 Computer. Demo’s home. Computer. One of five.
+796 798 Shut down Accelin dialog. What would you like…
+798 800 Workspace one. Desktop. List view. Computer…

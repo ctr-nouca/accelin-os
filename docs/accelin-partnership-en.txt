@@ -1,0 +1,27 @@
+Accelin OS · Funding and pilot partnerships
+
+Accessible Linux from boot to shutdown
+
+Noushad C. A. is a blind developer from Kerala with over ten years of experience in accessibility testing. He leads Accelin independently.
+
+December 2026 recordings show startup, desktop and office tasks. The 30 December build includes an Android runtime. GPU support for gaming remains planned.
+
+What independence looks like
+
+Select an operating system by ear. Review a document by keyboard. Hear a cell value with its headings. These are tasks to evaluate on real equipment with blind and low-vision participants.
+
+The first-year target is USD 90,000. Estimated expenses total USD 86,320 with a USD 3,680 buffer. The estimates include equipment and testing instruments.
+
+Private beta preparation starts after funding. The plan includes device selection, dependency review and a list of known limitations.
+
+A proposed pilot in India aims for five institutions and 50 participants in year one. No recruitment is implied. Describe local support and accessible facilities.
+
+Suggested first step
+
+Propose a specific contribution such as test equipment or engineering time. Include conditions, duration and how the outcome can be evaluated.
+
+Watch the demo https://accelin.org/#demo
+
+Review the budget https://accelin.org/funding-requirements.html
+
+Contact the founder https://accelin.org/contact-us.html
