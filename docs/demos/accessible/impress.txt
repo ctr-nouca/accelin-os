@@ -1,0 +1,27 @@
+Presentation templates
+Times refer to the original video.
+Reader speech is condensed where announcements overlap or break off. Typing echoes are grouped into words. Visual and spoken events may occur at different times.
+
+0:00  Reader — Untitled 2. LibreOffice Im…
+0:02  Action — LibreOffice starts from the desktop.
+0:02  Reader — Select a template. Dialog. Search. Edit.
+0:07  Reader — Unnamed control. Combo box. Search. Edit.
+0:08  Action — The applications menu appears alongside a document.
+0:10  Reader — Unnamed control. Manage. Toggle. Not checked.
+0:12  Reader — Unnamed control. List…
+0:13  Reader — Untitled 2. LibreOffice Impress.
+0:16  Action — Impress displays a gallery of presentation templates.
+0:22  Reader — Untitled 2. LibreOffice Impress.
+0:25  Reader — Untitled… Document. Edit.
+0:26  Action — A title slide opens with title and text placeholders.
+0:27  Reader — Untitled 2. LibreOffice Impress.
+0:31  Reader — Untitled 2. LibreOffice Impress.
+0:34  Reader — Save document… Applications. Search applications…
+0:35  Action — The slide layout panel appears on the right.
+0:36  Reader — Document. Edit.
+0:38  Reader — Tab.
+
+Additional narration in the audio edition
+The user starts Libre Office Impress. A gallery of slide templates appears.
+The title slide has empty areas for a title and text.
+A panel on the right shows slide layouts.

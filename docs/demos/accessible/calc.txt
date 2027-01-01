@@ -1,0 +1,36 @@
+Addition in Calc
+Times refer to the original video.
+Reader speech is condensed where announcements overlap or break off. Typing echoes are grouped into words. Visual and spoken events may occur at different times.
+
+0:00  Action — The desktop applications menu opens.
+0:00  Reader — A1. Table. Blank.
+0:03  Reader — B1. Blank. A1. Blank.
+0:07  Action — LibreOffice Calc opens a spreadsheet.
+0:08  Reader — Cell A1. Edit.
+0:10  Reader — One. Zero. Zero.
+0:13  Reader — B1. Table. Blank.
+0:14  Action — Cell A1 is selected. The first value is 100.
+0:16  Reader — Cell B1. Edit. Two.
+0:18  Reader — Zero. Zero.
+0:20  Reader — C1. Table. Blank.
+0:23  Reader — Cell C1. Edit. Equals.
+0:24  Action — The second value, 200, is entered in B1.
+0:28  Reader — A. One.
+0:30  Reader — Plus sign. B. One.
+0:32  Reader — A2. Table. Blank.
+0:33  Action — A formula is entered in C1.
+0:33  Reader — A1. Table. One hundred.
+0:38  Reader — B1. Table. Two hundred.
+0:40  Reader — C1. Three hundred.
+0:41  Action — The first row now shows 100, 200 and 300.
+0:47  Action — The demonstration continues in Calc.
+0:47  Reader — Save document. Dialog… Don’t save. Button.
+0:51  Reader — Workspace one. Desktop. List view. Computer selected.
+0:56  Reader — Applications. Search applications. Edit.
+
+Additional narration in the audio edition
+In Libre Office Calc, the selection moves along the first row.
+The user enters one hundred in A one, then two hundred in B one.
+The user types a formula in C one to add the two cells.
+The first row shows one hundred, two hundred, and three hundred.
+A save prompt follows. The user returns to the desktop.

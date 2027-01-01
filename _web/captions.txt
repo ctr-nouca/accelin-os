@@ -1,0 +1,102 @@
+﻿@boot
+0.3 2.8 0.3 Accelin boot menu. Select an operating system to start.
+2.8 4.3 2.8 Windows Boot Manager selected.
+4.3 5.6 4.3 Ubuntu selected.
+5.6 6.9 5.6 Accelin selected.
+7.1 8.5 7.1 Starting Accelin.
+11.1 12.5 9.4 Starting Accelin.
+18.5 19.6 11.6 Loading Accelin.
+19.6 21.4 12.7 The Accelin logo appears over a rotating globe.
+21.4 22.7 14.5 Opening sign-in.
+24.1 25.7 16.8 Sign-in. Demo user. Demo.
+25.7 27.4 18.4 Password. Entry. Protected. Num Lock on.
+27.4 30 20 [Reader repeats “star” for masked characters.]
+30.1 31.9 22.5 Checking authentication.
+35.1 36.6 25.5 Authentication accepted.
+36.6 37.8 27 Welcome to Accelin.
+37.8 39.1 28.2 Preparing your desktop.
+39.1 40 29.5 Desktop ready.
+@desktop
+1 4.7 31.4 Workspace one. Desktop. List view. Computer selected.
+10.6 12.3 35.1 Speak command keys on.
+14 16.4 37.1 Workspace two. Desktop. Two of four.
+17.6 19.9 39.8 Workspace three. Desktop. Three of four.
+21.7 23.3 42.6 Speak command keys off.
+23.6 26 44.5 Workspace four. Desktop. Four of four.
+29.6 31.8 47.3 Workspace three. Desktop. Three of four.
+31.8 34.1 49.5 Workspace two. Desktop. Two of four.
+36.2 38.4 51.9 Workspace three. Desktop. Three of four.
+38.4 40.8 54.1 Taskbar. Workspace three. Current desktop button.
+40.8 42.5 56.5 Workspace four. Button.
+43 46.2 58.8 Desktop… Workspace three. Desktop. Three of four. Button.
+46.2 47.9 62 Workspace one. Button.
+48.1 51.6 63.9 Workspace one. Desktop. List view. Computer selected.
+54 55.7 67.6 Applications. Search… Categories…
+55.7 57.4 69.3 All applications… All applications… Internet. Office.
+57.4 60 71 Internet. Internet. Expanded. Four apps.
+60 61 73.6 Chromium.
+61 62.5 74.6 Firefox Nightly.
+71 73.2 76.3 Nightly. Search with Google or enter address.
+73.2 74.5 78.5 Combo box. Collapsed.
+@writer
+0 3.4 79.9 [Typing echo, mid-sentence] …an example
+3.5 6.5 83.4 of typing.
+6.7 8.3 86.6 Period. Doc…
+9.3 11.5 89.2 [Letters and spaces echoed] This is
+11.6 14.4 91.4 an another
+14.4 17.6 94.2 example of typing. Period.
+17.6 20.3 97.4 This is an another example of typing.
+22.7 25.9 101.3 Save document. Dialog. Save button. Don’t save…
+25.9 29.1 104.5 YouTube. Investigation stories Malayalam. Google Search.
+29.1 32.5 107.7 Nightly. Investigation stories Malayalam… [rapid title fragments]
+@calc
+0.8 2.4 111.9 A1. Table. Blank.
+3.2 5.3 114.3 B1. Blank. A1. Blank.
+8.2 9.8 117.7 Cell A1. Edit.
+10.5 12.2 120 One. Zero. Zero.
+13.3 15 122.8 B1. Table. Blank.
+16.4 17.9 125.5 Cell B1. Edit. Two.
+18 19.2 127.1 Zero. Zero.
+20.5 22.2 129.1 C1. Table. Blank.
+23 25.2 131.7 Cell C1. Edit. Equals.
+28 29.9 134.5 A. One.
+30 32.5 136.4 Plus sign. B. One.
+32.6 33.9 139.1 A2. Table. Blank.
+33.9 35.6 140.4 A1. Table. One hundred.
+38.9 40.6 143.4 B1. Table. Two hundred.
+40.6 42.1 145.1 C1. Three hundred.
+47 49.9 147.7 Save document. Dialog… Don’t save. Button.
+51.1 54.5 151.2 Workspace one. Desktop. List view. Computer selected.
+56 59 155.5 Applications. Search applications. Edit.
+@impress
+0.7 2.2 159.2 Untitled 2. LibreOffice Im…
+2.2 4.6 160.7 Select a template. Dialog. Search. Edit.
+7.3 9.9 164.1 Unnamed control. Combo box. Search. Edit.
+10.1 12.3 166.8 Unnamed control. Manage. Toggle. Not checked.
+12.3 13.9 169 Unnamed control. List…
+13.9 16 170.6 Untitled 2. LibreOffice Impress.
+22.8 24.9 173.7 Untitled 2. LibreOffice Impress.
+25.8 27.2 176.6 Untitled… Document. Edit.
+27.8 30 178.6 Untitled 2. LibreOffice Impress.
+31.2 33.5 181.8 Untitled 2. LibreOffice Impress.
+34.4 36.9 185 Save document… Applications. Search applications…
+36.9 38.1 187.5 Document. Edit.
+38.2 39.5 188.8 Tab.
+@magnifier
+0 3 - [Silent] Magnifier is off. Zoom is set to 150%.
+3 7 - Space turns magnification on. The panel grows.
+7 11 - Tab selects Zoom. Down Arrow increases it to 200%.
+11 15 - The settings window fills most of the screen.
+15 19 - Shift+Tab returns to the checkbox. Space restores normal view.
+@high-contrast
+0 3 - [Silent] High contrast is unchecked in Quick Access.
+3 7 - Space previews black panels with white outlines.
+7 12 - A dialog offers to restore the previous appearance.
+12 16 - Tab to Keep Appearance. Enter saves the change.
+@reading
+0 3 - [Silent] Text Editor shows a library schedule.
+3 8 - Super+Shift+Up enlarges the text.
+8 13 - A second press moves the ends of long lines off screen.
+13 17 - Down Arrow moves the cursor through the schedule.
+17 21 - The enlarged view follows the cursor.
+21 24 - Super+Escape restores the whole desktop.

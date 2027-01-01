@@ -45,3 +45,7 @@ This edit joins five demonstrations at their original playback speed. It shorten
 ## Choose a template in LibreOffice Impress
 
 [Watch impress (39.5 seconds, MP4)](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/impress.mp4) | [Read impress guide](impress.txt) | [Download impress descriptions](https://raw.githubusercontent.com/ctr-nouca/accelin-os/main/docs/demos/impress.srt)
+
+## Accessible editions
+
+Each recording has [English captions, a timed transcript and a described audio edition](accessible/). For example, the boot menu recording has a [transcript](accessible/boot.txt), [captions](accessible/boot.vtt) and [described audio](accessible/boot.m4a). Times in the transcript refer to the original video. Rapid or interrupted speech is condensed. The separate audio edition includes synthetic narration and can run longer.

@@ -1,0 +1,13 @@
+Follow the text cursor
+Times refer to the original video.
+Silent demonstration. The following text describes visible actions.
+
+0:00  Action — [Silent] Text Editor shows a library schedule.
+0:03  Action — Super+Shift+Up enlarges the text.
+0:08  Action — A second press moves the ends of long lines off screen.
+0:13  Action — Down Arrow moves the cursor through the schedule.
+0:17  Action — The enlarged view follows the cursor.
+0:21  Action — Super+Escape restores the whole desktop.
+
+Additional narration in the audio edition
+The text editor shows a sample library schedule. Press Super, Shift and Up Arrow together twice. The text grows. The ends of long lines move out of view. As Down Arrow moves the cursor through the schedule, the enlarged view follows. Press Super and Escape together to restore the whole desktop.

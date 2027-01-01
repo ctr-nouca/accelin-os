@@ -1,0 +1,12 @@
+Magnification
+Times refer to the original video.
+Silent demonstration. The following text describes visible actions.
+
+0:00  Action — [Silent] Magnifier is off. Zoom is set to 150%.
+0:03  Action — Space turns magnification on. The panel grows.
+0:07  Action — Tab selects Zoom. Down Arrow increases it to 200%.
+0:11  Action — The settings window fills most of the screen.
+0:15  Action — Shift+Tab returns to the checkbox. Space restores normal view.
+
+Additional narration in the audio edition
+The magnifier is off. Zoom is set to one hundred and fifty percent. Press Space. The settings panel grows and the checkbox has focus. Press Tab, then Down Arrow. At two hundred percent the panel almost fills the screen. Press Shift Tab, then Space. Normal view returns and the zoom setting is retained.

@@ -1,0 +1,62 @@
+Accelin in 90 seconds
+Times refer to the original video.
+Reader speech is condensed where announcements overlap or break off. Typing echoes are grouped into words. Visual and spoken events may occur at different times.
+
+0:00  Action — The spoken boot menu opens with Windows Boot Manager selected.
+0:00  Reader — Accelin boot menu. Select an operating system to start.
+0:02  Reader — Windows Boot Manager selected.
+0:04  Action — The selection moves to Ubuntu.
+0:04  Reader — Ubuntu selected.
+0:05  Reader — Accelin selected.
+0:06  Action — Accelin is selected and begins starting.
+0:07  Reader — Starting Accelin.
+0:11  Action — A glowing globe and the Accelin logo appear over mountains.
+0:11  Reader — Starting Accelin.
+0:18  Reader — Loading Accelin.
+0:19  Action — The screen reader describes the startup logo.
+0:19  Reader — The Accelin logo appears over a rotating globe.
+0:21  Reader — Opening sign-in.
+0:24  Action — The sign-in panel opens. The password field is protected.
+0:24  Reader — Sign-in. Demo user. Demo.
+0:25  Reader — Password. Entry. Protected. Num Lock on.
+0:27  Reader — [Reader repeats “star” for masked characters.]
+0:30  Reader — Checking authentication.
+0:35  Action — Sign-in succeeds. Accelin prepares the desktop.
+0:35  Reader — Authentication accepted.
+0:36  Reader — Welcome to Accelin.
+0:37  Reader — Preparing your desktop.
+0:39  Reader — Desktop ready.
+0:41  Action — The applications menu opens. The reader announces menu categories.
+0:42  Reader — Applications. Search… Categories…
+0:43  Reader — All applications… All applications… Internet. Office.
+0:45  Reader — Internet. Internet. Expanded. Four apps.
+0:48  Action — The Internet submenu is visible.
+0:48  Reader — Chromium.
+0:49  Reader — Firefox Nightly.
+0:53  Action — LibreOffice Calc opens a spreadsheet.
+0:53  Reader — Cell A1. Edit.
+0:56  Reader — One. Zero. Zero.
+0:58  Reader — B1. Table. Blank.
+1:00  Action — Cell A1 is selected. The first value is 100.
+1:01  Reader — Cell B1. Edit. Two.
+1:03  Reader — Zero. Zero.
+1:06  Reader — C1. Table. Blank.
+1:08  Reader — Cell C1. Edit. Equals.
+1:10  Action — The second value, 200, is entered in B1.
+1:13  Reader — A. One.
+1:15  Reader — Plus sign. B. One.
+1:18  Reader — A2. Table. Blank.
+1:19  Action — A formula is entered in C1.
+1:19  Reader — A1. Table. One hundred.
+1:24  Reader — B1. Table. Two hundred.
+1:26  Reader — C1. Three hundred.
+1:27  Action — The first row now shows 100, 200 and 300.
+
+Additional narration in the audio edition
+A graphical boot menu lists three operating systems. The highlighted choice changes as the arrow keys move.
+A glowing globe appears over mountain peaks at sunrise.
+A sign in panel opens. The password characters are hidden.
+The applications menu opens from the lower left. The user opens Internet and selects a browser.
+The user enters one hundred in A one, then two hundred in B one.
+The user types a formula in C one to add the two cells.
+The first row shows one hundred, two hundred, and three hundred.

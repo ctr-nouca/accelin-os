@@ -53,11 +53,25 @@
 <p class="lead">കാഴ്ചയില്ലാത്തവർക്കും കാഴ്ചക്കുറവുള്ളവർക്കും ശബ്ദവും കീബോർഡ് നിയന്ത്രണവും നൽകുന്ന സ്വതന്ത്ര ലിനക്സ് വിതരണമാണ് ആക്സെലിൻ.</p>
 <div class="actions"><a class="button" href="#demo"><span aria-hidden="true">▶</span> വീഡിയോ കാണുക</a><a class="outline" href="ml-operating-system-features.html">സവിശേഷതകൾ</a></div></div></div>
 <section class="wrap split" id="demo"><div><p class="label">മാതൃക · 90 സെക്കൻഡ്</p>
-<h2>ആക്സെലിൻ കേൾക്കുക</h2><p>അവലോകനവും സമയക്കുറിപ്പും തുറക്കുക. 41 സെക്കൻഡിൽ മെനുവും 53 ൽ കാൽക്കും ശ്രദ്ധിക്കുക.</p><p class="small">വെർച്വൽ മെഷീനിലെ ശബ്ദം വ്യക്തമല്ലാതാകാം. ഇംഗ്ലീഷ് കുറിപ്പുകൾ പ്രധാന പ്രവർത്തനങ്ങൾ മാത്രം വിവരിക്കുന്നു. മൂന്ന് ദൃശ്യ വീഡിയോകൾ നിശ്ശബ്ദമാണ്.</p><a href="ml-video-tutorials.html" >വീഡിയോ പാഠങ്ങൾ</a></div><div><video id="overview" controls playsinline preload="none" poster="boot-menu.jpg" aria-label="ആക്സെലിൻ അവലോകനം">
-<source src="docs/demos/overview.mp4" type="video/mp4"><track kind="captions" label="English action descriptions" src="overview.vtt" srclang="en" default></video>
-<fieldset hidden id="chapters"><legend>ഇവിടെ നിന്ന് കേൾക്കുക</legend><button type="button" data-seek="0" aria-controls="overview">0:00 · ബൂട്ട് മെനു</button><button type="button" data-seek="24" aria-controls="overview">0:24 · ലോഗിൻ</button><button type="button" data-seek="41" aria-controls="overview">0:41 · ആപ്പുകൾ</button><button type="button" data-seek="53" aria-controls="overview">0:53 · സ്പ്രെഡ്ഷീറ്റ്</button><button type="button" data-seek="79" aria-controls="overview">1:19 · സൂത്രവാക്യം</button></fieldset>
-<p id="play-status" role="status"></p>
-<div class="links"><a href="docs/demos/overview.txt" >സമയക്കുറിപ്പ് (ഇംഗ്ലീഷ്)</a><a href="docs/demos/overview.mp4" >MP4 തുറക്കുക</a></div></div></section>
+<h2>ആക്സെലിൻ കേൾക്കുക</h2><p>അവലോകനവും സമയക്കുറിപ്പും തുറക്കുക. 41 സെക്കൻഡിൽ മെനുവും 53 ൽ കാൽക്കും ശ്രദ്ധിക്കുക.</p><p class="small">ഇംഗ്ലീഷ് അടിക്കുറിപ്പോടെ കാണാം, വിവരണം വായിക്കാം, ഇംഗ്ലീഷ് ശബ്ദവിവരണം കേൾക്കാം. വെർച്വൽ മെഷീനിലെ ശബ്ദം മങ്ങിയേക്കാം.</p><a href="ml-video-tutorials.html" >വീഡിയോ പാഠങ്ങൾ</a></div><div><div class="recording" data-clip="overview">
+<video controls playsinline preload="none" poster="boot-menu.jpg" id="overview" aria-label="90 സെക്കൻഡിൽ ആക്സെലിൻ">
+<source src="docs/demos/overview.mp4" type="video/mp4">
+<track kind="captions" label="English captions" src="docs/demos/accessible/overview.vtt" srclang="en" default></video>
+<div class="transport" hidden>
+<button type="button" data-step="-10">10 സെക്കൻഡ് പിന്നോട്ട്</button>
+<button type="button" data-step="10">10 സെക്കൻഡ് മുന്നോട്ട്</button>
+<label>വേഗം<select aria-label="90 സെക്കൻഡിൽ ആക്സെലിൻ · വേഗം">
+<option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+</div><p role="status" class="clip-status"></p>
+
+<details><summary>ശബ്ദവിവരണം കേൾക്കുക · English</summary>
+<p>പ്രത്യേക ശബ്ദപതിപ്പിൽ വിവരണം ചേർത്തതിനാൽ സമയം വീഡിയോയിൽ നിന്ന് വ്യത്യസ്തമാണ്.</p>
+<audio controls preload="none" src="docs/demos/accessible/overview.m4a" aria-label="90 സെക്കൻഡിൽ ആക്സെലിൻ · ശബ്ദവിവരണം"></audio>
+<a href="docs/demos/accessible/overview.m4a" download>90 സെക്കൻഡിൽ ആക്സെലിൻ · ഓഡിയോ ഡൗൺലോഡ് (M4A)</a></details>
+<div class="links"><a href="docs/demos/overview.mp4" download>90 സെക്കൻഡിൽ ആക്സെലിൻ (MP4)</a>
+<a href="docs/demos/accessible/overview.txt" download>90 സെക്കൻഡിൽ ആക്സെലിൻ · വിവരണം (TXT)</a>
+<a href="docs/demos/accessible/overview.vtt" download>90 സെക്കൻഡിൽ ആക്സെലിൻ · അടിക്കുറിപ്പുകൾ (VTT)</a></div></div><fieldset hidden id="chapters"><legend>ഇവിടെ നിന്ന് കേൾക്കുക</legend><button type="button" data-seek="0" aria-controls="overview">0:00 · ബൂട്ട് മെനു</button><button type="button" data-seek="24" aria-controls="overview">0:24 · ലോഗിൻ</button><button type="button" data-seek="41" aria-controls="overview">0:41 · ആപ്പുകൾ</button><button type="button" data-seek="53" aria-controls="overview">0:53 · സ്പ്രെഡ്ഷീറ്റ്</button><button type="button" data-seek="79" aria-controls="overview">1:19 · സൂത്രവാക്യം</button></fieldset>
+<p id="play-status" role="status"></p></div></section>
 <div class="light"><section class="wrap"><p class="label">മാതൃകയിലെ സൗകര്യങ്ങൾ</p><h2>പരീക്ഷണ പതിപ്പിൽ</h2><div class="grid"><article><h3><a href="ml-spoken-boot-and-dual-boot.html" >ശബ്ദത്തോടെയുള്ള ഡ്യുവൽ ബൂട്ട്</a></h3><p>പിന്തുണയുള്ള സിസ്റ്റത്തിൽ അമ്പടയാള കീകൾ ഉപയോഗിച്ച് പേരുകൾ കേൾക്കുക. തുടങ്ങാൻ Enter അമർത്തുക. പട്ടിക യന്ത്രമനുസരിച്ച് മാറും.</p></article><article><h3><a href="ml-accelin-reader.html" >ആക്സെലിൻ സ്ക്രീൻ റീഡർ</a></h3><p>ഫോക്കസിലുള്ള നിയന്ത്രണങ്ങളും ഉള്ളടക്കവും റീഡർ വായിക്കുന്നു. കാൽക്ക് വീഡിയോയിൽ അടുത്ത സെല്ലിലെ മൂല്യം കേൾക്കുക.</p></article><article><h3><a href="ml-screen-magnifier.html" >സ്ക്രീൻ വലുതാക്കൽ</a></h3><p>Crystal Midnight ഉപയോഗിക്കുമ്പോൾ ടാസ്ക്ബാറിൽ Reduce transparency തിരഞ്ഞെടുക്കുക. Super + Shift + Up രണ്ടുതവണ അമർത്തുക. പഴയ കാഴ്ചയ്ക്ക് Super + Escape.</p></article><article><h3><a href="ml-application-installation.html" >ആപ്പ് ഇൻസ്റ്റലേഷൻ</a></h3><p>പരീക്ഷണ പതിപ്പിൽ വിശ്വസനീയമായ APK തുറക്കുക. ഡെസ്ക്ടോപ്പിൽ നിന്ന് ആപ്പ് തുറക്കാം. നീക്കാൻ Android Application Manager ഉപയോഗിക്കുക.</p></article></div><div class="links"><a href="ml-operating-system-features.html" >സിസ്റ്റം സവിശേഷതകൾ</a><a href="ml-system-architecture.html" >സിസ്റ്റം ഘടന</a><a href="ml-video-tutorials.html" >വീഡിയോ പാഠങ്ങൾ</a></div></section></div>
 <section class="wrap split story"><div><p class="label">സ്ഥാപകൻ</p>
 <h2>പുതിയ ലിനക്സ് വിതരണം എന്തിന്?</h2>

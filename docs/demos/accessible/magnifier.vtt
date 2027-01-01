@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+[Silent] Magnifier is off. Zoom is set to 150%.
+
+00:00:03.000 --> 00:00:07.000
+Space turns magnification on. The panel grows.
+
+00:00:07.000 --> 00:00:11.000
+Tab selects Zoom. Down Arrow increases it to 200%.
+
+00:00:11.000 --> 00:00:15.000
+The settings window fills most of the screen.
+
+00:00:15.000 --> 00:00:19.000
+Shift+Tab returns to the checkbox. Space restores normal view.

@@ -1,6 +1,7 @@
 """Run from the repository root with Python 3.11 or newer."""
 from pathlib import Path
 from html import escape
+from media_library import player, titles, lengths, clock, write_media, silent
 from guides import load_guides, render_guide
 import json
 import re
@@ -171,11 +172,8 @@ def render(n,l):
     def video():
         chapters=[(0,'Boot menu','ബൂട്ട് മെനു'),(24,'Sign in','ലോഗിൻ'),(41,'Applications','ആപ്പുകൾ'),(53,'Spreadsheet','സ്പ്രെഡ്ഷീറ്റ്'),(79,'Formula','സൂത്രവാക്യം')]
         controls=''.join(f'<button type="button" data-seek="{sec}" aria-controls="overview">{sec//60}:{sec%60:02} · {label[l]}</button>' for sec,*label in chapters)
-        return f'''<video id="overview" controls playsinline preload="none" poster="boot-menu.jpg" aria-label="{tr('Accelin overview','ആക്സെലിൻ അവലോകനം')}">
-<source src="{demo}overview.mp4" type="video/mp4"><track kind="captions" label="English action descriptions" src="overview.vtt" srclang="en" default></video>
-<fieldset hidden id="chapters"><legend>{tr('Play from','ഇവിടെ നിന്ന് കേൾക്കുക')}</legend>{controls}</fieldset>
-<p id="play-status" role="status"></p>
-<div class="links">{a(demo+'overview.txt',tr('Timed descriptions (English)','സമയക്കുറിപ്പ് (ഇംഗ്ലീഷ്)'))}{a(demo+'overview.mp4',tr('Open MP4','MP4 തുറക്കുക'))}</div>'''
+        return player('overview',l,compact=n==1)+f'''<fieldset hidden id="chapters"><legend>{tr('Play from','ഇവിടെ നിന്ന് കേൾക്കുക')}</legend>{controls}</fieldset>
+<p id="play-status" role="status"></p>'''
     shots={
         'magnifier-start':tr('Zoom is set to 150% with magnification off.','സൂം 150% ആണ്. വലുതാക്കൽ ഓഫാണ്.'),
         'magnifier-150':tr('At 150% the enabled checkbox has focus.','150% സൂമിൽ ഫോക്കസ് ചെക്ക്ബോക്സിലാണ്.'),
@@ -245,16 +243,24 @@ def render(n,l):
         if n in (33,22):
             body+='<h2>'+tr('Recordings and text guides','വീഡിയോകളും വിവരണങ്ങളും')+'</h2>'
             body+='<p>'+tr('Recorded in a virtual machine. Speech may sound muffled. English guides summarize selected actions.','വെർച്വൽ മെഷീനിലെ ശബ്ദം മങ്ങിയേക്കാം. ഇംഗ്ലീഷ് കുറിപ്പുകൾ പ്രധാന പ്രവർത്തനങ്ങൾ വിവരിക്കുന്നു.')+'</p>'
-        if n==22:
-            body+='<p>'+a(demo+'calc.mp4','Calc MP4')+' · '+a(demo+'calc.txt',tr('Calc text guide','Calc വിവരണം'))+'</p>'
-        if n==79:
-            body+=video()
-        for j,key,word in [(33,'boot','Boot'),(22,'desktop','Desktop'),(39,'writer','Writer'),(39,'calc','Calc'),(39,'impress','Impress'),(79,'demonstration','Full demo')]:
-            if n in (j,79):
-                body+='<p>'+a(demo+key+'.mp4',word+' MP4')+' · '+a(demo+key+'.txt',word+' '+tr('text guide','വിവരണം'))+'</p>'
+        clips={22:['desktop','calc'],33:['boot'],39:['writer','calc','impress'],25:['magnifier','reading'],26:['high-contrast'],79:list(titles)}
+        if n in clips:
+            if n==79:
+                body+='<nav class="contents" aria-label="'+tr('Choose a video','വീഡിയോ തിരഞ്ഞെടുക്കുക')+'"><ul>'
+                body+=''.join(f'<li><a href="#clip-{key}">{titles[key][l]} · {clock(lengths[key])}</a></li>' for key in clips[n])+'</ul></nav>'
+                body+='<p>'+tr('Select a time in a transcript to replay that moment. Rapid and interrupted announcements are condensed. The three display videos have no original sound.','വീണ്ടും കേൾക്കാൻ വിവരണത്തിലെ സമയം തിരഞ്ഞെടുക്കുക. വേഗത്തിലുള്ളതും മുറിഞ്ഞതുമായ വായന ചുരുക്കിയിട്ടുണ്ട്. മൂന്ന് ദൃശ്യ വീഡിയോകളിൽ യഥാർത്ഥ ശബ്ദമില്ല.')+'</p>'
+            for key in clips[n]:
+                suffix=tr(' · Silent',' · നിശ്ശബ്ദം') if key in silent else ''
+                body+=f'<h2 tabindex="-1" id="clip-{key}">{titles[key][l]} · {clock(lengths[key])}{suffix}</h2>'
+                body+=video() if key=='overview' else player(key,l)
+                if n==79:
+                    body+='<p>'+a('#main',tr('Back to video list','വീഡിയോ പട്ടികയിലേക്ക്'))+'</p>'
         for j,key,pics in [(25,'magnifier',['magnifier-start','magnifier-150','magnifier-200']),(26,'high-contrast',['standard','high-contrast']),(25,'reading',['library','reading'])]:
             if n in (79,j,112):
-                body+='<p>'+a(visual+key+'.mp4',key+' MP4')+'</p>'
+                if n==112:
+                    body+='<p>'+a(visual+key+'.mp4',titles[key][l]+' MP4')+'</p>'
+                else:
+                    body+='<h2>'+titles[key][l]+tr(' screenshots',' ചിത്രങ്ങൾ')+'</h2>'
                 if n!=j: body+='<p>'+link(j)+'</p>'
                 for pic in pics:
                     body+=a(visual+pic+'.png',f'<img class="shot" loading="lazy" src="{visual+pic}.png" alt="{shots[pic]}">')
@@ -274,6 +280,7 @@ def render(n,l):
 <nav class="panel" aria-label="{groups[g][l]}"><h2>{groups[g][l]}</h2>{listing(g)}</nav></div>'''
     return head+main+foot
 
+write_media()
 urls=[]
 for l in range(len(langs)):
     for n in range(129):

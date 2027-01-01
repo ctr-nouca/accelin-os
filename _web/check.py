@@ -17,7 +17,7 @@ with sync_playwright() as p:
   def handle_starttag(self,tag,attrs):
    for k,v in attrs:
     if k in ('src','href') and not v.startswith(('#','https','mailto:')):
-     assert Path(v).exists(),v
+     assert Path(v.split('#')[0]).exists(),v
  locs=[node.text for node in ET.parse('sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
  assert len(set(locs))==len(locs)==258
  assert 'Sitemap: https://accelin.org/sitemap.xml' in Path('robots.txt').read_text()

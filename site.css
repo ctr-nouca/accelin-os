@@ -249,3 +249,19 @@ header nav a,footer a,.links a{padding-block:.3rem}
 .content article ol{padding-inline-start:1.6rem}
 .content article ol li{margin-bottom:.85rem}
 .content article ol li::marker{font-weight:700;color:var(--link)}
+
+/* Recording controls and expandable, timestamped transcripts */
+.recording{max-width:100%;min-width:0}
+.recording audio{display:block;width:100%;margin-block:1rem}
+.recording details{border-top:1px solid currentColor;padding-block:.45rem}
+.recording summary{font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.recording .transport{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:1rem;margin-bottom:1rem}
+.transport label{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.transport select{width:auto;margin:0}
+.transport button,.transport select{min-height:44px}
+.recording .links{margin:1rem 0;gap:.5rem 1rem}
+.clip-status:empty{margin:0}
+.text-track ol{list-style:none;padding:0}
+.text-track li{border-top:1px solid currentColor;padding-block:.45rem}
+.text-track li a{font-variant-numeric:tabular-nums;display:inline-block;min-width:3.5rem;padding:.2rem}
+video::cue{background:black;color:white}

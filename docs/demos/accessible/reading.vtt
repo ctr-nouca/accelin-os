@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+[Silent] Text Editor shows a library schedule.
+
+00:00:03.000 --> 00:00:08.000
+Super+Shift+Up enlarges the text.
+
+00:00:08.000 --> 00:00:13.000
+A second press moves the ends of long lines off screen.
+
+00:00:13.000 --> 00:00:17.000
+Down Arrow moves the cursor through the schedule.
+
+00:00:17.000 --> 00:00:21.000
+The enlarged view follows the cursor.
+
+00:00:21.000 --> 00:00:24.000
+Super+Escape restores the whole desktop.

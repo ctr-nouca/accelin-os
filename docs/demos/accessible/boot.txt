@@ -1,0 +1,33 @@
+Boot menu and sign-in
+Times refer to the original video.
+Reader speech is condensed where announcements overlap or break off. Typing echoes are grouped into words. Visual and spoken events may occur at different times.
+
+0:00  Action — The spoken boot menu opens with Windows Boot Manager selected.
+0:00  Reader — Accelin boot menu. Select an operating system to start.
+0:02  Reader — Windows Boot Manager selected.
+0:04  Action — The selection moves to Ubuntu.
+0:04  Reader — Ubuntu selected.
+0:05  Reader — Accelin selected.
+0:06  Action — Accelin is selected and begins starting.
+0:07  Reader — Starting Accelin.
+0:11  Action — A glowing globe and the Accelin logo appear over mountains.
+0:11  Reader — Starting Accelin.
+0:18  Reader — Loading Accelin.
+0:19  Action — The screen reader describes the startup logo.
+0:19  Reader — The Accelin logo appears over a rotating globe.
+0:21  Reader — Opening sign-in.
+0:24  Action — The sign-in panel opens. The password field is protected.
+0:24  Reader — Sign-in. Demo user. Demo.
+0:25  Reader — Password. Entry. Protected. Num Lock on.
+0:27  Reader — [Reader repeats “star” for masked characters.]
+0:30  Reader — Checking authentication.
+0:35  Action — Sign-in succeeds. Accelin prepares the desktop.
+0:35  Reader — Authentication accepted.
+0:36  Reader — Welcome to Accelin.
+0:37  Reader — Preparing your desktop.
+0:39  Reader — Desktop ready.
+
+Additional narration in the audio edition
+A graphical boot menu lists three operating systems. The highlighted choice changes as the arrow keys move.
+A glowing globe appears over mountain peaks at sunrise.
+A sign in panel opens. The password characters are hidden.

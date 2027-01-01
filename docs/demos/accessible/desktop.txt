@@ -1,0 +1,39 @@
+Workspaces and applications
+Times refer to the original video.
+Reader speech is condensed where announcements overlap or break off. Typing echoes are grouped into words. Visual and spoken events may occur at different times.
+
+0:01  Action — The desktop opens on workspace one with Computer selected.
+0:01  Reader — Workspace one. Desktop. List view. Computer selected.
+0:10  Action — Keyboard commands switch to the second workspace.
+0:10  Reader — Speak command keys on.
+0:14  Reader — Workspace two. Desktop. Two of four.
+0:17  Action — The screen reader announces workspaces three and four.
+0:17  Reader — Workspace three. Desktop. Three of four.
+0:21  Reader — Speak command keys off.
+0:23  Reader — Workspace four. Desktop. Four of four.
+0:29  Action — The selection moves back through the workspaces.
+0:29  Reader — Workspace three. Desktop. Three of four.
+0:31  Reader — Workspace two. Desktop. Two of four.
+0:36  Reader — Workspace three. Desktop. Three of four.
+0:38  Action — Focus moves among workspace buttons on the taskbar.
+0:38  Reader — Taskbar. Workspace three. Current desktop button.
+0:40  Reader — Workspace four. Button.
+0:43  Reader — Desktop… Workspace three. Desktop. Three of four. Button.
+0:45  Action — The first workspace returns. Computer is selected.
+0:46  Reader — Workspace one. Button.
+0:48  Reader — Workspace one. Desktop. List view. Computer selected.
+0:53  Action — The applications menu opens. The reader announces menu categories.
+0:54  Reader — Applications. Search… Categories…
+0:55  Reader — All applications… All applications… Internet. Office.
+0:57  Reader — Internet. Internet. Expanded. Four apps.
+1:00  Action — The Internet submenu is visible.
+1:00  Reader — Chromium.
+1:01  Reader — Firefox Nightly.
+1:11  Action — The browser starts.
+1:11  Reader — Nightly. Search with Google or enter address.
+1:13  Reader — Combo box. Collapsed.
+
+Additional narration in the audio edition
+The desktop has a mountain wallpaper, icons on the left and a taskbar along the bottom.
+The user switches between four workspaces.
+The applications menu opens from the lower left. The user opens Internet and selects a browser.

@@ -1,0 +1,11 @@
+High contrast
+Times refer to the original video.
+Silent demonstration. The following text describes visible actions.
+
+0:00  Action — [Silent] High contrast is unchecked in Quick Access.
+0:03  Action — Space previews black panels with white outlines.
+0:07  Action — A dialog offers to restore the previous appearance.
+0:12  Action — Tab to Keep Appearance. Enter saves the change.
+
+Additional narration in the audio edition
+In Quick Access, the high contrast box is empty. Press Space to preview. The panels turn black. White borders outline the controls. A confirmation dialog appears. Press Tab to reach Keep Appearance. Press Enter. The checkbox is now checked and the new appearance is saved.

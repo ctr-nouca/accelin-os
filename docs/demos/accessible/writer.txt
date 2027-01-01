@@ -1,0 +1,23 @@
+Typing in Writer
+Times refer to the original video.
+Reader speech is condensed where announcements overlap or break off. Typing echoes are grouped into words. Visual and spoken events may occur at different times.
+
+0:00  Action — A blank document opens in Writer.
+0:00  Reader — [Typing echo, mid-sentence] …an example
+0:03  Reader — of typing.
+0:06  Reader — Period. Doc…
+0:07  Action — The first line reads: This is an example of typing.
+0:09  Reader — [Letters and spaces echoed] This is
+0:11  Reader — an another
+0:14  Reader — example of typing. Period.
+0:17  Reader — This is an another example of typing.
+0:18  Action — Typing continues on a second line.
+0:22  Reader — Save document. Dialog. Save button. Don’t save…
+0:25  Reader — YouTube. Investigation stories Malayalam. Google Search.
+0:27  Action — The second line reads: This is an another example of typing.
+0:29  Reader — Nightly. Investigation stories Malayalam… [rapid title fragments]
+
+Additional narration in the audio edition
+In Libre Office Writer, the user types on a white page. The first sentence reads, This is an example of typing.
+The insertion point moves to the next line. Listen for the second sentence.
+The user leaves the document. The recording includes a save prompt and speech from the browser.

@@ -198,6 +198,46 @@
           bookmarks.has(key) ? (ml?'സൂക്ഷിച്ചു':'Saved in All pages') : (ml?'നീക്കി':'Removed')
       }
     }
+    // Keep the recorded speech and the separate narrated edition from competing.
+    const media=[...document.querySelectorAll('.recording video,.recording audio')]
+    for(const playing of media) playing.addEventListener('play',()=>{
+      for(const other of media) if(other!==playing && !other.paused) other.pause()
+    })
+    for(const clip of document.querySelectorAll('.recording')){
+      const video=clip.querySelector('video')
+      const controls=clip.querySelector('.transport')
+      const message=clip.querySelector('.clip-status')
+      controls.hidden=false
+      controls.querySelector('select').onchange=e=>{video.playbackRate=Number(e.target.value)}
+      const seek=async (time,play)=>{
+        try{
+          if(video.readyState===0){
+            await new Promise((resolve,reject)=>{
+              const stop=new AbortController()
+              const finish=fn=>()=>{stop.abort();fn()}
+              video.addEventListener('loadedmetadata',finish(resolve),{signal:stop.signal})
+              video.addEventListener('error',finish(reject),{signal:stop.signal})
+              video.load()
+            })
+          }
+          video.currentTime=Math.min(video.duration,Math.max(0,time))
+          if(play){await video.play(); video.focus()}
+          else message.textContent=Math.floor(video.currentTime)+(ml?' സെക്കൻഡ്':' seconds')
+        }catch{
+          message.textContent=ml?'വീഡിയോ തുറക്കാനായില്ല. MP4 ഡൗൺലോഡ് ചെയ്യുക.':'Could not play video. Try the MP4 download.'
+        }
+      }
+      for(const step of controls.querySelectorAll('button')){
+        step.onclick=()=>seek(video.currentTime+Number(step.dataset.step),false)
+      }
+      for(const jump of clip.querySelectorAll('[data-jump]')){
+        jump.onclick=e=>{
+          if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+          e.preventDefault()
+          seek(Number(jump.dataset.jump),true)
+        }
+      }
+    }
     const chapters=byId('chapters')
     if(chapters){
       const player=byId('overview')
