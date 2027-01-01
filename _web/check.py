@@ -135,5 +135,17 @@ with sync_playwright() as p:
   assert t.locator('#catalog a[href$="recovery-guide.html"]:visible').count()==1
   t.fill('#query','Flite')
   assert t.locator('#catalog a[href$="spoken-boot-and-dual-boot.html"]:visible').count()==1
+ t.set_viewport_size({'width':320,'height':740})
+ for prefix in ('','ml-'):
+  for slug in ('support-accelin','public-roadmap','funding-requirements','volunteer-opportunities','media-resources-and-press-kit','technology-innovations','press-and-media','contribute-to-accelin'):
+   t.goto(root+prefix+slug+'.html')
+   assert t.locator('meta[name="twitter:card"]').count()==1
+   for summary in t.locator('.project-item summary').all():
+    summary.press('Enter')
+    assert summary.evaluate('s=>s.parentElement.open')
+   for brief in t.locator('a[download][href*="accelin-brief"]').all():
+    assert t.request.get(root+brief.get_attribute('href')).ok
+   t.evaluate("document.documentElement.style.fontSize='200%'")
+   assert t.evaluate('document.documentElement.scrollWidth<=320'),prefix+slug
  print('tests complete')
  b.close()

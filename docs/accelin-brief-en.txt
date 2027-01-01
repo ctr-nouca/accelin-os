@@ -1,0 +1,11 @@
+Accelin OS
+
+Accelin is an independent Linux distribution developed in Kerala, India. Its spoken boot menu lets blind users hear which operating system is selected before Linux starts. Desktop demonstrations show speech feedback in Writer, Calc and Impress.
+
+Noushad C. A. is a blind developer from Kerala with over ten years of accessibility testing experience. He leads Accelin independently.
+
+The recordings show a development build. Accelin seeks USD 90,000 for one year of operations. Private beta preparation depends on funding.
+
+https://accelin.org/
+
+https://github.com/ctr-nouca/accelin-os

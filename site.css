@@ -265,3 +265,11 @@ header nav a,footer a,.links a{padding-block:.3rem}
 .text-track li{border-top:1px solid currentColor;padding-block:.45rem}
 .text-track li a{font-variant-numeric:tabular-nums;display:inline-block;min-width:3.5rem;padding:.2rem}
 video::cue{background:black;color:white}
+
+/* Public funding figures and expandable project information */
+.funds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.85rem}
+.funds div,.project-item{padding:1rem;border:1px solid currentColor;border-radius:.65rem}
+.funds dd{font-size:1.35em;font-weight:750;margin:.4em 0 0;font-variant-numeric:tabular-nums}
+.project-item{margin-block:.8rem;padding-block:.35rem}
+.project-item[open]{padding-bottom:1rem}
+.project-item summary{min-height:44px;text-decoration:underline;text-underline-offset:.2em}

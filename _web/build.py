@@ -1,3 +1,4 @@
+from project import project
 """Run from the repository root with Python 3.11 or newer."""
 from pathlib import Path
 from html import escape
@@ -95,6 +96,10 @@ def render(n,l):
                       'alternateName':'Accelin','inLanguage':langs})
     page={'@type':'WebPage','name':page_title,'url':url(n,l),'inLanguage':langs[l],
           'description':desc,'isPartOf':{'@id':site_id}}
+    if n in (1,19,85,90,94,98,100,111,112):
+        page['about']={'@type':'Project','@id':base+'#project','name':'Accelin OS',
+                       'url':base,'logo':base+'docs/accelin.png','sameAs':[repo],
+                       'founder':{'@type':'Person','name':'Noushad C. A.','url':url(7,l)}}
     graph.append(page)
     if n!=1:
         trail=list(dict.fromkeys([1,g,n]))
@@ -115,12 +120,13 @@ def render(n,l):
         trail_links.append(link(g,groups[g][l]))
     trail_links.append(f'<span aria-current="page">{title(n)}</span>')
     crumbs='<nav class="crumbs" aria-label="'+tr('Breadcrumb','താളിന്റെ സ്ഥാനം')+'">'+'<span aria-hidden="true">/</span>'.join(trail_links)+'</nav>'
+    card='<meta name="twitter:card" content="summary_large_image">' if 'about' in page else ''
     head=f'''<!doctype html>
 <html lang="{langs[l]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(page_title)}</title>{verification}
 <script type="application/ld+json">{data}</script>
-<meta property="og:type" content="website">
+<meta property="og:type" content="website">{card}
 <meta property="og:site_name" content="Accelin OS">
 <meta property="og:title" content="{escape(page_title)}">
 <meta property="og:description" content="{escape(desc)}">
@@ -201,9 +207,9 @@ def render(n,l):
 <ol class="steps"><li><strong>{tr('December 2026 · Demonstrated','ഡിസംബർ 2026 · പ്രദർശനം')}</strong><p>{rows[95][2+l]}</p></li>
 <li><strong>{tr('Next · Private beta','അടുത്തത് · സ്വകാര്യ ബീറ്റ')}</strong><p>{rows[55][2+l]}</p></li>
 <li><strong>{tr('Planned · Pilot in India','പദ്ധതി · ഇന്ത്യയിലെ പരീക്ഷണം')}</strong><p>{tr('The first-year goal is to test everyday computing tasks with 50 participants at five institutions.','ആദ്യവർഷം അഞ്ച് സ്ഥാപനങ്ങളിൽ നിന്നുള്ള 50 പേരുമായി ദൈനംദിന കമ്പ്യൂട്ടർ ജോലികൾ പരീക്ഷിക്കുകയാണ് ലക്ഷ്യം.')}</p></li></ol>
-{links([94,87])}</div></section>
+{links([19,94,87])}</div></section>
 <div class="dark"><section class="wrap split"><div><p class="label">{tr('First-year funding goal','ആദ്യ വർഷത്തെ ലക്ഷ്യം')}</p><h2>USD 90,000</h2>{link(100)}</div>
-<div><p>{rows[98][2+l]}</p><p>{rows[9][2+l]}</p>{links([98,10])}</div></section></div>'''
+<div><p>{rows[98][2+l]}</p><p>{rows[9][2+l]}</p>{links([98,90,112])}</div></section></div>'''
     elif not n:
         main=f'''<section class="wrap"><h1>{title(n)}</h1><p>{desc}</p>
 <div hidden id="finder"><div role="search"><label>{tr('Find a page','താൾ തിരയുക')} <input type="search" id="query"></label> <button type="button" id="reset-query">{tr('Clear search','തിരച്ചിൽ മായ്ക്കുക')}</button> <output for="query" id="count"></output></div>
@@ -211,7 +217,7 @@ def render(n,l):
 <nav class="topics" aria-label="{tr('Jump to a section','വിഭാഗത്തിലേക്ക് പോകുക')}">{''.join(a('#topic-'+str(k),v[l]) for k,v in groups.items())}</nav>
 <div class="grid" id="catalog" tabindex="-1">'''+''.join(f'<article id="topic-{k}" tabindex="-1"><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
     else:
-        body=render_guide(guides.get(file(n,0)),l)
+        body=project(n,l,links,mail)+render_guide(guides.get(file(n,0)),l)
         if n==63:
             body+='<h2>'+tr('Technical guides','സാങ്കേതിക സഹായികൾ')+'</h2>'
             body+=collection([13,33,22,34,72,35,52,48,17,76,94,87])
@@ -231,7 +237,7 @@ def render(n,l):
         if n in (119,124):
             body+='<p>'+tr('To remove saved links, open each saved page and press Save page again. Clearing site data removes local preferences and bookmarks.','സൂക്ഷിച്ച താളിൽ വീണ്ടും സൂക്ഷിക്കൽ ബട്ടൺ അമർത്തി നീക്കാം. ബ്രൗസറിലെ സൈറ്റ് ഡാറ്റ മായ്ച്ചാൽ ക്രമീകരണങ്ങളും മായും.')+'</p>'
 
-        if n in (10,90,97,98,99,101,102,103,104,105,106,111,116,121,127,128):
+        if n in (10,97,99,101,102,103,104,105,106,111,116,121,127,128):
             body+=a(mail,tr('Email the founder','സ്ഥാപകന് ഇമെയിൽ അയയ്ക്കുക'))
         if n in (83,85,87,89,91,92,93,121):
             body+='<p>'+a(repo+'/issues'+('/new' if n in [91,92] else ''),tr('Open GitHub Issues','GitHub Issues തുറക്കുക'))+'</p>'
@@ -239,6 +245,9 @@ def render(n,l):
             body+='<p>'+a(repo+'/security/advisories/new',tr('Report a vulnerability privately','സുരക്ഷാ പിഴവ് സ്വകാര്യമായി അറിയിക്കുക'))+'</p>'
         if n in (50,100):
             data={50:[('Calc',tr('Addition','കൂട്ടൽ')),('Writer',tr('Text entry','എഴുത്ത്')),('Impress',tr('Slides','സ്ലൈഡുകൾ'))],100:list(zip(tr(['Equipment','Office','Staff','Tools','User testing','Legal and administration','Hosting','Contingency','Buffer'],['ഉപകരണങ്ങൾ','ഓഫീസ്','വികസനം','സോഫ്റ്റ്‌വെയർ','പരിശോധന','നിയമവും ഭരണവും','ഹോസ്റ്റിങ്','അപ്രതീക്ഷിതം','കരുതൽ']),[40000,10320,29000,4000,1000,1000,400,600,3680]))}[n]
+            if n==100:
+                assert sum(y for _,y in data[:-1])==86320 and sum(y for _,y in data)==90000
+                data=[(x,format(y,',')) for x,y in data]
             body+=f'<table><caption>{title(n)}</caption><tr><th>{tr("Item","ഇനം")}</th><th>{"USD" if n==100 else tr("Demonstrated task","പ്രദർശനം")}</th></tr>'+''.join(f'<tr><th scope="row">{x}</th><td>{y}</td></tr>' for x,y in data)+'</table>'
         if n in (33,22):
             body+='<h2>'+tr('Recordings and text guides','വീഡിയോകളും വിവരണങ്ങളും')+'</h2>'
