@@ -31,9 +31,19 @@ def render(n,l):
     def links(nums): return '<div class="links">'+''.join(link(j) for j in nums if j!=n)+'</div>'
     def section(i): return max(x for x in groups if x<=max(i,1))
     g=section(n)
+    sections=[
+        (tr('Explore','പരിചയപ്പെടാം'),[2,7,12,13,38,94]),
+        (tr('Accessibility','പ്രാപ്യത'),[21,22,25,26,33,34,36]),
+        (tr('Learn','പഠനം'),[63,64,69,71,79,0]),
+        (tr('Participate','പങ്കാളിയാകാം'),[82,85,87,91,100,10])]
+    def collection(ids):
+        return '<ul>'+''.join('<li>'+link(j)+'</li>' for j in ids)+'</ul>'
+    menus=''.join(f'<details class="group"><summary>{label}</summary>{collection(ids)}</details>' for label,ids in sections)
+    footgroups=sections[:1]+sections[2:]+[(tr('Policies','നയങ്ങൾ'),[119,121,122,125,126])]
+    footer_links=''.join(f'<div><h2>{label}</h2>{collection(ids)}</div>' for label,ids in footgroups)
     def listing(k):
         def item(j):
-            terms = ' '.join(rows[j][:2])
+            terms = ' '.join(rows[j])
             if j==52: terms+=' Android APK ആൻഡ്രോയ്ഡ്'
             if j==79: terms+=' demo demonstration വീഡിയോ'
             attrs = f' data-terms="{escape(terms)}"' if not n else ''
@@ -88,6 +98,11 @@ def render(n,l):
             raise ValueError('Expected only the Google ownership verification content value')
         verification=f'<meta name="google-site-verification" content="{token}">'
     alt=1-l
+    trail_links=[link(1)]
+    if g!=1 and n!=g:
+        trail_links.append(link(g,groups[g][l]))
+    trail_links.append(f'<span aria-current="page">{title(n)}</span>')
+    crumbs='<nav class="crumbs" aria-label="'+tr('Breadcrumb','താളിന്റെ സ്ഥാനം')+'">'+'<span aria-hidden="true">/</span>'.join(trail_links)+'</nav>'
     head=f'''<!doctype html>
 <html lang="{langs[l]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -123,15 +138,24 @@ def render(n,l):
 <button id="close-display">{tr('Close settings','അടയ്ക്കുക')}</button></div></details>
 <div id="display-status" class="sr" role="status" aria-atomic="true"></div>
 </div></div>
-<div class="wrap bar">
+<div class="wrap bar mast">
 <a class="brand" href="{file(1,l)}"><img src="docs/accelin.png" width="42" height="42" alt="">Accelin</a>
-<nav aria-label="{tr('Main','പ്രധാന മെനു')}">{link(21,tr('Accessibility','പ്രാപ്യത'))}{link(79,tr('Demos','വീഡിയോകൾ'))}{link(63)}{link(98,tr('Funding','ധനസഹായം'))}{link(0,tr('All pages','എല്ലാ താളുകളും'))}
-<a lang="{langs[alt]}" href="{file(n,alt)}">{tr('മലയാളം','English')}</a>
-</nav></div></header>
+<button id="menu-toggle" hidden aria-expanded="false" aria-controls="primary">{tr('Menu','മെനു')}</button>
+<nav id="primary" aria-label="{tr('Main','പ്രധാന മെനു')}">
+{menus}
+<a class="outline" href="{file(53,l)}">{tr('Download status','ഡൗൺലോഡ് നില')}</a>
+<a class="support" href="{file(98,l)}">{tr('Support Accelin','പിന്തുണയ്ക്കുക')}</a>
+</nav>
+<a class="language" lang="{langs[alt]}" href="{file(n,alt)}">{tr('മലയാളം','English')}</a>
+<details class="group searchbox" hidden><summary>{tr('Search','തിരയുക')}</summary>
+<form role="search" id="site-search" action="{file(0,l)}">
+<label>{tr('Search the site','സൈറ്റിൽ തിരയുക')}<input required type="search" id="site-term" maxlength="100"></label>
+<button>{tr('Search','തിരയുക')}</button> {link(0)}</form></details>
+</div></header>
 <main id="main" tabindex="-1">'''
-    foot=f'''</main><footer class="wrap"><div class="bar">
-<a href="#top">{tr('Back to top','മുകളിലേക്ക്')}</a>
-{links([10,119,121,126,122])}{a(repo,'GitHub')}</div>
+    foot=f'''</main><footer class="wrap"><nav class="footgroups" aria-label="{tr('Footer','അടിക്കുറിപ്പ്')}">{footer_links}</nav>
+<div class="bar"><a href="#top">{tr('Back to top','മുകളിലേക്ക്')}</a>
+{link(53)}{link(98)}{a(repo,'GitHub')}</div>
 <p class="small">Accelin contributors · CC BY-SA 4.0 · {tr('Documentation adapted from the Accelin project.','ആക്സെലിൻ രേഖകളെ ആധാരമാക്കി.')}</p></footer></body></html>'''
     def video():
         chapters=[(0,'Boot menu','ബൂട്ട് മെനു'),(24,'Sign in','ലോഗിൻ'),(41,'Applications','ആപ്പുകൾ'),(53,'Spreadsheet','സ്പ്രെഡ്ഷീറ്റ്'),(79,'Formula','സൂത്രവാക്യം')]
@@ -157,18 +181,26 @@ def render(n,l):
 <div class="actions"><a class="button" href="#demo"><span aria-hidden="true">▶</span> {tr('Watch the demo','വീഡിയോ കാണുക')}</a><a class="outline" href="{file(12,l)}">{tr('Explore features','സവിശേഷതകൾ')}</a></div></div></div>
 <section class="wrap split" id="demo"><div><p class="label">{tr('Prototype demo · 90 seconds','മാതൃക · 90 സെക്കൻഡ്')}</p>
 <h2>{tr('Hear Accelin at work','ആക്സെലിൻ കേൾക്കുക')}</h2><p>{rows[64][2+l]}</p><p class="small">{rows[79][2+l]}</p>{link(79)}</div><div>{video()}</div></section>
-<div class="light"><section class="wrap"><h2>{tr('Inside the development build','പരീക്ഷണ പതിപ്പിൽ')}</h2><div class="grid">'''
+<div class="light"><section class="wrap"><p class="label">{tr('Prototype features','മാതൃകയിലെ സൗകര്യങ്ങൾ')}</p><h2>{tr('Inside the development build','പരീക്ഷണ പതിപ്പിൽ')}</h2><div class="grid">'''
         for j in (33,22,25,52):
             main+=f'<article><h3>{link(j)}</h3><p>{rows[j][2+l]}</p></article>'
-        main+=f'''</div>{links([2,7,13,53,82,109])}</section></div>
+        main+=f'''</div>{links([12,13,79])}</section></div>
+<section class="wrap split story"><div><p class="label">{tr('The founder','സ്ഥാപകൻ')}</p>
+<h2>{tr('Why build a new Linux distribution?','പുതിയ ലിനക്സ് വിതരണം എന്തിന്?')}</h2>
+<p>{rows[7][2+l]}</p><p>{rows[5][2+l]}</p>{links([7,6])}</div>
+<div><h2>{tr('Project milestones','പദ്ധതിയുടെ ഘട്ടങ്ങൾ')}</h2>
+<ol class="steps"><li><strong>{tr('December 2026 · Demonstrated','ഡിസംബർ 2026 · പ്രദർശനം')}</strong><p>{rows[95][2+l]}</p></li>
+<li><strong>{tr('Next · Private beta','അടുത്തത് · സ്വകാര്യ ബീറ്റ')}</strong><p>{rows[55][2+l]}</p></li>
+<li><strong>{tr('Planned · Pilot in India','പദ്ധതി · ഇന്ത്യയിലെ പരീക്ഷണം')}</strong><p>{tr('The first-year goal is to test everyday computing tasks with 50 participants at five institutions.','ആദ്യവർഷം അഞ്ച് സ്ഥാപനങ്ങളിൽ നിന്നുള്ള 50 പേരുമായി ദൈനംദിന കമ്പ്യൂട്ടർ ജോലികൾ പരീക്ഷിക്കുകയാണ് ലക്ഷ്യം.')}</p></li></ol>
+{links([94,87])}</div></section>
 <div class="dark"><section class="wrap split"><div><p class="label">{tr('First-year funding goal','ആദ്യ വർഷത്തെ ലക്ഷ്യം')}</p><h2>USD 90,000</h2>{link(100)}</div>
-<div><p>{rows[98][2+l]}</p><p>{rows[9][2+l]}</p>{links([94,10])}</div></section></div>'''
+<div><p>{rows[98][2+l]}</p><p>{rows[9][2+l]}</p>{links([98,10])}</div></section></div>'''
     elif not n:
         main=f'''<section class="wrap"><h1>{title(n)}</h1><p>{desc}</p>
 <div hidden id="finder"><div role="search"><label>{tr('Find a page','താൾ തിരയുക')} <input type="search" id="query"></label> <button type="button" id="reset-query">{tr('Clear search','തിരച്ചിൽ മായ്ക്കുക')}</button> <output for="query" id="count"></output></div>
 <h2>{tr('Saved in this browser','ഈ ബ്രൗസറിൽ സൂക്ഷിച്ചത്')}</h2><ul id="saved"></ul></div>
 <nav class="topics" aria-label="{tr('Jump to a section','വിഭാഗത്തിലേക്ക് പോകുക')}">{''.join(a('#topic-'+str(k),v[l]) for k,v in groups.items())}</nav>
-<div class="grid" id="catalog">'''+''.join(f'<article id="topic-{k}" tabindex="-1"><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
+<div class="grid" id="catalog" tabindex="-1">'''+''.join(f'<article id="topic-{k}" tabindex="-1"><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
     else:
         body=''
         if n==36:
@@ -215,7 +247,7 @@ def render(n,l):
         if n>g: neighbours.append(link(n-1,tr('Previous · ','മുൻ താൾ · ')+title(n-1)))
         if n<128 and section(n+1)==g: neighbours.append(link(n+1,tr('Next · ','അടുത്ത താൾ · ')+title(n+1)))
         pager=f'<nav class="pager" aria-label="{tr("Section pages","വിഭാഗത്തിലെ താളുകൾ")}">{"".join(neighbours)}</nav>'
-        main=f'''<div class="banner"><div class="wrap"><p class="label">{link(1)} / {groups[g][l]}</p><h1>{title(n)}</h1></div></div>
+        main=f'''<div class="banner"><div class="wrap">{crumbs}<h1>{title(n)}</h1></div></div>
 <div class="wrap content"><article><p class="summary">{escape(desc)}</p>{body}
 <p>{a(source,tr('Project reference on GitHub','GitHub രേഖ')+' · '+ref)}</p>
 <button id="save" hidden aria-pressed="false">{tr('Save page','താൾ സൂക്ഷിക്കുക')}</button> <span role="status" id="status"></span>

@@ -199,3 +199,45 @@ header nav a,footer a,.links a{padding-block:.3rem}
   .hero,.banner{background-image:none}
   a{text-decoration:underline}
 }
+
+/* Site navigation and project overview */
+.mast{position:relative;gap:.5rem 1rem}
+.mast summary{min-height:44px;display:flex;align-items:center;gap:.5rem}
+.mast summary::-webkit-details-marker{display:none}
+.mast summary::after{content:"";height:.42em;width:.42em;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-bottom:.25em}
+.mast [open]>summary::after{transform:rotate(225deg);margin-top:.4em}
+.mast summary:hover,.mast details[open]>summary,.language{text-decoration:underline;text-underline-offset:.25em}
+.mast .group,.mast #primary{min-width:0;max-width:100%}
+.mast .group{position:relative}
+.mast ul,.mast form{background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:1rem;margin:0;list-style:none;box-shadow:0 1rem 2rem #0003;border-radius:.65rem;position:absolute;top:100%;width:min(20rem,86vw);z-index:4;max-height:70vh;overflow:auto}
+.mast form{right:0}
+.mast form input{display:block;width:100%;margin:.5rem 0 1rem}
+.mast form a{margin-inline-start:.5rem}
+.mast ul a,.mast form a{color:var(--link);text-decoration:underline}
+.mast ul a{display:block;padding:.6rem .35rem}
+.mast li{margin:0}
+.mast #primary{gap:.4rem 1rem}
+.mast .support{background:#80f1db;color:#07182e;border:1px solid;padding:.5rem .8rem;border-radius:.5rem}
+.mast .outline{padding:.5rem .8rem}
+.mast :is(a,summary,button){max-width:100%;overflow-wrap:anywhere}
+.mast #menu-toggle:not([hidden]) + #primary{width:100%;flex-direction:column;align-items:stretch}
+.mast #menu-toggle:not([hidden]) + #primary ul{position:static;width:100%;max-height:none;box-shadow:none}
+.mast:has(#menu-toggle:not([hidden])) .searchbox{position:static}
+.mast:has(#menu-toggle:not([hidden])) form{width:100%}
+.crumbs{gap:.3rem .8rem;font-size:1rem;margin-bottom:1.4rem}
+.crumbs a{color:white}
+.footgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:start;padding:2rem 0;gap:1.4rem}
+.footgroups ul{padding:0;list-style:none;font-size:1rem}
+.footgroups h2{font-size:1.25rem;letter-spacing:normal}
+.footgroups li{margin-block:.6rem}
+.story{align-items:start}
+.steps{padding-left:1.4rem}
+.steps li{padding-left:.4rem}
+.steps p{margin:.25rem 0 1.45rem}
+.steps strong{color:var(--link)}
+@media(max-width:48rem){
+  .mast .group{position:static}
+  .mast ul,.mast form{position:static;width:100%;max-height:none}
+  .mast .searchbox[open]{width:100%}
+  .mast #primary{width:100%}
+}

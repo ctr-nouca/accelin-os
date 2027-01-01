@@ -117,6 +117,71 @@
     })
     sync()
     byId('access').hidden=false
+    const mast=document.querySelector('.mast')
+    const primary=byId('primary')
+    const toggleMenu=byId('menu-toggle')
+    const groups=[...mast.querySelectorAll('details')]
+    const search=byId('site-search')
+    search.parentElement.hidden=false
+    function collapse(except=null){
+      for(const group of groups) if(group!==except) group.open=false
+    }
+    function menu(open){
+      toggleMenu.setAttribute('aria-expanded',String(open))
+      primary.hidden=!open
+      collapse()
+    }
+    // Match the compact menu to available space, including enlarged text.
+    function layout(){
+      const compact=mast.clientWidth < parseFloat(getComputedStyle(root).fontSize)*69
+      if(compact===toggleMenu.hidden){
+        toggleMenu.hidden=!compact
+        menu(!compact)
+      }
+    }
+    layout()
+    new ResizeObserver(layout).observe(mast)
+    toggleMenu.onclick=()=>menu(primary.hidden)
+    for(const group of groups){
+      group.addEventListener('toggle',()=>{
+        if(group.open) collapse(group)
+      })
+      group.addEventListener('focusout',event=>{
+        if(event.relatedTarget && !group.contains(event.relatedTarget)) group.open=false
+      })
+    }
+    document.addEventListener('click',e=>collapse(e.target.closest('.mast details')))
+    mast.addEventListener('keydown',e=>{
+      if(e.key!=='Escape') return
+      const group=e.target.closest('details[open]')
+      if(group){
+        group.open=false
+        group.querySelector('summary').focus()
+      } else if(!toggleMenu.hidden && !primary.hidden){
+        menu(false)
+        toggleMenu.focus()
+      }
+    })
+    // Keep search terms out of requests and access logs.
+    search.onsubmit=e=>{
+      e.preventDefault()
+      const term=byId('site-term').value.trim()
+      if(!term) return byId('site-term').focus()
+      const url=new URL(search.action)
+      url.hash=new URLSearchParams({q:term}).toString()
+      if(location.href===url.href) showResults()
+      else location.assign(url)
+    }
+    function showResults(){
+      const term=new URLSearchParams(location.hash.slice(1)).get('q')
+      if(!term || !byId('query')) return
+      collapse()
+      const input=byId('query')
+      input.value=term.slice(0,100)
+      input.oninput()
+      input.focus()
+      input.scrollIntoView({block:'center'})
+    }
     const bookmarks = new Set((read('saved')||'').split(',').filter(Boolean))
     const name = path => path.split('/').pop().replace(/^ml-/,'')
     const button = byId('save')
@@ -156,7 +221,12 @@
       const items=[...document.querySelectorAll('#catalog li')]
       items.filter(item=>bookmarks.has(name(item.firstElementChild.href))).forEach(item=>byId('saved').append(item.cloneNode(true)))
       if(!byId('saved').children.length) byId('saved').append(Object.assign(document.createElement('li'),{textContent:ml?'ഇതുവരെ ഇല്ല':'No pages saved yet'}))
+      function clearFragment(){
+        if(location.hash.startsWith('#q=')) history.replaceState(null,'',location.pathname+location.search)
+      }
+      query.addEventListener('input',clearFragment)
       byId('reset-query').onclick=()=>{
+        clearFragment()
         query.value=''
         query.oninput()
         query.focus()
@@ -171,6 +241,8 @@
           (ml?'ഫലങ്ങളില്ല. മറ്റൊരു വാക്ക് പരീക്ഷിക്കുക.':'No matches. Try a different word.')
       }
       query.oninput()
+      window.addEventListener('hashchange',showResults)
+      showResults()
     }
   })
 })()

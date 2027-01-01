@@ -1,4 +1,4 @@
-﻿"""Exercise contrast controls in the local site preview using Edge."""
+"""Exercise contrast controls in the local site preview using Edge."""
 from threading import Thread
 from playwright.sync_api import sync_playwright
 from preview import Handler,ThreadingHTTPServer
@@ -35,7 +35,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     assert t.locator('#contrast').get_attribute('aria-pressed')=='true'
     for slug in ['','ml-index.html','directory.html','funding-requirements.html']:
         t.goto(root+slug)
-        t.locator('summary').click()
+        t.locator('#display summary').click()
         for theme in ['contrast','paper','yellow','gold','ocean','ice','sepia']:
             t.select_option('#theme',theme)
             assert t.evaluate('document.documentElement.dataset.palette')==theme
@@ -52,7 +52,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     assert t.inner_text('#percentage')=='112%'
     t.locator('#smaller').click()
     assert t.inner_text('#percentage')=='100%'
-    t.locator('summary').click()
+    t.locator('#display summary').click()
     for key in ['letter','line','word']:
         t.select_option('#'+key,'extra')
     for key in ['underline','motion']:
@@ -61,7 +61,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     t.set_viewport_size(dict(width=320,height=720))
     for slug in ['','ml-index.html','directory.html','ml-funding-requirements.html']:
         t.goto(root+slug)
-        t.locator('summary').click()
+        t.locator('#display summary').click()
         assert t.evaluate('document.documentElement.dataset.palette')=='sepia'
         assert t.evaluate('document.documentElement.scrollWidth')==320,(slug,t.evaluate('document.documentElement.scrollWidth'))
     t.locator('#clear').click()

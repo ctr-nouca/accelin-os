@@ -62,7 +62,7 @@ with sync_playwright() as p:
   for w in [320,390,768,940,1440]:
    t.set_viewport_size(dict(width=w,height=960))
    assert t.evaluate('document.documentElement.scrollWidth')<=w,(slug,w)
- t.locator('summary').click()
+ t.locator('#display summary').click()
  t.select_option('#theme','contrast')
  t.select_option('#size','200')
  t.keyboard.press('Escape')
@@ -71,7 +71,7 @@ with sync_playwright() as p:
  assert t.locator('#saved a').count()==1
  assert t.evaluate('document.documentElement.dataset.theme')=='contrast'
  t.fill('#query','magnifier')
- assert t.locator('#catalog li:visible').count()==1
+ assert t.locator('#catalog li:visible').count()>=1
  t.set_viewport_size(dict(width=320,height=720))
  print('200 percent width',t.evaluate('document.documentElement.scrollWidth'))
  assert t.evaluate('document.documentElement.scrollWidth')==320
@@ -88,5 +88,38 @@ with sync_playwright() as p:
  for slug in ['index','ml-index','video-tutorials','ml-accelin-reader']:
   t.goto(root+slug+'.html')
   assert t.evaluate('document.documentElement.scrollWidth')==320,slug
+ t.locator('#menu-toggle').click()
+ group=t.locator('#primary summary').first
+ group.focus()
+ t.keyboard.press('Enter')
+ t.keyboard.press('Tab')
+ assert t.evaluate("document.activeElement.closest('details').open")
+ t.keyboard.press('Escape')
+ assert group.evaluate("el=>el===document.activeElement")
+ t.keyboard.press('Escape')
+ assert t.locator('#primary').is_hidden()
+ assert t.evaluate("document.activeElement.id")=='menu-toggle'
+ t.locator('#display summary').click()
+ t.locator('#clear').click()
+ t.locator('#close-display').click()
+ t.set_viewport_size(dict(width=1440,height=900))
+ t.goto(root)
+ assert t.locator('#primary').is_visible()
+ t.locator('#primary summary').first.click()
+ assert t.locator('#primary ul').first.is_visible()
+ t.locator('.searchbox summary').click()
+ t.locator('#site-term').fill('spreadsheet')
+ t.keyboard.press('Enter')
+ t.wait_for_url('**/directory.html#q=spreadsheet')
+ t.wait_for_function("document.activeElement.id==='query'")
+ assert 0<t.locator('#catalog li:visible').count()<128
+ t.locator('.searchbox summary').click()
+ t.locator('#site-term').fill('വീഡിയോ')
+ t.keyboard.press('Enter')
+ t.wait_for_function("document.querySelector('#query').value==='വീഡിയോ'")
+ assert 0<t.locator('#catalog li:visible').count()<128
+ t.goto(root+'accelin-reader.html')
+ assert t.locator('.crumbs a').count()==2
+ assert t.locator('.footgroups h2').count()==4
  print('tests complete')
  b.close()
