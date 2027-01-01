@@ -319,3 +319,21 @@ video::cue{background:black;color:white}
   #reading-rule{background:Highlight;forced-color-adjust:none}
   :root[data-highlight=true] body :focus-visible{outline-color:Highlight!important}
 }
+
+/* Color vision choices retain luminance contrast without relying on hue. */
+:root[data-palette=protan]{--paper:#fffbed;--ink:#101e34;--link:#003e87;color-scheme:light}
+:root[data-palette=deutan]{--paper:#09172b;--ink:#fff5de;--link:#ffc452;color-scheme:dark}
+:root[data-palette=tritan]{--paper:#fff4f6;--ink:#260e20;--link:#701144;color-scheme:light}
+:root[data-palette=mono]{--paper:#191919;--ink:#fafafa;--link:#dedede;color-scheme:dark}
+:root[data-palette=patterns]{--paper:#fff;--ink:#121212;--link:#121212;color-scheme:light}
+:root:is([data-palette=protan],[data-palette=deutan],[data-palette=tritan],[data-palette=mono],[data-palette=patterns]){
+  accent-color:var(--ink)
+}
+:root[data-palette=patterns] body a[href]{text-decoration:underline double;text-underline-offset:.25em}
+:root[data-palette=patterns] body :is(button,select,summary){border:2px solid currentColor}
+:root[data-palette=patterns] body :is([aria-current=page],[aria-pressed=true],[aria-checked=true],details[open]>summary){
+  border-inline-start:.45rem double currentColor;font-weight:800
+}
+:root[data-palette=patterns] body :focus-visible{outline:4px dashed var(--ink);outline-offset:3px}
+:root[data-palette=patterns] main tr:nth-child(even)>*{border-block-end:3px double currentColor}
+#theme-popup button[aria-checked=true]::before{content:"✓" / "";background:none;box-shadow:none;border:none;width:auto;height:auto}

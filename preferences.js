@@ -9,7 +9,15 @@
     try { localStorage.setItem('accelin.'+key,value); return true }
     catch { return false }
   }
-  const palettes = ['contrast','paper','yellow','gold','ocean','ice','sepia']
+  // These palettes style the interface only. Keep media in its original colors.
+  const visionThemes=[
+    ['protan','Protanopia · blue on ivory','പ്രോട്ടാനോപ്പിയ · ആനക്കൊമ്പ് നിറത്തിൽ നീല'],
+    ['deutan','Deuteranopia · amber on navy','ഡ്യൂട്ടറാനോപ്പിയ · കടും നീലയിൽ സ്വർണമഞ്ഞ'],
+    ['tritan','Tritanopia · plum on rose','ട്രൈറ്റാനോപ്പിയ · ഇളം പിങ്കിൽ കടും പർപ്പിൾ'],
+    ['mono','Achromatopsia · grayscale','അക്രോമാറ്റോപ്സിയ · ചാരനിറങ്ങൾ'],
+    ['patterns','Color-independent · shapes and patterns','നിറത്തെ ആശ്രയിക്കാത്ത രൂപങ്ങളും വരകളും']
+  ]
+  const palettes = [...visionThemes.map(([key])=>key),'contrast','paper','yellow','gold','ocean','ice','sepia']
   const sizes = [100,112,125,150,175,200]
   const defaults = {theme:'auto',size:'100',line:'normal',letter:'normal',word:'normal',underline:false,motion:false,ruler:false,highlight:false,reading:false,plain:false,shortcuts:false,pointer:'normal'}
   const options = {...defaults}
@@ -39,9 +47,14 @@
     const status=byId('display-status')
     // Reuse the localized settings list and its persistence handler.
     const themes=byId('theme')
+    themes.options[0].textContent=ml?'ഡിഫോൾട്ട് തീം പുനഃസ്ഥാപിക്കുക · സിസ്റ്റം അനുസരിച്ച്':'Restore default theme · Follow system'
+    const beforeIce=themes.querySelector('[value=ice]')
+    for(const [key,en,mal] of visionThemes){
+      themes.add(new Option(ml?mal:en,key),beforeIce)
+    }
     const picker=document.createElement('button')
     const popup=document.createElement('div')
-    const label=ml?'????????? ??????':'Accessibility themes'
+    const label=ml?'പ്രാപ്യതാ തീമുകൾ':'Accessibility themes'
     picker.id='theme-picker'
     picker.type='button'
     picker.textContent=label

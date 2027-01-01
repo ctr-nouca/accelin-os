@@ -36,7 +36,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     for slug in ['','ml-index.html','directory.html','funding-requirements.html','spoken-boot-and-dual-boot.html','ml-recovery-guide.html']:
         t.goto(root+slug)
         t.locator('#display summary').click()
-        for theme in ['contrast','paper','yellow','gold','ocean','ice','sepia']:
+        for theme in ['contrast','paper','yellow','gold','ocean','protan','deutan','tritan','mono','patterns','ice','sepia']:
             t.select_option('#theme',theme)
             assert t.evaluate('document.documentElement.dataset.palette')==theme
             ratio,element=t.evaluate(measure)
@@ -68,7 +68,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
     popup=t.locator('#theme-popup')
     assert popup.is_hidden()
     picker.press('Enter')
-    assert t.get_by_role('menuitemradio').count()==10
+    assert t.get_by_role('menuitemradio').count()==15
     assert popup.evaluate('m=>m.scrollWidth<=m.clientWidth')
     assert t.evaluate("document.activeElement.dataset.choice")=='sepia'
     t.keyboard.press('ArrowDown')
@@ -96,6 +96,16 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
         picker.click()
         popup.locator('[data-choice='+value+']').click()
         assert t.input_value('#theme')==value and popup.is_hidden()
+    t.locator('#display summary').click()
+    assert '?' not in picker.inner_text()
+    t.select_option('#theme','patterns')
+    t.reload()
+    assert t.input_value('#theme')=='patterns'
+    picker.press('Enter')
+    t.keyboard.press('Home')
+    t.keyboard.press('Enter')
+    assert t.input_value('#theme')=='auto'
+    assert t.inner_text('#percentage')=='200%'
     t.locator('#display summary').click()
     t.locator('#clear').click()
     assert t.inner_text('#percentage')=='100%'
