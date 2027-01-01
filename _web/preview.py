@@ -1,0 +1,43 @@
+﻿"""Local preview of published assets with byte ranges for the chapter player."""
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+from io import BytesIO
+import re
+
+allowed={'/'+p.name for p in Path('.').glob('*.html')}
+allowed.update('/'+p.as_posix() for p in Path('docs').rglob('*')
+               if p.is_file() and p.suffix in {'.mp4','.txt','.png','.srt'})
+allowed.update({'/','/site.css','/preferences.js','/boot-menu.jpg','/sunrise.jpg','/overview.vtt'})
+
+class Handler(SimpleHTTPRequestHandler):
+    def send_head(self):
+        name=urlsplit(self.path).path
+        if name not in allowed:
+            self.send_error(404)
+            return
+        match=re.fullmatch(r'bytes=(\d+)-(\d*)',self.headers.get('Range',''))
+        if match and name.endswith('.mp4'):
+            path=Path(name[1:])
+            size=path.stat().st_size
+            start=int(match[1])
+            end=min(int(match[2] or size-1),size-1)
+            if start>end:
+                self.send_error(416)
+                return
+            self.send_response(206)
+            self.send_header('Content-Type','video/mp4')
+            self.send_header('Content-Range',f'bytes {start}-{end}/{size}')
+            self.send_header('Accept-Ranges','bytes')
+            self.send_header('Content-Length',str(end-start+1))
+            self.end_headers()
+            with path.open('rb') as stream:
+                stream.seek(start)
+                return BytesIO(stream.read(end-start+1))
+        return super().send_head()
+
+    def log_message(self,*args):
+        pass
+
+if __name__=='__main__':
+    ThreadingHTTPServer(('127.0.0.1',8052),Handler).serve_forever()

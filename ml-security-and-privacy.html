@@ -1,17 +1,22 @@
 <!doctype html>
 <html lang="ml"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>സുരക്ഷയും സ്വകാര്യതയും · Accelin OS — സാങ്കേതികവിദ്യ</title>
+<title>സുരക്ഷയും സ്വകാര്യതയും · Accelin OS</title>
+<meta property="og:title" content="സുരക്ഷയും സ്വകാര്യതയും · Accelin OS">
+<meta property="og:description" content="ലോഗിനിൽ സംരക്ഷിത പാസ്‌വേഡ് ഫീൽഡാണ്. വീഡിയോയിൽ സാങ്കൽപ്പിക വിവരങ്ങൾ ഉപയോഗിക്കുക. റിപ്പോർട്ടിൽ രഹസ്യവിവരങ്ങൾ ചേർക്കരുത്.">
+<meta property="og:url" content="https://accelin.org/ml-security-and-privacy.html">
+<meta property="og:image" content="https://accelin.org/boot-menu.jpg">
+<meta property="og:image:alt" content="ആക്സെലിൻ ബൂട്ട് മെനു">
 <meta name="description" content="ലോഗിനിൽ സംരക്ഷിത പാസ്‌വേഡ് ഫീൽഡാണ്. വീഡിയോയിൽ സാങ്കൽപ്പിക വിവരങ്ങൾ ഉപയോഗിക്കുക. റിപ്പോർട്ടിൽ രഹസ്യവിവരങ്ങൾ ചേർക്കരുത്.">
-<link rel="canonical" href="https://ctr-nouca.github.io/accelin-os/ml-security-and-privacy.html">
-<link rel="alternate" hreflang="en" href="https://ctr-nouca.github.io/accelin-os/security-and-privacy.html">
-<link rel="alternate" hreflang="ml" href="https://ctr-nouca.github.io/accelin-os/ml-security-and-privacy.html">
+<link rel="canonical" href="https://accelin.org/ml-security-and-privacy.html">
+<link rel="alternate" hreflang="en" href="https://accelin.org/security-and-privacy.html">
+<link rel="alternate" hreflang="ml" href="https://accelin.org/ml-security-and-privacy.html">
 <link rel="icon" href="docs/accelin.png"><link rel="stylesheet" href="site.css">
 <script src="preferences.js"></script></head>
 <body id="top"><a class="skip" href="#main">ഉള്ളടക്കത്തിലേക്ക്</a>
 <header><div class="wrap bar">
 <a class="brand" href="ml-index.html"><img src="docs/accelin.png" width="42" height="42" alt="">Accelin</a>
-<nav aria-label="പ്രധാന മെനു"><a href="ml-accessibility-overview.html" >പ്രാപ്യതയുടെ അവലോകനം</a><a href="ml-documentation.html" >രേഖകൾ</a><a href="ml-support-accelin.html" >സഹായം</a><a href="ml-directory.html" >എല്ലാ താളുകളും</a>
+<nav aria-label="പ്രധാന മെനു"><a href="ml-accessibility-overview.html" >പ്രാപ്യത</a><a href="ml-video-tutorials.html" >വീഡിയോകൾ</a><a href="ml-documentation.html" >രേഖകൾ</a><a href="ml-support-accelin.html" >ധനസഹായം</a><a href="ml-directory.html" >എല്ലാ താളുകളും</a>
 <a lang="en" href="security-and-privacy.html">English</a>
 <details hidden id="display"><summary>കാഴ്ച</summary><div class="tools"><label>തീം<select id="theme"><option value="auto">സിസ്റ്റം</option><option value="light">വെളിച്ചം</option><option value="dark">ഇരുട്ട്</option><option value="contrast">ഉയർന്ന കോൺട്രാസ്റ്റ്</option></select></label><label>അക്ഷര വലുപ്പം<select id="size"><option value="100">100%</option><option value="112">112%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option></select></label>
 <button id="clear">കാഴ്ച പുനഃക്രമീകരിക്കുക</button></div></details>
@@ -20,7 +25,7 @@
 <div class="wrap content"><article><p class="summary">ലോഗിനിൽ സംരക്ഷിത പാസ്‌വേഡ് ഫീൽഡാണ്. വീഡിയോയിൽ സാങ്കൽപ്പിക വിവരങ്ങൾ ഉപയോഗിക്കുക. റിപ്പോർട്ടിൽ രഹസ്യവിവരങ്ങൾ ചേർക്കരുത്.</p><p><a href="https://github.com/ctr-nouca/accelin-os/security/advisories/new" >സുരക്ഷാ പിഴവ് സ്വകാര്യമായി അറിയിക്കുക</a></p>
 <p><a href="https://github.com/ctr-nouca/accelin-os/blob/main/SECURITY.md" >GitHub രേഖ · SECURITY.md</a></p>
 <button id="save" hidden aria-pressed="false">താൾ സൂക്ഷിക്കുക</button> <span role="status" id="status"></span>
-<h2>കൂടുതൽ അറിയുക</h2><div class="links"><a href="ml-security-vulnerability-disclosure.html" >സുരക്ഷാ പിഴവ് അറിയിക്കൽ</a><a href="ml-privacy-policy.html" >സ്വകാര്യതാ നയം</a></div></article>
+<h2>കൂടുതൽ അറിയുക</h2><div class="links"><a href="ml-security-vulnerability-disclosure.html" >സുരക്ഷാ പിഴവ് അറിയിക്കൽ</a><a href="ml-privacy-policy.html" >സ്വകാര്യതാ നയം</a></div><nav class="pager" aria-label="വിഭാഗത്തിലെ താളുകൾ"><a href="ml-performance-and-reliability.html" >മുൻ താൾ · വേഗവും വിശ്വാസ്യതയും</a><a href="ml-technology-innovations.html" >അടുത്ത താൾ · സാങ്കേതിക പുതുമകൾ</a></nav></article>
 <nav class="panel" aria-label="സാങ്കേതികവിദ്യ"><h2>സാങ്കേതികവിദ്യ</h2><ul><li><a href="ml-operating-system-overview.html" >സിസ്റ്റം അവലോകനം</a></li><li><a href="ml-operating-system-features.html" >സിസ്റ്റം സവിശേഷതകൾ</a></li><li><a href="ml-system-architecture.html" >സിസ്റ്റം ഘടന</a></li><li><a href="ml-system-requirements.html" >സിസ്റ്റം ആവശ്യകതകൾ</a></li><li><a href="ml-supported-hardware.html" >പിന്തുണയുള്ള ഉപകരണങ്ങൾ</a></li><li><a href="ml-hardware-compatibility-database.html" >ഹാർഡ്‌വെയർ പൊരുത്തപ്പട്ടിക</a></li><li><a href="ml-performance-and-reliability.html" >വേഗവും വിശ്വാസ്യതയും</a></li><li><a href="ml-security-and-privacy.html" aria-current="page">സുരക്ഷയും സ്വകാര്യതയും</a></li><li><a href="ml-technology-innovations.html" >സാങ്കേതിക പുതുമകൾ</a></li><li><a href="ml-compare-operating-systems.html" >സിസ്റ്റങ്ങൾ താരതമ്യം ചെയ്യുക</a></li></ul></nav></div></main><footer class="wrap"><div class="bar">
 <a href="#top">മുകളിലേക്ക്</a>
 <div class="links"><a href="ml-contact-us.html" >ബന്ധപ്പെടുക</a><a href="ml-privacy-policy.html" >സ്വകാര്യതാ നയം</a><a href="ml-accessibility-statement.html" >പ്രാപ്യതാ പ്രസ്താവന</a><a href="ml-security-vulnerability-disclosure.html" >സുരക്ഷാ പിഴവ് അറിയിക്കൽ</a><a href="ml-open-source-licensing.html" >ഓപ്പൺ സോഴ്സ് ലൈസൻസ്</a></div><a href="https://github.com/ctr-nouca/accelin-os" >GitHub</a></div>

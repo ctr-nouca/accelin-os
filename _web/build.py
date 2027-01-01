@@ -7,7 +7,9 @@ rows = [None]+[line.split('|') for line in Path('_web/pages.txt').read_text(enco
 assert len(rows)==129 and all(len(r)==4 for r in rows[1:])
 groups = {1:('Project','പദ്ധതി'),11:('Technology','സാങ്കേതികവിദ്യ'),21:('Accessibility','പ്രാപ്യത'),38:('Applications','ആപ്പുകൾ'),53:('Downloads','ഡൗൺലോഡ്'),63:('Learn','പഠനം'),82:('Community','സമൂഹം'),98:('Funding','ധനസഹായം'),109:('News and research','വാർത്തയും ഗവേഷണവും'),119:('Policies','നയങ്ങൾ')}
 langs=['en','ml']
-base='https://ctr-nouca.github.io/accelin-os/'
+base='https://'+Path('CNAME').read_text().strip()+'/'
+def url(n,l):
+    return base if n==1 and l==0 else base+file(n,l)
 repo='https://github.com/ctr-nouca/accelin-os'
 mail='mailto:ctr.nouca@gmail.com'
 demo='docs/demos/'
@@ -29,27 +31,38 @@ def render(n,l):
     def section(i): return max(x for x in groups if x<=max(i,1))
     g=section(n)
     def listing(k):
-        return '<ul>'+''.join('<li>'+link(j)+'</li>' for j in range(1,129) if section(j)==k)+'</ul>'
+        def item(j):
+            terms = ' '.join(rows[j][:2])
+            if j==52: terms+=' Android APK ആൻഡ്രോയ്ഡ്'
+            if j==79: terms+=' demo demonstration വീഡിയോ'
+            attrs = f' data-terms="{escape(terms)}"' if not n else ''
+            return f'<li{attrs}>'+link(j)+'</li>'
+        return '<ul>'+''.join(item(j) for j in range(1,129) if section(j)==k)+'</ul>'
     def select(name,label,options):
         return f'<label>{label}<select id="{name}">'+''.join(f'<option value="{v}">{s}</option>' for v,s in options)+'</select></label>'
     theme=select('theme',tr('Theme','തീം'),zip(['auto','light','dark','contrast'],tr(['System','Light','Dark','High contrast'],['സിസ്റ്റം','വെളിച്ചം','ഇരുട്ട്','ഉയർന്ന കോൺട്രാസ്റ്റ്'])))
     size=select('size',tr('Text size','അക്ഷര വലുപ്പം'),[(v,str(v)+'%') for v in [100,112,125,150,175,200]])
-    desc=rows[n][2+l] if n else tr('Search all 128 topics by title.','128 വിഷയങ്ങൾ തലക്കെട്ടനുസരിച്ച് തിരയുക.')
+    desc=rows[n][2+l] if n else tr('Search 128 topics in English or Malayalam.','128 വിഷയങ്ങൾ ഇംഗ്ലീഷിലോ മലയാളത്തിലോ തിരയുക.')
     alt=1-l
     head=f'''<!doctype html>
 <html lang="{langs[l]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title(n)} · Accelin OS — {groups[g][l]}</title>
+<title>{'Accelin OS · '+desc if n==1 else title(n)+' · Accelin OS'}</title>
+<meta property="og:title" content="{escape(title(n))} · Accelin OS">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{url(n,l)}">
+<meta property="og:image" content="{base}boot-menu.jpg">
+<meta property="og:image:alt" content="{tr('Accelin spoken boot menu','ആക്സെലിൻ ബൂട്ട് മെനു')}">
 <meta name="description" content="{escape(desc)}">
-<link rel="canonical" href="{base+file(n,l)}">
-<link rel="alternate" hreflang="{langs[alt]}" href="{base+file(n,alt)}">
-<link rel="alternate" hreflang="{langs[l]}" href="{base+file(n,l)}">
+<link rel="canonical" href="{url(n,l)}">
+<link rel="alternate" hreflang="{langs[alt]}" href="{url(n,alt)}">
+<link rel="alternate" hreflang="{langs[l]}" href="{url(n,l)}">
 <link rel="icon" href="docs/accelin.png"><link rel="stylesheet" href="site.css">
 <script src="preferences.js"></script></head>
 <body id="top"><a class="skip" href="#main">{tr('Skip to content','ഉള്ളടക്കത്തിലേക്ക്')}</a>
 <header><div class="wrap bar">
 <a class="brand" href="{file(1,l)}"><img src="docs/accelin.png" width="42" height="42" alt="">Accelin</a>
-<nav aria-label="{tr('Main','പ്രധാന മെനു')}">{link(21)}{link(63)}{link(98,tr('Support','സഹായം'))}{link(0,tr('All pages','എല്ലാ താളുകളും'))}
+<nav aria-label="{tr('Main','പ്രധാന മെനു')}">{link(21,tr('Accessibility','പ്രാപ്യത'))}{link(79,tr('Demos','വീഡിയോകൾ'))}{link(63)}{link(98,tr('Funding','ധനസഹായം'))}{link(0,tr('All pages','എല്ലാ താളുകളും'))}
 <a lang="{langs[alt]}" href="{file(n,alt)}">{tr('മലയാളം','English')}</a>
 <details hidden id="display"><summary>{tr('Display','കാഴ്ച')}</summary><div class="tools">{theme}{size}
 <button id="clear">{tr('Reset display','കാഴ്ച പുനഃക്രമീകരിക്കുക')}</button></div></details>
@@ -60,8 +73,12 @@ def render(n,l):
 {links([10,119,121,126,122])}{a(repo,'GitHub')}</div>
 <p class="small">Accelin contributors · CC BY-SA 4.0 · {tr('Documentation adapted from the Accelin project.','ആക്സെലിൻ രേഖകളെ ആധാരമാക്കി.')}</p></footer></body></html>'''
     def video():
-        return f'''<video controls playsinline preload="none" poster="boot-menu.jpg" aria-label="{tr('Accelin overview','ആക്സെലിൻ അവലോകനം')}">
+        chapters=[(0,'Boot menu','ബൂട്ട് മെനു'),(24,'Sign in','ലോഗിൻ'),(41,'Applications','ആപ്പുകൾ'),(53,'Spreadsheet','സ്പ്രെഡ്ഷീറ്റ്'),(79,'Formula','സൂത്രവാക്യം')]
+        controls=''.join(f'<button type="button" data-seek="{sec}" aria-controls="overview">{sec//60}:{sec%60:02} · {label[l]}</button>' for sec,*label in chapters)
+        return f'''<video id="overview" controls playsinline preload="none" poster="boot-menu.jpg" aria-label="{tr('Accelin overview','ആക്സെലിൻ അവലോകനം')}">
 <source src="{demo}overview.mp4" type="video/mp4"><track kind="captions" label="English action descriptions" src="overview.vtt" srclang="en" default></video>
+<fieldset hidden id="chapters"><legend>{tr('Play from','ഇവിടെ നിന്ന് കേൾക്കുക')}</legend>{controls}</fieldset>
+<p id="play-status" role="status"></p>
 <div class="links">{a(demo+'overview.txt',tr('Timed descriptions (English)','സമയക്കുറിപ്പ് (ഇംഗ്ലീഷ്)'))}{a(demo+'overview.mp4',tr('Open MP4','MP4 തുറക്കുക'))}</div>'''
     shots={
         'magnifier-start':tr('Zoom is set to 150% with magnification off.','സൂം 150% ആണ്. വലുതാക്കൽ ഓഫാണ്.'),
@@ -76,7 +93,7 @@ def render(n,l):
 <div class="wrap intro"><p class="label">Accelin OS &nbsp; / &nbsp; {tr('Development preview','പരീക്ഷണ പതിപ്പ്')}</p>
 <h1>{tr('Accessible Linux<br>from boot to<br><em>shutdown.</em>','തുടക്കം മുതൽ<br>ഷട്ട്ഡൗൺ വരെ<br><em>പ്രാപ്യമായ ലിനക്സ്</em>')}</h1>
 <p class="lead">{tr('Accelin is an independent Linux distribution built around speech and keyboard access for blind and low-vision people.','കാഴ്ചയില്ലാത്തവർക്കും കാഴ്ചക്കുറവുള്ളവർക്കും ശബ്ദവും കീബോർഡ് നിയന്ത്രണവും നൽകുന്ന സ്വതന്ത്ര ലിനക്സ് വിതരണമാണ് ആക്സെലിൻ.')}</p>
-<div class="actions"><a class="button" href="#demo">▶ &nbsp; {tr('Watch the demo','വീഡിയോ കാണുക')}</a><a class="outline" href="{file(12,l)}">{tr('Explore features','സവിശേഷതകൾ')}</a></div></div></div>
+<div class="actions"><a class="button" href="#demo"><span aria-hidden="true">▶</span> {tr('Watch the demo','വീഡിയോ കാണുക')}</a><a class="outline" href="{file(12,l)}">{tr('Explore features','സവിശേഷതകൾ')}</a></div></div></div>
 <section class="wrap split" id="demo"><div><p class="label">{tr('Prototype demo · 90 seconds','മാതൃക · 90 സെക്കൻഡ്')}</p>
 <h2>{tr('Hear Accelin at work','ആക്സെലിൻ കേൾക്കുക')}</h2><p>{rows[64][2+l]}</p><p class="small">{rows[79][2+l]}</p>{link(79)}</div><div>{video()}</div></section>
 <div class="light"><section class="wrap"><h2>{tr('Inside the development build','പരീക്ഷണ പതിപ്പിൽ')}</h2><div class="grid">'''
@@ -87,9 +104,10 @@ def render(n,l):
 <div><p>{rows[98][2+l]}</p><p>{rows[9][2+l]}</p>{links([94,10])}</div></section></div>'''
     elif not n:
         main=f'''<section class="wrap"><h1>{title(n)}</h1><p>{desc}</p>
-<div hidden id="finder"><label>{tr('Find a page','താൾ തിരയുക')} <input type="search" id="query"></label> <output for="query" id="count"></output>
+<div hidden id="finder"><div role="search"><label>{tr('Find a page','താൾ തിരയുക')} <input type="search" id="query"></label> <button type="button" id="reset-query">{tr('Clear search','തിരച്ചിൽ മായ്ക്കുക')}</button> <output for="query" id="count"></output></div>
 <h2>{tr('Saved in this browser','ഈ ബ്രൗസറിൽ സൂക്ഷിച്ചത്')}</h2><ul id="saved"></ul></div>
-<div class="grid" id="catalog">'''+''.join(f'<article><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
+<nav class="topics" aria-label="{tr('Jump to a section','വിഭാഗത്തിലേക്ക് പോകുക')}">{''.join(a('#topic-'+str(k),v[l]) for k,v in groups.items())}</nav>
+<div class="grid" id="catalog">'''+''.join(f'<article id="topic-{k}" tabindex="-1"><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
     else:
         body=''
         if n in (119,120,124,127):
@@ -127,11 +145,15 @@ def render(n,l):
         ref=refs.get(n,refs[g])
         source=repo+('/blob/main/' if ref.endswith('.md') else '/tree/main/')+ref
         nextlinks=links(related.get(n,[g,0]))
+        neighbours=[]
+        if n>g: neighbours.append(link(n-1,tr('Previous · ','മുൻ താൾ · ')+title(n-1)))
+        if n<128 and section(n+1)==g: neighbours.append(link(n+1,tr('Next · ','അടുത്ത താൾ · ')+title(n+1)))
+        pager=f'<nav class="pager" aria-label="{tr("Section pages","വിഭാഗത്തിലെ താളുകൾ")}">{"".join(neighbours)}</nav>'
         main=f'''<div class="banner"><div class="wrap"><p class="label">{link(1)} / {groups[g][l]}</p><h1>{title(n)}</h1></div></div>
 <div class="wrap content"><article><p class="summary">{escape(desc)}</p>{body}
 <p>{a(source,tr('Project reference on GitHub','GitHub രേഖ')+' · '+ref)}</p>
 <button id="save" hidden aria-pressed="false">{tr('Save page','താൾ സൂക്ഷിക്കുക')}</button> <span role="status" id="status"></span>
-<h2>{tr('Explore further','കൂടുതൽ അറിയുക')}</h2>{nextlinks}</article>
+<h2>{tr('Explore further','കൂടുതൽ അറിയുക')}</h2>{nextlinks}{pager}</article>
 <nav class="panel" aria-label="{groups[g][l]}"><h2>{groups[g][l]}</h2>{listing(g)}</nav></div>'''
     return head+main+foot
 
@@ -139,8 +161,8 @@ urls=[]
 for l in range(len(langs)):
     for n in range(129):
         dest=file(n,l)
-        assert dest not in urls
+        assert url(n,l) not in urls
         Path(dest).write_text(render(n,l),encoding='utf8')
-        urls.append(dest)
-Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base+u}</loc></url>' for u in urls)+'</urlset>',encoding='utf8')
+        urls.append(url(n,l))
+Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in urls)+'</urlset>',encoding='utf8')
 print(len(urls),'pages')

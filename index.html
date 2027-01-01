@@ -1,17 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home · Accelin OS — Project</title>
+<title>Accelin OS · Accessible Linux from boot to shutdown</title>
+<meta property="og:title" content="Home · Accelin OS">
+<meta property="og:description" content="Accessible Linux from boot to shutdown">
+<meta property="og:url" content="https://accelin.org/">
+<meta property="og:image" content="https://accelin.org/boot-menu.jpg">
+<meta property="og:image:alt" content="Accelin spoken boot menu">
 <meta name="description" content="Accessible Linux from boot to shutdown">
-<link rel="canonical" href="https://ctr-nouca.github.io/accelin-os/index.html">
-<link rel="alternate" hreflang="ml" href="https://ctr-nouca.github.io/accelin-os/ml-index.html">
-<link rel="alternate" hreflang="en" href="https://ctr-nouca.github.io/accelin-os/index.html">
+<link rel="canonical" href="https://accelin.org/">
+<link rel="alternate" hreflang="ml" href="https://accelin.org/ml-index.html">
+<link rel="alternate" hreflang="en" href="https://accelin.org/">
 <link rel="icon" href="docs/accelin.png"><link rel="stylesheet" href="site.css">
 <script src="preferences.js"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="index.html"><img src="docs/accelin.png" width="42" height="42" alt="">Accelin</a>
-<nav aria-label="Main"><a href="accessibility-overview.html" >Accessibility overview</a><a href="documentation.html" >Documentation</a><a href="support-accelin.html" >Support</a><a href="directory.html" >All pages</a>
+<nav aria-label="Main"><a href="accessibility-overview.html" >Accessibility</a><a href="video-tutorials.html" >Demos</a><a href="documentation.html" >Documentation</a><a href="support-accelin.html" >Funding</a><a href="directory.html" >All pages</a>
 <a lang="ml" href="ml-index.html">മലയാളം</a>
 <details hidden id="display"><summary>Display</summary><div class="tools"><label>Theme<select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></label><label>Text size<select id="size"><option value="100">100%</option><option value="112">112%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option></select></label>
 <button id="clear">Reset display</button></div></details>
@@ -20,10 +25,12 @@
 <div class="wrap intro"><p class="label">Accelin OS &nbsp; / &nbsp; Development preview</p>
 <h1>Accessible Linux<br>from boot to<br><em>shutdown.</em></h1>
 <p class="lead">Accelin is an independent Linux distribution built around speech and keyboard access for blind and low-vision people.</p>
-<div class="actions"><a class="button" href="#demo">▶ &nbsp; Watch the demo</a><a class="outline" href="operating-system-features.html">Explore features</a></div></div></div>
+<div class="actions"><a class="button" href="#demo"><span aria-hidden="true">▶</span> Watch the demo</a><a class="outline" href="operating-system-features.html">Explore features</a></div></div></div>
 <section class="wrap split" id="demo"><div><p class="label">Prototype demo · 90 seconds</p>
-<h2>Hear Accelin at work</h2><p>Open the overview and read its timed descriptions. At 41 seconds follow the applications menu. At 53 seconds switch attention to Calc.</p><p class="small">Virtual machine recordings may have muffled speech. English timed descriptions summarize actions and omit some speech. The three display clips are silent.</p><a href="video-tutorials.html" >Video tutorials</a></div><div><video controls playsinline preload="none" poster="boot-menu.jpg" aria-label="Accelin overview">
+<h2>Hear Accelin at work</h2><p>Open the overview and read its timed descriptions. At 41 seconds follow the applications menu. At 53 seconds switch attention to Calc.</p><p class="small">Virtual machine recordings may have muffled speech. English timed descriptions summarize actions and omit some speech. The three display clips are silent.</p><a href="video-tutorials.html" >Video tutorials</a></div><div><video id="overview" controls playsinline preload="none" poster="boot-menu.jpg" aria-label="Accelin overview">
 <source src="docs/demos/overview.mp4" type="video/mp4"><track kind="captions" label="English action descriptions" src="overview.vtt" srclang="en" default></video>
+<fieldset hidden id="chapters"><legend>Play from</legend><button type="button" data-seek="0" aria-controls="overview">0:00 · Boot menu</button><button type="button" data-seek="24" aria-controls="overview">0:24 · Sign in</button><button type="button" data-seek="41" aria-controls="overview">0:41 · Applications</button><button type="button" data-seek="53" aria-controls="overview">0:53 · Spreadsheet</button><button type="button" data-seek="79" aria-controls="overview">1:19 · Formula</button></fieldset>
+<p id="play-status" role="status"></p>
 <div class="links"><a href="docs/demos/overview.txt" >Timed descriptions (English)</a><a href="docs/demos/overview.mp4" >Open MP4</a></div></div></section>
 <div class="light"><section class="wrap"><h2>Inside the development build</h2><div class="grid"><article><h3><a href="spoken-boot-and-dual-boot.html" >Spoken boot and dual boot</a></h3><p>On compatible systems use the arrows to hear each operating system, then Enter to start your choice. Available entries depend on the machine.</p></article><article><h3><a href="accelin-reader.html" >Accelin Reader</a></h3><p>Accelin Reader speaks focused controls and application content. In the Calc clip, listen for the value as focus moves to the next cell.</p></article><article><h3><a href="screen-magnifier.html" >Screen magnifier</a></h3><p>With Crystal Midnight, choose Reduce transparency in taskbar settings first. Press Super + Shift + Up twice to enlarge text. Super + Escape restores the full view.</p></article><article><h3><a href="application-installation.html" >Application installation</a></h3><p>In the development build, open a trusted Android APK to install it. Launch from the desktop. Use Android Application Manager to remove it.</p></article></div><div class="links"><a href="about-accelin.html" >About Accelin</a><a href="founder-and-developer.html" >Founder and developer</a><a href="system-architecture.html" >System architecture</a><a href="download-accelin.html" >Download Accelin</a><a href="community.html" >Community</a><a href="news-and-announcements.html" >News and announcements</a></div></section></div>
 <div class="dark"><section class="wrap split"><div><p class="label">First-year funding goal</p><h2>USD 90,000</h2><a href="funding-requirements.html" >Funding requirements</a></div>

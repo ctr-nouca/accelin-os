@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const root = document.documentElement
   const ml = root.lang === 'ml'
   const byId = id => document.getElementById(id)
@@ -55,16 +55,42 @@
           bookmarks.has(key) ? (ml?'സൂക്ഷിച്ചു':'Saved in All pages') : (ml?'നീക്കി':'Removed')
       }
     }
+    const chapters=byId('chapters')
+    if(chapters){
+      const player=byId('overview')
+      chapters.hidden=false
+      for(const button of chapters.querySelectorAll('button')){
+        button.onclick=async ()=>{
+          const status=byId('play-status')
+          try {
+            player.currentTime=Number(button.dataset.seek)
+            await player.play()
+            player.focus()
+          } catch {
+            status.textContent=ml?'വീഡിയോ തുറക്കാൻ MP4 ലിങ്ക് ഉപയോഗിക്കുക':'Try the Open MP4 link to play this recording.'
+          }
+        }
+      }
+    }
     const query=byId('query')
     if(query){
       byId('finder').hidden=false
       const items=[...document.querySelectorAll('#catalog li')]
       items.filter(item=>bookmarks.has(name(item.firstElementChild.href))).forEach(item=>byId('saved').append(item.cloneNode(true)))
       if(!byId('saved').children.length) byId('saved').append(Object.assign(document.createElement('li'),{textContent:ml?'ഇതുവരെ ഇല്ല':'No pages saved yet'}))
+      byId('reset-query').onclick=()=>{
+        query.value=''
+        query.oninput()
+        query.focus()
+      }
       query.oninput=()=>{
-        for(const item of items) item.hidden=!item.textContent.toLowerCase().includes(query.value.trim().toLowerCase())
+        const words=query.value.trim().normalize().toLowerCase().split(/\s+/)
+        document.querySelector('.topics').hidden=!!query.value.trim()
+        for(const item of items) item.hidden=!words.every(word=>item.dataset.terms.normalize().toLowerCase().includes(word))
         for(const group of document.querySelectorAll('#catalog article')) group.hidden=!group.querySelector('li:not([hidden])')
-        byId('count').textContent=items.filter(i=>!i.hidden).length+(ml?' ഫലങ്ങൾ':' results')
+        const count=items.filter(i=>!i.hidden).length
+        byId('count').textContent=count ? count+(ml?' ഫലങ്ങൾ':count===1?' result':' results') :
+          (ml?'ഫലങ്ങളില്ല. മറ്റൊരു വാക്ക് പരീക്ഷിക്കുക.':'No matches. Try a different word.')
       }
       query.oninput()
     }
