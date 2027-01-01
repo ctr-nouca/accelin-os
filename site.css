@@ -1,4 +1,4 @@
-﻿*{box-sizing:border-box}
+*{box-sizing:border-box}
 body{margin:0;color:#12243d;font:1.125rem/1.6 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
 .wrap{width:min(88%,74rem);margin:auto}
 a{color:#006860;font-weight:650;text-underline-offset:.23em}
@@ -54,7 +54,6 @@ h1{font-size:clamp(2rem,10vw,4rem)}
 @media(prefers-color-scheme:dark){
 :root[data-theme=auto],:root:not([data-theme]){color-scheme:dark;--paper:#0b1c30;--ink:#fafcff;--tint:#152c42;--link:#80f1db;--muted:#d6e6f1}}
 :root[data-theme=dark]{color-scheme:dark;--paper:#0b1c30;--ink:#fafcff;--tint:#152c42;--link:#80f1db;--muted:#d6e6f1}
-:root[data-theme=contrast]{color-scheme:dark;--paper:black;--ink:white;--link:yellow;--tint:black;--muted:white}
 body,.tools{background:var(--paper);color:var(--ink)}
 a{color:var(--link)}
 header a,.hero .outline,.banner a{color:white}
@@ -66,7 +65,6 @@ button,select,input{font:inherit;max-width:100%;border:1px solid;border-radius:.
 summary{padding:.5rem 0;font-weight:600}
 button[aria-pressed=true]{border:3px solid;background:var(--tint)}
 header{position:relative;z-index:2}
-.tools{border:2px solid;position:absolute;top:95%;right:6%;padding:1rem;box-shadow:0 10px 30px #0003;border-radius:.75rem;max-width:88%;max-height:65vh;overflow:auto}
 select{display:block;margin-bottom:.8rem;width:100%}
 .bar nav{max-width:100%}
 :lang(ml){letter-spacing:normal;line-height:1.65}
@@ -91,10 +89,6 @@ th,td{padding:.6rem;border-bottom:1px solid;text-align:left}
 #catalog{margin-top:2rem}
 footer{border-top:1px solid #7394a0}
 #main:focus{outline:none;box-shadow:none}
-[data-theme=contrast] :is(.hero,header,.dark,.banner){background:black;border-bottom:2px solid white}
-[data-theme=contrast] .art{display:none}
-[data-theme=contrast] :is(a,em,.label){color:yellow}
-[data-theme=contrast] .button{background:black;border-color:yellow}
 @media(max-width:65rem){
 .content{grid-template-columns:100%}
 .bar nav{gap:.5rem 1rem}
@@ -136,4 +130,72 @@ header nav a,footer a,.links a{padding-block:.3rem}
 }
 @media(forced-colors:active){
   :focus-visible{outline:3px solid Highlight}
+}
+
+/* Accessible display controls stay in document flow, including at high zoom. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.access{background:var(--tint);color:var(--ink);border-bottom:1px solid currentColor}
+.controls,.scale{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .9rem}
+.controls{justify-content:flex-end;padding-block:.38rem;font-size:1rem}
+.controls button,.controls summary{padding:.4rem .7rem;min-height:44px;font-weight:650}
+.controls summary{width:fit-content;text-decoration:underline;text-underline-offset:.2em}
+.scale{gap:.35rem;font-variant-numeric:tabular-nums}
+.scale button{min-width:44px}
+.controls button[aria-disabled=true]{border-style:dashed;cursor:default}
+.controls button[aria-pressed=true]::before{content:"✓ " / ""}
+.controls button[aria-pressed=true]{border:3px double;background:var(--ink);color:var(--paper)}
+.controls details,.controls label,.scale{min-width:0;max-width:100%}
+.controls details[open]{flex:1 0 100%}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;padding:1rem 0;align-items:center}
+.tools select{display:block;margin:.35rem 0 0;min-height:44px;white-space:normal}
+.tools input{width:1.35rem;height:1.35rem;vertical-align:middle}
+.tools label{padding:.2rem}
+.controls :focus-visible{outline-offset:2px}
+[data-underline=true] a{text-decoration-line:underline}
+[data-line=wide] body :is(p,li,a,h1,h2,h3,label,summary,td,th,button){line-height:1.9}
+[data-line=extra] body :is(p,li,a,h1,h2,h3,label,summary,td,th,button){line-height:2.25}
+[data-word=wide] body *{word-spacing:.16em}
+[data-word=extra] body *{word-spacing:.3em}
+[data-letter=wide] body *{letter-spacing:.06em}
+[data-letter=extra] body *{letter-spacing:.12em}
+[data-motion=true] *,[data-motion=true] *::before,[data-motion=true] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Use foreground, background and link tokens consistently across all surfaces. */
+:root[data-palette=contrast]{--paper:#000;--ink:#fff;--link:#ff0;color-scheme:dark}
+:root[data-palette=paper]{--paper:#fff;--ink:#000;--link:#000;color-scheme:light}
+:root[data-palette=yellow]{--paper:#000;--ink:#ff0;--link:#ff0;color-scheme:dark}
+:root[data-palette=gold]{--paper:#ffeb54;--ink:#000;--link:#000;color-scheme:light}
+:root[data-palette=ocean]{--paper:#071c39;--ink:#fff2cf;--link:#9eeaff;color-scheme:dark}
+:root[data-palette=ice]{--paper:#ddf3ff;--ink:#071c39;--link:#032e62;color-scheme:light}
+:root[data-palette=sepia]{--paper:#fff0cf;--ink:#321e10;--link:#50280b;color-scheme:light}
+:root[data-palette]:not([data-palette=""]){
+  --muted:var(--ink);--tint:var(--paper);
+}
+:root[data-palette]:not([data-palette=""]) :is(header,.hero,.dark,.banner,.lead,.small,em,.label){
+  color:var(--ink);background:var(--paper)
+}
+:root[data-palette]:not([data-palette=""]) :is(.art){display:none}
+:root[data-palette]:not([data-palette=""]) :is(a,.button,.outline){
+  color:var(--link);background:var(--paper);text-decoration-line:underline;text-decoration-thickness:.1em
+}
+:root[data-palette]:not([data-palette=""]) :is(.button,.outline,article,.panel,footer,.pager,.topics){
+  border-color:var(--ink)
+}
+:root[data-palette]:not([data-palette=""]) :is(header,.hero,.banner,.dark){border-bottom:2px solid var(--ink)}
+:root[data-palette]:not([data-palette=""]) :is(a,button):hover{
+  color:var(--paper);background:var(--ink);text-decoration-line:underline
+}
+:root[data-palette]:not([data-palette=""]) :focus-visible{
+  outline:4px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--paper)
+}
+:root[data-palette]:not([data-palette=""]) .lead{max-width:48rem}
+@media(max-width:42rem){.controls{justify-content:flex-start}.controls summary{padding-inline:.15rem}}
+@media(forced-colors:active){
+  :root body :focus-visible{outline:4px solid Highlight!important;box-shadow:none!important}
+  .controls button[aria-pressed=true]{border:4px double ButtonText}
+  .hero,.banner{background-image:none}
+  a{text-decoration:underline}
 }

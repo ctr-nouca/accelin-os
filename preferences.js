@@ -9,36 +9,114 @@
     try { localStorage.setItem('accelin.'+key,value); return true }
     catch { return false }
   }
-  function display(theme,size) {
-    root.dataset.theme = theme || 'auto'
-    root.style.fontSize = (Number(size) >= 100 && Number(size) <= 200 ? size : 100)+'%'
+  const palettes = ['contrast','paper','yellow','gold','ocean','ice','sepia']
+  const sizes = [100,112,125,150,175,200]
+  const defaults = {theme:'auto',size:'100',line:'normal',letter:'normal',word:'normal',underline:false,motion:false}
+  const options = {...defaults}
+  for(const key of Object.keys(options)){
+    const value = read(key)
+    if(typeof defaults[key]==='boolean') options[key]=value==='true'
+    else if(key==='theme' && ['auto','light','dark',...palettes].includes(value)) options.theme=value
+    else if(key==='size' && sizes.map(String).includes(value)) options.size=value
+    else if(['word','line','letter'].includes(key) && ['wide','extra'].includes(value)) options[key]=value
   }
-  display(read('theme'),read('size'))
+  const more = matchMedia('(prefers-contrast: more)')
+  const dark = matchMedia('(prefers-color-scheme: dark)')
+  let preferred = palettes.includes(read('palette')) ? read('palette') : 'contrast'
+  let previous = ['auto','light','dark'].includes(read('previous')) ? read('previous') : 'auto'
+  function apply(){
+    Object.assign(root.dataset,options)
+    root.style.fontSize=options.size+'%'
+    const automatic=options.theme==='auto' && more.matches
+    root.dataset.palette=automatic ? (dark.matches?'contrast':'paper') :
+      palettes.includes(options.theme) ? options.theme : ''
+  }
+  apply()
   document.addEventListener('DOMContentLoaded', () => {
-    const settings = byId('display')
-    settings.hidden = false
-    const theme = byId('theme'), size = byId('size')
-    theme.value = root.dataset.theme
-    size.value = parseInt(root.style.fontSize,10)
-    theme.onchange = size.onchange = () => {
-      display(theme.value,size.value)
-      write('theme',theme.value)
-      write('size',size.value)
+    const settings=byId('display')
+    const toggle=byId('contrast')
+    const status=byId('display-status')
+    function sync(){
+      apply()
+      for(const key in options){
+        const control=byId(key)
+        if(control.type==='checkbox') control.checked=options[key]
+        else control.value=options[key]
+      }
+      toggle.setAttribute('aria-pressed',Boolean(root.dataset.palette))
+      byId('percentage').textContent=options.size+'%'
+      byId('smaller').setAttribute('aria-disabled',options.size==='100')
+      byId('larger').setAttribute('aria-disabled',options.size==='200')
     }
-    byId('clear').onclick = () => {
-      theme.value='auto'
-      size.value='100'
-      theme.onchange()
+    function update(message){
+      sync()
+      const saved=Object.entries({...options,previous,palette:preferred}).map(([k,v])=>write(k,v)).every(Boolean)
+      status.textContent=message+(saved?'':ml?' ഈ താളിൽ മാത്രം.':' This page only. Storage unavailable.')
     }
-    document.addEventListener('keydown',e=>{
-      if(e.key==='Escape' && settings.open){
-        settings.open=false
-        settings.querySelector('summary').focus()
+    function themeName(){
+      const choice=root.dataset.palette || options.theme
+      return [...byId('theme').options].find(o=>o.value===choice).textContent
+    }
+    for(const key in options){
+      const control=byId(key)
+      control.onchange=()=>{
+        if(key==='theme'){
+          if(!palettes.includes(options.theme)) previous=options.theme
+          if(palettes.includes(control.value)) preferred=control.value
+        }
+        options[key]=control.type==='checkbox'?control.checked:control.value
+        const value=control.type==='checkbox'?(control.checked?(ml?'ഓൺ':'On'):(ml?'ഓഫ്':'Off')):control.selectedOptions[0].textContent
+        update((control.type==='checkbox'?control.labels[0].textContent:control.labels[0].firstChild.textContent).trim()+' '+value)
+      }
+    }
+    toggle.onclick=()=>{
+      if(root.dataset.palette){
+        preferred=root.dataset.palette
+        options.theme=previous==='auto' && more.matches ? (dark.matches?'dark':'light') : previous
+      } else {
+        previous=options.theme
+        options.theme=preferred
+      }
+      apply()
+      update(themeName())
+    }
+    for(const [id,step] of [['smaller',-1],['larger',1]]){
+      byId(id).onclick=()=>{
+        const next=sizes[sizes.indexOf(Number(options.size))+step]
+        if(!next) return
+        options.size=String(next)
+        update((ml?'അക്ഷര വലുപ്പം ':'Text size ')+next+'%')
+      }
+    }
+    byId('clear').onclick=()=>{
+      Object.assign(options,defaults)
+      previous='auto'
+      preferred='contrast'
+      update(ml?'കാഴ്ചാ ക്രമീകരണം പുനഃസ്ഥാപിച്ചു':'Display settings reset to system defaults')
+    }
+    function close(){
+      settings.open=false
+      settings.querySelector('summary').focus()
+    }
+    byId('close-display').onclick=close
+    settings.addEventListener('keydown',e=>{if(e.key==='Escape') close()})
+    for(const media of [more,dark]) media.addEventListener('change',sync)
+    // Restore the latest preferences when returning via the browser back button.
+    window.addEventListener('pageshow',event=>{
+      if(event.persisted && read('theme')){
+        for(const key of Object.keys(options)){
+          const value=read(key)
+          const control=byId(key)
+          if(control.type==='checkbox') options[key]=value==='true'
+          else if([...control.options].some(o=>o.value===value)) options[key]=value
+        }
+        if(palettes.includes(read('palette'))) preferred=read('palette')
+        if(['auto','dark','light'].includes(read('previous'))) previous=read('previous')
+        sync()
       }
     })
-    settings.addEventListener('focusout',e=>{
-      if(e.relatedTarget && !settings.contains(e.relatedTarget)) settings.open=false
-    })
+    sync()
+    byId('access').hidden=false
     const bookmarks = new Set((read('saved')||'').split(',').filter(Boolean))
     const name = path => path.split('/').pop().replace(/^ml-/,'')
     const button = byId('save')

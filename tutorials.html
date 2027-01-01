@@ -18,12 +18,25 @@
 <link rel="icon" href="docs/accelin.png"><link rel="stylesheet" href="site.css">
 <script src="preferences.js"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar">
+<header>
+<div class="access" id="access" hidden>
+<div class="wrap controls">
+<button type="button" id="contrast" aria-pressed="false">High contrast</button>
+<div class="scale"><button type="button" id="smaller" aria-label="Decrease text size">A−</button>
+<span id="percentage">100%</span>
+<button type="button" id="larger" aria-label="Increase text size">A+</button></div>
+<details id="display"><summary>Display settings</summary>
+<div class="tools"><label>Color theme<select id="theme"><option value="auto">Follow system</option><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">White on black</option><option value="paper">Black on white</option><option value="yellow">Yellow on black</option><option value="gold">Black on yellow</option><option value="ocean">Cream on navy</option><option value="ice">Navy on pale blue</option><option value="sepia">Dark brown on cream</option></select></label><label>Text size<select id="size"><option value="100">100%</option><option value="112">112%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option></select></label><label>Line spacing<select id="line"><option value="normal">Default</option><option value="wide">Wide</option><option value="extra">Extra wide</option></select></label><label>Word spacing<select id="word"><option value="normal">Default</option><option value="wide">Wide</option><option value="extra">Extra wide</option></select></label><label>Letter spacing<select id="letter"><option value="normal">Default</option><option value="wide">Wide</option><option value="extra">Extra wide</option></select></label>
+<label><input id="underline" type="checkbox"> Underline links</label>
+<label><input id="motion" type="checkbox"> Reduce motion</label>
+<button id="clear">Reset display</button>
+<button id="close-display">Close settings</button></div></details>
+<div id="display-status" class="sr" role="status" aria-atomic="true"></div>
+</div></div>
+<div class="wrap bar">
 <a class="brand" href="index.html"><img src="docs/accelin.png" width="42" height="42" alt="">Accelin</a>
 <nav aria-label="Main"><a href="accessibility-overview.html" >Accessibility</a><a href="video-tutorials.html" >Demos</a><a href="documentation.html" >Documentation</a><a href="support-accelin.html" >Funding</a><a href="directory.html" >All pages</a>
 <a lang="ml" href="ml-tutorials.html">മലയാളം</a>
-<details hidden id="display"><summary>Display</summary><div class="tools"><label>Theme<select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></label><label>Text size<select id="size"><option value="100">100%</option><option value="112">112%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option></select></label>
-<button id="clear">Reset display</button></div></details>
 </nav></div></header>
 <main id="main" tabindex="-1"><div class="banner"><div class="wrap"><p class="label"><a href="index.html" >Home</a> / Learn</p><h1>Tutorials</h1></div></div>
 <div class="wrap content"><article><p class="summary">Try the spreadsheet exercise in the overview. A1 holds 100 and B1 holds 200. Listen for 300 in C1 and check the column heading.</p>

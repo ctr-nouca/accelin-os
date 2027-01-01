@@ -18,12 +18,25 @@
 <link rel="icon" href="docs/accelin.png"><link rel="stylesheet" href="site.css">
 <script src="preferences.js"></script></head>
 <body id="top"><a class="skip" href="#main">ഉള്ളടക്കത്തിലേക്ക്</a>
-<header><div class="wrap bar">
+<header>
+<div class="access" id="access" hidden>
+<div class="wrap controls">
+<button type="button" id="contrast" aria-pressed="false">ഉയർന്ന കോൺട്രാസ്റ്റ്</button>
+<div class="scale"><button type="button" id="smaller" aria-label="അക്ഷരം ചെറുതാക്കുക">A−</button>
+<span id="percentage">100%</span>
+<button type="button" id="larger" aria-label="അക്ഷരം വലുതാക്കുക">A+</button></div>
+<details id="display"><summary>കാഴ്ചാ ക്രമീകരണം</summary>
+<div class="tools"><label>നിറങ്ങൾ<select id="theme"><option value="auto">സിസ്റ്റം അനുസരിച്ച്</option><option value="light">വെളിച്ചം</option><option value="dark">ഇരുട്ട്</option><option value="contrast">കറുപ്പിൽ വെള്ള</option><option value="paper">വെള്ളയിൽ കറുപ്പ്</option><option value="yellow">കറുപ്പിൽ മഞ്ഞ</option><option value="gold">മഞ്ഞയിൽ കറുപ്പ്</option><option value="ocean">കടും നീലയിൽ ഇളം മഞ്ഞ</option><option value="ice">ഇളം നീലയിൽ കടും നീല</option><option value="sepia">ഇളം മഞ്ഞയിൽ കടും തവിട്ട്</option></select></label><label>അക്ഷര വലുപ്പം<select id="size"><option value="100">100%</option><option value="112">112%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option></select></label><label>വരികളുടെ അകലം<select id="line"><option value="normal">സാധാരണ</option><option value="wide">കൂടുതൽ</option><option value="extra">വളരെ കൂടുതൽ</option></select></label><label>വാക്കുകളുടെ അകലം<select id="word"><option value="normal">സാധാരണ</option><option value="wide">കൂടുതൽ</option><option value="extra">വളരെ കൂടുതൽ</option></select></label><label>അക്ഷരങ്ങളുടെ അകലം<select id="letter"><option value="normal">സാധാരണ</option><option value="wide">കൂടുതൽ</option><option value="extra">വളരെ കൂടുതൽ</option></select></label>
+<label><input id="underline" type="checkbox"> ലിങ്കുകൾക്ക് അടിവര</label>
+<label><input id="motion" type="checkbox"> ചലനം കുറയ്ക്കുക</label>
+<button id="clear">പഴയ ക്രമീകരണം</button>
+<button id="close-display">അടയ്ക്കുക</button></div></details>
+<div id="display-status" class="sr" role="status" aria-atomic="true"></div>
+</div></div>
+<div class="wrap bar">
 <a class="brand" href="ml-index.html"><img src="docs/accelin.png" width="42" height="42" alt="">Accelin</a>
 <nav aria-label="പ്രധാന മെനു"><a href="ml-accessibility-overview.html" >പ്രാപ്യത</a><a href="ml-video-tutorials.html" >വീഡിയോകൾ</a><a href="ml-documentation.html" >രേഖകൾ</a><a href="ml-support-accelin.html" >ധനസഹായം</a><a href="ml-directory.html" >എല്ലാ താളുകളും</a>
 <a lang="en" href="api-documentation.html">English</a>
-<details hidden id="display"><summary>കാഴ്ച</summary><div class="tools"><label>തീം<select id="theme"><option value="auto">സിസ്റ്റം</option><option value="light">വെളിച്ചം</option><option value="dark">ഇരുട്ട്</option><option value="contrast">ഉയർന്ന കോൺട്രാസ്റ്റ്</option></select></label><label>അക്ഷര വലുപ്പം<select id="size"><option value="100">100%</option><option value="112">112%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option></select></label>
-<button id="clear">കാഴ്ച പുനഃക്രമീകരിക്കുക</button></div></details>
 </nav></div></header>
 <main id="main" tabindex="-1"><div class="banner"><div class="wrap"><p class="label"><a href="ml-index.html" >മുഖപ്പേജ്</a> / പഠനം</p><h1>എപിഐ രേഖകൾ</h1></div></div>
 <div class="wrap content"><article><p class="summary">പൊതു എപിഐ ലഭ്യമല്ല. സംഭവക്രമം, ഫോക്കസ്, പിശക് കൈകാര്യം, വായിക്കാവുന്ന ഉള്ളടക്കം എന്നിവ നിർദ്ദേശത്തിൽ ഉൾപ്പെടുത്തുക.</p>

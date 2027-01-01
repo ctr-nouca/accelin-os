@@ -41,7 +41,22 @@ def render(n,l):
         return '<ul>'+''.join(item(j) for j in range(1,129) if section(j)==k)+'</ul>'
     def select(name,label,options):
         return f'<label>{label}<select id="{name}">'+''.join(f'<option value="{v}">{s}</option>' for v,s in options)+'</select></label>'
-    theme=select('theme',tr('Theme','തീം'),zip(['auto','light','dark','contrast'],tr(['System','Light','Dark','High contrast'],['സിസ്റ്റം','വെളിച്ചം','ഇരുട്ട്','ഉയർന്ന കോൺട്രാസ്റ്റ്'])))
+    choices=[
+        ('auto','Follow system','സിസ്റ്റം അനുസരിച്ച്'),
+        ('light','Light','വെളിച്ചം'), ('dark','Dark','ഇരുട്ട്'),
+        ('contrast','White on black','കറുപ്പിൽ വെള്ള'),
+        ('paper','Black on white','വെള്ളയിൽ കറുപ്പ്'),
+        ('yellow','Yellow on black','കറുപ്പിൽ മഞ്ഞ'),
+        ('gold','Black on yellow','മഞ്ഞയിൽ കറുപ്പ്'),
+        ('ocean','Cream on navy','കടും നീലയിൽ ഇളം മഞ്ഞ'),
+        ('ice','Navy on pale blue','ഇളം നീലയിൽ കടും നീല'),
+        ('sepia','Dark brown on cream','ഇളം മഞ്ഞയിൽ കടും തവിട്ട്')]
+    theme=select('theme',tr('Color theme','നിറങ്ങൾ'),[(key,tr(en,ml)) for key,en,ml in choices])
+    def spacing(key,label,values):
+        return select(key,label,zip(values,tr(['Default','Wide','Extra wide'],['സാധാരണ','കൂടുതൽ','വളരെ കൂടുതൽ'])))
+    line=spacing('line',tr('Line spacing','വരികളുടെ അകലം'),['normal','wide','extra'])
+    word=spacing('word',tr('Word spacing','വാക്കുകളുടെ അകലം'),['normal','wide','extra'])
+    letter=spacing('letter',tr('Letter spacing','അക്ഷരങ്ങളുടെ അകലം'),['normal','wide','extra'])
     size=select('size',tr('Text size','അക്ഷര വലുപ്പം'),[(v,str(v)+'%') for v in [100,112,125,150,175,200]])
     desc=rows[n][2+l] if n else tr('Search 128 topics in English or Malayalam.','128 വിഷയങ്ങൾ ഇംഗ്ലീഷിലോ മലയാളത്തിലോ തിരയുക.')
     if n==1:
@@ -93,12 +108,25 @@ def render(n,l):
 <link rel="icon" href="docs/accelin.png"><link rel="stylesheet" href="site.css">
 <script src="preferences.js"></script></head>
 <body id="top"><a class="skip" href="#main">{tr('Skip to content','ഉള്ളടക്കത്തിലേക്ക്')}</a>
-<header><div class="wrap bar">
+<header>
+<div class="access" id="access" hidden>
+<div class="wrap controls">
+<button type="button" id="contrast" aria-pressed="false">{tr('High contrast','ഉയർന്ന കോൺട്രാസ്റ്റ്')}</button>
+<div class="scale"><button type="button" id="smaller" aria-label="{tr('Decrease text size','അക്ഷരം ചെറുതാക്കുക')}">A−</button>
+<span id="percentage">100%</span>
+<button type="button" id="larger" aria-label="{tr('Increase text size','അക്ഷരം വലുതാക്കുക')}">A+</button></div>
+<details id="display"><summary>{tr('Display settings','കാഴ്ചാ ക്രമീകരണം')}</summary>
+<div class="tools">{theme}{size}{line}{word}{letter}
+<label><input id="underline" type="checkbox"> {tr('Underline links','ലിങ്കുകൾക്ക് അടിവര')}</label>
+<label><input id="motion" type="checkbox"> {tr('Reduce motion','ചലനം കുറയ്ക്കുക')}</label>
+<button id="clear">{tr('Reset display','പഴയ ക്രമീകരണം')}</button>
+<button id="close-display">{tr('Close settings','അടയ്ക്കുക')}</button></div></details>
+<div id="display-status" class="sr" role="status" aria-atomic="true"></div>
+</div></div>
+<div class="wrap bar">
 <a class="brand" href="{file(1,l)}"><img src="docs/accelin.png" width="42" height="42" alt="">Accelin</a>
 <nav aria-label="{tr('Main','പ്രധാന മെനു')}">{link(21,tr('Accessibility','പ്രാപ്യത'))}{link(79,tr('Demos','വീഡിയോകൾ'))}{link(63)}{link(98,tr('Funding','ധനസഹായം'))}{link(0,tr('All pages','എല്ലാ താളുകളും'))}
 <a lang="{langs[alt]}" href="{file(n,alt)}">{tr('മലയാളം','English')}</a>
-<details hidden id="display"><summary>{tr('Display','കാഴ്ച')}</summary><div class="tools">{theme}{size}
-<button id="clear">{tr('Reset display','കാഴ്ച പുനഃക്രമീകരിക്കുക')}</button></div></details>
 </nav></div></header>
 <main id="main" tabindex="-1">'''
     foot=f'''</main><footer class="wrap"><div class="bar">
@@ -143,6 +171,11 @@ def render(n,l):
 <div class="grid" id="catalog">'''+''.join(f'<article id="topic-{k}" tabindex="-1"><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
     else:
         body=''
+        if n==36:
+            body+='<h2>'+tr('Reading preferences','വായനാ ക്രമീകരണങ്ങൾ')+'</h2>'
+            body+='<p>'+tr('Use A− and A+ to set text size from 100% to 200%. In Display settings you can also adjust line, word and letter spacing, underline links and reduce motion. Escape closes the panel. Reset display restores system preferences without deleting saved pages.',
+                           'അക്ഷര വലുപ്പം 100% മുതൽ 200% വരെ മാറ്റാൻ A−, A+ ഉപയോഗിക്കുക. കാഴ്ചാ ക്രമീകരണത്തിൽ വരി, വാക്ക്, അക്ഷരം എന്നിവയുടെ അകലം മാറ്റാം. ലിങ്കുകൾക്ക് അടിവര നൽകാം, ചലനം കുറയ്ക്കാം. Escape അമർത്തി അടയ്ക്കാം. പഴയ ക്രമീകരണം തിരഞ്ഞെടുത്താലും സൂക്ഷിച്ച താളുകൾ നഷ്ടമാകില്ല.')+'</p>'
+            body+=links([25,26])
         if n in (119,120,124,127):
             body+='<p><strong>'+tr('Draft for review','പരിശോധനയ്ക്കുള്ള കരട്')+'</strong></p>'
         if n in (16,37):
