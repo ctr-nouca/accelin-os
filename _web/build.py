@@ -1,3 +1,4 @@
+from releases import release_page
 from community import community
 from project import project
 """Run from the repository root with Python 3.11 or newer."""
@@ -123,6 +124,8 @@ def render(n,l):
     crumbs='<nav class="crumbs" aria-label="'+tr('Breadcrumb','താളിന്റെ സ്ഥാനം')+'">'+'<span aria-hidden="true">/</span>'.join(trail_links)+'</nav>'
     card='<meta name="twitter:card" content="summary_large_image">' if 'about' in page else ''
     draft_script='<script defer src="community.js"></script>' if n in (83,91,92,97) else ''
+    if n in (60,61):
+        draft_script='<script defer src="release-tools.js"></script>'
     head=f'''<!doctype html>
 <html lang="{langs[l]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -219,7 +222,7 @@ def render(n,l):
 <nav class="topics" aria-label="{tr('Jump to a section','വിഭാഗത്തിലേക്ക് പോകുക')}">{''.join(a('#topic-'+str(k),v[l]) for k,v in groups.items())}</nav>
 <div class="grid" id="catalog" tabindex="-1">'''+''.join(f'<article id="topic-{k}" tabindex="-1"><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
     else:
-        body=community(n,l,links,repo,mail)+project(n,l,links,mail)+render_guide(guides.get(file(n,0)),l)
+        body=release_page(n,l,links,repo)+community(n,l,links,repo,mail)+project(n,l,links,mail)+render_guide(guides.get(file(n,0)),l)
         if n==63:
             body+='<p>'+a(manual_path(l),tr('Download all guides in English (TXT)','എല്ലാ സഹായികളും മലയാളത്തിൽ ഡൗൺലോഡ് ചെയ്യുക (TXT)'),'download')+'</p>'
             for en,ml,ids in chapters:

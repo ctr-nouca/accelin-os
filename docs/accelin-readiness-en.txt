@@ -1,0 +1,9 @@
+Accelin OS · Before writing installation media
+
+Stop if any item is uncertain. This checklist does not authorize writing a drive or confirm hardware support.
+
+1. I have a published installer for my device and its release notes.
+2. I checked the source, filename, size and SHA-256 against the release record.
+3. I opened a backup copy of my important files on a separate device.
+4. I can identify the destination drive by name and capacity without guessing.
+5. I can access recovery instructions and audio assistance if startup speech stops.
