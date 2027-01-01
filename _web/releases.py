@@ -1,6 +1,7 @@
 ﻿"""Bilingual release and preparation pages."""
 from html import escape
 from pathlib import Path
+from beta import beta_page
 
 
 def release_page(n,l,links,repo):
@@ -26,9 +27,7 @@ def release_page(n,l,links,repo):
             'Look for an installer named in the release notes for your processor and device. GitHub source archives contain repository files. They cannot be used as Accelin installation media.',
             'നിങ്ങളുടെ പ്രോസസറിനും ഉപകരണത്തിനുമുള്ള ഇൻസ്റ്റാളറിന്റെ പേര് റിലീസ് കുറിപ്പിൽ പരിശോധിക്കുക. GitHub സോഴ്സ് ആർക്കൈവുകൾ ശേഖരത്തിലെ ഫയലുകളാണ്. അവ ഇൻസ്റ്റലേഷൻ മീഡിയയായി ഉപയോഗിക്കാനാവില്ല.')+releases+links([15,58,60])
     if n==55:
-        return heading('Help plan a test','പരീക്ഷണം ആസൂത്രണം ചെയ്യാൻ സഹായിക്കുക')+paragraph(
-            'Suggest one task you want to complete independently. Include the keyboard, language and audio or braille output you would use. A suggestion does not enroll you in a beta.',
-            'സ്വതന്ത്രമായി ചെയ്യാൻ ആഗ്രഹിക്കുന്ന ഒരു ജോലി നിർദേശിക്കുക. കീബോർഡ്, ഭാഷ, ശബ്ദം അല്ലെങ്കിൽ ബ്രെയിൽ ഉപകരണം എന്നിവ ചേർക്കുക. നിർദേശം നൽകുന്നത് ബീറ്റ രജിസ്ട്രേഷനല്ല.')+links([87,92])
+        return beta_page(l,links)
     if n==56:
         return heading('Review a demonstration','പ്രദർശനം പരിശോധിക്കുക')+paragraph(
             'Use the recording title and timestamp when reporting a barrier. If the recording lacks an exact build number, leave it unknown.',

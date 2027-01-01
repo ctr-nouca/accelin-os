@@ -123,7 +123,7 @@ def render(n,l):
     trail_links.append(f'<span aria-current="page">{title(n)}</span>')
     crumbs='<nav class="crumbs" aria-label="'+tr('Breadcrumb','താളിന്റെ സ്ഥാനം')+'">'+'<span aria-hidden="true">/</span>'.join(trail_links)+'</nav>'
     card='<meta name="twitter:card" content="summary_large_image">' if 'about' in page else ''
-    draft_script='<script defer src="community.js"></script>' if n in (83,91,92,97) else ''
+    draft_script='<script defer src="community.js"></script>' if n in (55,83,91,92,97) else ''
     if n in (60,61):
         draft_script='<script defer src="release-tools.js"></script>'
     head=f'''<!doctype html>
@@ -223,6 +223,8 @@ def render(n,l):
 <div class="grid" id="catalog" tabindex="-1">'''+''.join(f'<article id="topic-{k}" tabindex="-1"><h2>{groups[k][l]}</h2>{listing(k)}</article>' for k in groups)+'</div></section>'
     else:
         body=release_page(n,l,links,repo)+community(n,l,links,repo,mail)+project(n,l,links,mail)+render_guide(guides.get(file(n,0)),l)
+        if n==87:
+            body+=links([55])
         if n==63:
             body+='<p>'+a(manual_path(l),tr('Download all guides in English (TXT)','എല്ലാ സഹായികളും മലയാളത്തിൽ ഡൗൺലോഡ് ചെയ്യുക (TXT)'),'download')+'</p>'
             for en,ml,ids in chapters:

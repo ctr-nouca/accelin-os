@@ -1,5 +1,6 @@
 ﻿"""Check the community draft workflow without submitting anything."""
 from threading import Thread
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 from preview import Handler, ThreadingHTTPServer
 
@@ -13,10 +14,16 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, sync_playwright() a
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     for prefix in ('','ml-'):
-        for slug in ('community','community-guidelines','community-discussion-forum','report-a-bug','request-a-feature','community-events'):
+        for slug in ('beta-releases','community','community-guidelines','community-discussion-forum','report-a-bug','request-a-feature','community-events'):
             page.goto(root+prefix+slug+'.html')
             page.evaluate("document.documentElement.style.fontSize='200%'")
             assert page.evaluate('document.documentElement.scrollWidth<=320'),slug
+            if slug=='beta-releases':
+                assert page.locator('.draft textarea:not([readonly])').count()==5
+                href=page.locator('main a[download]').get_attribute('href')
+                assert href=='docs/accelin-beta-'+('ml' if prefix else 'en')+'.txt'
+                assert page.request.get(root+href).body()==Path(href).read_bytes()
+                assert page.locator('main form, main input[type=email]').count()==0
             if not page.locator('.draft').count():
                 assert slug in ('community','community-guidelines')
                 continue

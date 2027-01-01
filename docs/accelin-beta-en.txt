@@ -1,0 +1,41 @@
+Accelin OS
+
+Enrollment is closed. No public beta, installer or release date is available.
+
+Practice now with the Calc recording
+
+Open Video tutorials and find the separate Calc clip. Choose the original video or read its English transcript.
+
+At 0:14 follow A1 with 100. At 0:24 follow B1 with 200. At 0:41 the first row shows 100, 200 and 300.
+
+Could you identify the result and its cell independently? Note the first unclear timestamp. Label this a recording review. It cannot establish how a device performs.
+
+Proposed tests for a future evaluation
+
+Use only an authorized evaluation build on a designated test device. Stop before confirming an unknown action or risking data loss. Mark unavailable tasks as untested.
+
+Boot menu · Move one item, then press F2. Does the repeated name match the current selection without an older announcement taking over?
+
+Installer · Before any disk changes, check whether the destination, capacity, warning and cancel action are identifiable using the keyboard alone.
+
+Sign-in · Check that focus reaches the password field and the test password stays private. Do not record or share credentials.
+
+Low vision · At 200% magnification, follow focus between controls and check that labels and the active control remain visible.
+
+Recovery · In a supervised session, identify the option to restart the reader and return without closing an application. Emergency initramfs speech remains planned.
+
+Test worksheet
+
+Use sample data. Omit names, passwords, serial numbers and private logs. Keep private build details within the approved test group. Report security concerns privately.
+
+Recording title and time, or authorized build and device model
+
+Task, language and accessibility settings
+
+Keys used and expected feedback
+
+What happened? Include the first point where you needed help.
+
+Outcome · independent, needed assistance, blocked or untested
+
+https://accelin.org/video-tutorials.html
